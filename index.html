@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pikro — 100% Offline Wedding Photo Selection Software | by Magic Powers</title>
+  <meta name="description" content="Create fast, offline client photo selection galleries in seconds. White-label studio branding, Compact Sharp WebP, and 1-click RAW+JPG export. One-time lifetime license." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <style>
+    :root {
+      --bg: #08080F;
+      --bg-card: #121220;
+      --bg-card-2: #18182A;
+      --border: #25253E;
+      --gold: #F5C542;
+      --gold-dim: rgba(245, 197, 66, 0.28);
+      --magenta: #E024E0;
+      --cyan: #00D4FF;
+      --green: #00E676;
+      --text: #FFFFFF;
+      --muted: #A3A8BE;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(224, 36, 224, 0.14), transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(0, 212, 255, 0.12), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+    /* Navbar */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(8, 8, 15, 0.82);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; }
+    .brand-title { font-weight: 800; font-size: 1.2rem; letter-spacing: 0.3px; }
+    .brand-sub { font-size: 0.72rem; color: var(--gold); display: block; margin-top: -4px; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 11px; font-weight: 700; font-size: 0.95rem;
+      cursor: pointer; border: none; transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--magenta), #9B30FF);
+      color: #fff; box-shadow: 0 8px 26px rgba(224, 36, 224, 0.32);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #F5C542, #D49B1A);
+      color: #090910; box-shadow: 0 8px 26px rgba(245, 197, 66, 0.26);
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text); border: 1px solid var(--border);
+    }
+    .btn-sm { padding: 9px 16px; font-size: 0.86rem; }
+
+    /* Hero */
+    .hero { padding: 76px 0 56px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      background: rgba(245, 197, 66, 0.1); color: var(--gold);
+      border: 1px solid var(--gold-dim); margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+      line-height: 1.12; font-weight: 800; max-width: 860px; margin: 0 auto 18px;
+    }
+    .grad {
+      background: linear-gradient(90deg, var(--magenta), var(--gold), var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 680px; margin: 0 auto 32px; color: var(--muted); font-size: 1.08rem;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 28px; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 18px;
+      color: var(--muted); font-size: 0.86rem;
+    }
+    .hero-meta span strong { color: var(--text); }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 42px; }
+    .sec-head h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 10px; }
+    .sec-head p { color: var(--muted); }
+
+    /* Feature Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px;
+    }
+    .card.gold-border { border-color: var(--gold-dim); }
+    .card h3 { font-size: 1.12rem; margin-bottom: 8px; color: var(--gold); }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto; background: var(--bg-card);
+      border: 1px solid var(--gold-dim); border-radius: 16px;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 580px; }
+    th, td { padding: 15px 18px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.94rem; }
+    th { background: var(--bg-card-2); color: var(--gold); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .good { color: var(--green); font-weight: 700; }
+    .bad { color: #FF6B81; }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px; max-width: 860px; margin: 0 auto;
+    }
+    .price-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 30px; display: flex; flex-direction: column;
+      position: relative;
+    }
+    .price-card.featured {
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(180deg, rgba(245, 197, 66, 0.08), var(--bg-card) 46%);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+    }
+    .offer-badge {
+      position: absolute; top: -13px; right: 22px;
+      background: linear-gradient(135deg, var(--gold), #D49B1A);
+      color: #090910; font-weight: 800; font-size: 0.76rem;
+      padding: 4px 12px; border-radius: 999px; letter-spacing: 0.4px;
+    }
+    .price-row { display: flex; align-items: baseline; gap: 12px; margin: 14px 0 6px; }
+    .price-now { font-size: 2.5rem; font-weight: 800; color: var(--text); }
+    .price-old { font-size: 1.2rem; color: var(--muted); text-decoration: line-through; }
+    .price-note { font-size: 0.85rem; color: var(--gold); margin-bottom: 18px; }
+    .feat-list { list-style: none; margin: 0 0 26px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1; }
+    .feat-list li { color: #D7DBE8; font-size: 0.93rem; }
+    .feat-list li::before { content: "✓ "; color: var(--green); font-weight: 800; }
+
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .step-num {
+      width: 34px; height: 34px; border-radius: 10px; display: inline-flex;
+      align-items: center; justify-content: center; font-weight: 800;
+      background: rgba(0, 212, 255, 0.14); color: var(--cyan); margin-bottom: 12px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); padding: 34px 0; margin-top: 30px;
+      color: var(--muted); font-size: 0.88rem;
+    }
+    .foot-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .foot-links a:hover { color: var(--gold); }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <img src="assets/logo.png" alt="Pikro Logo" onerror="this.style.display='none'" />
+        <div>
+          <span class="brand-title">Pikro</span>
+          <span class="brand-sub">by Magic Powers</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#compare">Compare</a>
+        <a href="#pricing">Pricing</a>
+        <a href="feedback.html">Feedback</a>
+      </div>
+      <a class="btn btn-gold btn-sm" href="https://github.com/magic-powers/pikro/releases/latest/download/Pikro_Setup.exe">
+        Download v1.0.0
+      </a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="pill">v1.0.0 Official Release • 100% Offline • Windows 10 &amp; 11 (64-bit)</div>
+      <h1>Wedding Photo Selection in Seconds — <span class="grad">100% Offline, Zero Subscriptions.</span></h1>
+      <p>
+        Stop uploading gigabytes to slow cloud portals or paying ₹5,000 every year.
+        Generate a single lightweight offline HTML gallery with your studio branding, send it on WhatsApp,
+        and auto-export client-selected <strong>JPG + RAW</strong> files in 1 click.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://github.com/magic-powers/pikro/releases/latest/download/Pikro_Setup.exe">
+          Download Free Trial (Pikro_Setup.exe)
+        </a>
+        <a class="btn btn-gold" href="#pricing">
+          Launch Offer — ₹999 Lifetime
+        </a>
+      </div>
+      <div class="hero-meta">
+        <span><strong>Zero Cloud Uploads</strong> (Photos stay on your PC)</span>
+        <span>•</span>
+        <span><strong>Free Trial:</strong> 15 Photos / Gallery</span>
+        <span>•</span>
+        <span><strong>Safe Rollback:</strong> 1-Version Auto Backup</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Built for Real Indian Wedding Studios</h2>
+        <p>Every feature is designed to cut client selection delays and eliminate manual photo sorting.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card gold-border">
+          <h3>Single-File Offline Gallery</h3>
+          <p>Drop your wedding folders (Halud, Wedding, Reception) and generate one compact HTML file. Clients select photos on any phone — even in Airplane Mode.</p>
+        </div>
+        <div class="card">
+          <h3>Compact Sharp WebP Engine</h3>
+          <p>Smart adaptive compression keeps 1,500+ photos around ~50 MB while preserving crisp facial clarity and smooth 60 FPS mobile scrolling.</p>
+        </div>
+        <div class="card">
+          <h3>White-Label Studio Branding</h3>
+          <p>Add your Studio Name, Logo, Tagline, WhatsApp number, and optional automatic watermark directly onto every client gallery.</p>
+        </div>
+        <div class="card">
+          <h3>1-Click Auto RAW + JPG Export</h3>
+          <p>Load the client's selection file or WhatsApp message to automatically copy matching original JPG + RAW (CR2, CR3, NEF, ARW, DNG) files into folder-matched Selected subfolders.</p>
+        </div>
+        <div class="card">
+          <h3>Selection Limits &amp; Client Notes</h3>
+          <p>Set optional album photo limits (e.g., 120 photos) and receive per-photo client retouching notes automatically saved in Client_Notes.txt.</p>
+        </div>
+        <div class="card gold-border">
+          <h3>Smart Updates &amp; Safe Rollback</h3>
+          <p>Update in-place without losing clients, galleries, or license keys. Every update keeps a 1-version automatic backup so you can roll back in 1 click anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Why Studios Switch to Pikro</h2>
+        <p>Save thousands every year and keep 100% control over your original client photos.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Online Cloud Portals</th>
+              <th>Pikro Pro (Offline)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Pricing</td>
+              <td class="bad">₹3,600 – ₹6,000 every year</td>
+              <td class="good">₹999 One-Time Lifetime (Launch Offer)</td>
+            </tr>
+            <tr>
+              <td>Upload Speed &amp; Internet</td>
+              <td class="bad">Slow multi-GB uploads required</td>
+              <td class="good">100% Offline — Ready in seconds</td>
+            </tr>
+            <tr>
+              <td>Client Phone Experience</td>
+              <td>Needs strong internet &amp; login</td>
+              <td class="good">Works offline via WhatsApp / Share</td>
+            </tr>
+            <tr>
+              <td>RAW + JPG Auto Sorting</td>
+              <td class="bad">Manual searching across folders</td>
+              <td class="good">Automatic folder-matched RAW + JPG copy</td>
+            </tr>
+            <tr>
+              <td>Data Privacy</td>
+              <td>Stored on third-party servers</td>
+              <td class="good">Originals never leave your Windows PC</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Simple, One-Time Launch Pricing</h2>
+        <p>Try Pikro free on your own PC first. Upgrade to Pro Lifetime whenever you are ready.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Free Trial</h3>
+          <div class="price-row">
+            <span class="price-now">₹0</span>
+          </div>
+          <div class="price-note">Test every feature with no time expiry</div>
+          <ul class="feat-list">
+            <li>Up to 15 photos per gallery</li>
+            <li>All multi-folder, branding &amp; watermark features</li>
+            <li>Full RAW + JPG Exporter included</li>
+            <li>100% offline Windows installer</li>
+          </ul>
+          <a class="btn btn-outline" href="https://github.com/magic-powers/pikro/releases/latest/download/Pikro_Setup.exe">
+            Download Free Trial
+          </a>
+        </div>
+
+        <div class="price-card featured">
+          <div class="offer-badge">80% LAUNCH OFFER</div>
+          <h3>Pikro Pro — Lifetime</h3>
+          <div class="price-row">
+            <span class="price-now">₹999</span>
+            <span class="price-old">₹4,999</span>
+          </div>
+          <div class="price-note">One-time payment • No renewal fees • 1 Windows PC</div>
+          <ul class="feat-list">
+            <li>Unlimited photos &amp; unlimited client galleries</li>
+            <li>Full White-Label Studio Logo &amp; Watermark</li>
+            <li>Auto RAW + JPG Exporter &amp; Client Notes</li>
+            <li>Offline Hardware-Locked Ed25519 License Key</li>
+            <li>Smart In-Place Updates &amp; 1-Click Safe Rollback</li>
+            <li>Direct WhatsApp Priority Support</li>
+          </ul>
+          <a class="btn btn-gold" target="_blank" rel="noopener"
+             href="https://wa.me/918597804480?text=Hi%20Magic%20Powers%2C%20I%20want%20to%20buy%20Pikro%20Pro%20Lifetime%20License%20(Launch%20Offer%20%E2%82%B9999).%20My%20Pikro%20Machine%20ID%20is%3A%20">
+            Buy Pro on WhatsApp (₹999)
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Instant Offline Activation in 3 Steps</h2>
+        <p>No online login or account required — activate permanently on your studio PC.</p>
+      </div>
+      <div class="steps">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Install Free Trial</h3>
+          <p>Download and install <strong>Pikro_Setup.exe</strong> on your Windows 10/11 PC and test the full workflow.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Copy Machine ID</h3>
+          <p>Open <strong>4. Settings &amp; License</strong> inside Pikro and click <strong>Copy Machine ID</strong>.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Activate via WhatsApp</h3>
+          <p>Send your Machine ID on WhatsApp with UPI payment (₹999) and receive your permanent offline activation key immediately.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot-inner">
+      <div>© 2026 <strong>Magic Powers</strong> — Pikro Offline Wedding Photo Selection Software.</div>
+      <div class="foot-links">
+        <a href="https://github.com/magic-powers/pikro/releases/latest/download/Pikro_Setup.exe">Download</a>
+        <a href="feedback.html">Send Feedback / Report Issue</a>
+        <a target="_blank" rel="noopener" href="https://wa.me/918597804480?text=Hi%20Magic%20Powers%2C%20I%20have%20a%20question%20about%20Pikro.">WhatsApp Support</a>
+        <a href="mailto:magicpowers.dev@gmail.com">Email Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
