@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank You for Downloading Pikro — Magic Powers</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F9F4E8; --paper-deep: #F2E9D5; --card: #FDFBF5;
+      --maroon: #7E1318; --maroon-deep: #5B0C10;
+      --gold: #C8963E; --gold-light: #E2BE74; --gold-line: rgba(196, 150, 62, 0.45);
+      --leaf: #26532B; --ink: #2A1B18; --muted: #65534C;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Hind Siliguri", "Segoe UI", sans-serif;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(200, 150, 62, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 16%, rgba(126, 19, 24, 0.07), transparent 40%);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.65;
+      padding: 28px 18px 46px;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 780px; margin: 0 auto; }
+
+    .top {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 26px; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.18rem; }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; }
+    .top-right { display: flex; align-items: center; gap: 12px; }
+    .lang-pill {
+      display: inline-flex; border: 1px solid var(--gold-line);
+      background: var(--card); border-radius: 999px; padding: 3px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 0.8rem; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--maroon); color: #FFF9EE; }
+    .back { color: var(--maroon); font-weight: 600; font-size: 0.92rem; }
+
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--gold-line);
+      border-radius: 20px;
+      padding: 36px 30px;
+      text-align: center;
+      box-shadow: 0 18px 42px rgba(68, 32, 22, 0.09);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute; top: 0; left: 0; right: 0; height: 5px;
+      background: linear-gradient(90deg, var(--maroon), var(--gold), var(--maroon));
+    }
+    .check-circle {
+      width: 68px; height: 68px; border-radius: 50%;
+      margin: 0 auto 18px;
+      background: rgba(38, 83, 43, 0.11);
+      border: 1.5px solid rgba(38, 83, 43, 0.35);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--leaf);
+    }
+    h1 {
+      font-family: "Noto Serif Bengali", Georgia, serif;
+      font-size: clamp(1.65rem, 3.4vw, 2.3rem);
+      color: var(--maroon); line-height: 1.28; margin-bottom: 12px;
+    }
+    .gratitude {
+      font-size: 1.06rem; color: var(--ink);
+      max-width: 620px; margin: 0 auto 22px;
+    }
+    .dl-status {
+      display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 10px; padding: 12px 18px; border-radius: 12px;
+      background: var(--paper-deep); border: 1px dashed var(--gold);
+      font-size: 0.94rem; color: var(--ink); margin-bottom: 24px;
+    }
+    .dl-status strong { color: var(--maroon); }
+    .dl-link { color: var(--maroon); font-weight: 700; text-decoration: underline; }
+
+    .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 11px; margin-bottom: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; font-family: inherit;
+      font-weight: 600; font-size: 0.95rem; cursor: pointer; border: none;
+      transition: transform 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-maroon { background: linear-gradient(135deg, var(--maroon), var(--maroon-deep)); color: #FFF9EE; }
+    .btn-leaf { background: var(--leaf); color: #F7FDF7; }
+    .btn-outline { background: var(--paper); color: var(--maroon); border: 1px solid var(--gold-line); }
+
+    .next-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px; margin-top: 22px; text-align: left;
+    }
+    .step-card {
+      background: var(--card); border: 1px solid var(--gold-line);
+      border-radius: 14px; padding: 18px;
+    }
+    .step-card h3 { font-size: 1rem; color: var(--maroon); margin-bottom: 5px; }
+    .step-card p { font-size: 0.9rem; color: var(--muted); }
+
+    .signoff {
+      margin-top: 26px; text-align: center; font-size: 0.94rem; color: var(--muted);
+    }
+    .signoff strong { color: var(--maroon); }
+  
+/* PIKRO_MOBILE_FIX_V2 */
+html, body { max-width: 100%; overflow-x: clip; }
+    @media (max-width: 640px) {
+      body { padding: 18px 14px 36px; }
+      .top { flex-wrap: wrap; gap: 10px; }
+      .brand { font-size: 1.02rem; }
+      .brand img { width: 32px; height: 32px; }
+      .top-right { width: 100%; justify-content: space-between; }
+      .hero-card { padding: 26px 18px; }
+      .btn-row .btn { width: 100%; }
+    }
+/* END_PIKRO_MOBILE_FIX_V2 */
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.png" alt="Pikro" />
+        <span>Pikro by Magic Powers</span>
+      </a>
+      <div class="top-right">
+        <div class="lang-pill">
+          <button class="lang-btn active" id="btn-bn" type="button" onclick="setLang('bn')">বাংলা</button>
+          <button class="lang-btn" id="btn-en" type="button" onclick="setLang('en')">EN</button>
+        </div>
+        <a class="back" href="index.html" data-bn="← ওয়েবসাইটে ফিরুন" data-en="← Back to Home">← ওয়েবসাইটে ফিরুন</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="check-circle">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M20 6L9 17l-5-5"/>
+        </svg>
+      </div>
+
+      <h1 data-bn="Pikro ডাউনলোড করার জন্য আপনাকে আন্তরিক ধন্যবাদ!"
+          data-en="Thank You So Much for Downloading Pikro!">
+        Pikro ডাউনলোড করার জন্য আপনাকে আন্তরিক ধন্যবাদ!
+      </h1>
+
+      <p class="gratitude"
+         data-bn="আপনার স্টুডিওর মূল্যবান কাজের জন্য আমাদের ওপর ভরসা রাখায় Magic Powers-এর পক্ষ থেকে রইল অশেষ কৃতজ্ঞতা। আশা করি Pikro আপনার প্রতিদিনের Photo Selection-এর সময় বাঁচাবে এবং আপনার ক্লায়েন্টদের দারুণ অভিজ্ঞতা দেবে।"
+         data-en="We are truly grateful for your trust in Magic Powers. We built Pikro to save hours of tedious photo sorting and give your wedding clients a smooth, effortless selection experience.">
+        আপনার স্টুডিওর মূল্যবান কাজের জন্য আমাদের ওপর ভরসা রাখায় Magic Powers-এর পক্ষ থেকে রইল অশেষ কৃতজ্ঞতা। আশা করি Pikro আপনার প্রতিদিনের Photo Selection-এর সময় বাঁচাবে এবং আপনার ক্লায়েন্টদের দারুণ অভিজ্ঞতা দেবে।
+      </p>
+
+      <div class="dl-status">
+        <span id="dl-msg"
+              data-bn="আপনার ডাউনলোড স্বয়ংক্রিয়ভাবে শুরু হচ্ছে (Pikro_Setup.exe • 21 MB)..."
+              data-en="Your download is starting automatically (Pikro_Setup.exe • 21 MB)...">
+          আপনার ডাউনলোড স্বয়ংক্রিয়ভাবে শুরু হচ্ছে (Pikro_Setup.exe • 21 MB)...
+        </span>
+        <a class="dl-link" id="manual-dl"
+           href="https://github.com/magic-powers/pikro/releases/latest/download/Pikro_Setup.exe"
+           data-bn="ডাউনলোড শুরু না হলে এখানে ক্লিক করুন"
+           data-en="Click here if download didn't start">
+          ডাউনলোড শুরু না হলে এখানে ক্লিক করুন
+        </a>
+      </div>
+
+      <div class="btn-row">
+        <a class="btn btn-maroon" href="install-guide.html">
+          Read Installation Guide
+        </a>
+        <a class="btn btn-leaf" target="_blank" rel="noopener"
+           href="https://wa.me/918597804480?text=Hi%20Magic%20Powers%2C%20I%20just%20downloaded%20Pikro%20and%20need%20help%20or%20want%20to%20activate%20Pro."
+           data-bn="WhatsApp-এ যোগাযোগ করুন" data-en="Contact on WhatsApp">
+          WhatsApp-এ যোগাযোগ করুন
+        </a>
+        <a class="btn btn-outline" href="index.html" data-bn="মূল পেজে ফিরুন" data-en="Back to Website">
+          মূল পেজে ফিরুন
+        </a>
+      </div>
+    </div>
+
+    <div class="next-grid">
+      <div class="step-card">
+        <h3 data-bn="১. Pikro_Setup.exe রান করুন" data-en="1. Run Pikro_Setup.exe">১. Pikro_Setup.exe রান করুন</h3>
+        <p data-bn="ডাউনলোড শেষ হলে ফাইলটিতে ডাবল-ক্লিক করুন। Windows-এ নীল স্ক্রিন এলে More info → Run anyway চাপুন।"
+           data-en="Double-click the installer once finished. If Windows SmartScreen appears, click More info → Run anyway.">
+          ডাউনলোড শেষ হলে ফাইলটিতে ডাবল-ক্লিক করুন। Windows-এ নীল স্ক্রিন এলে <strong>More info → Run anyway</strong> চাপুন।
+        </p>
+      </div>
+      <div class="step-card">
+        <h3 data-bn="২. ১৫টি ছবি দিয়ে Free Trial দেখুন" data-en="2. Test Free Trial (15 Photos)">২. ১৫টি ছবি দিয়ে Free Trial দেখুন</h3>
+        <p data-bn="আপনার Studio Name ও Logo বসিয়ে নিজের ফোনেই অফলাইন গ্যালারি টেস্ট করে দেখে নিন।"
+           data-en="Add your Studio Name &amp; Logo in Settings and test the offline mobile gallery yourself.">
+          আপনার Studio Name ও Logo বসিয়ে নিজের ফোনেই অফলাইন গ্যালারি টেস্ট করে দেখে নিন।
+        </p>
+      </div>
+      <div class="step-card">
+        <h3 data-bn="৩. যেকোনো সাহায্যে আমরা পাশে আছি" data-en="3. We Are Here to Help">৩. যেকোনো সাহায্যে আমরা পাশে আছি</h3>
+        <p data-bn="ইনস্টল বা ব্যবহারে কোনো প্রশ্ন থাকলে নিঃসংকোচে +91 8597804480-এ WhatsApp করুন।"
+           data-en="Have any questions during setup? Message us directly anytime on WhatsApp (+91 8597804480).">
+          ইনস্টল বা ব্যবহারে কোনো প্রশ্ন থাকলে নিঃসংকোচে <strong>+91 8597804480</strong>-এ WhatsApp করুন।
+        </p>
+      </div>
+    </div>
+
+    <div class="signoff">
+      <span data-bn="শুভেচ্ছান্তে — " data-en="With gratitude — ">শুভেচ্ছান্তে — </span>
+      <strong>Magic Powers Team</strong>
+    </div>
+  </div>
+
+  <script>
+    var DOWNLOAD_URL = "https://github.com/magic-powers/pikro/releases/latest/download/Pikro_Setup.exe";
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById("btn-bn").classList.toggle("active", lang === "bn");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.querySelectorAll("[data-bn][data-en]").forEach(function (el) {
+        el.textContent = el.getAttribute("data-" + lang);
+      });
+      try { localStorage.setItem("pikro_lang", lang); } catch (e) {}
+    }
+
+    (function () {
+      try {
+        var saved = localStorage.getItem("pikro_lang");
+        if (saved === "en") setLang("en");
+      } catch (e) {}
+
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("start") === "1") {
+        setTimeout(function () {
+          var a = document.createElement("a");
+          a.href = DOWNLOAD_URL;
+          a.rel = "noopener";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }, 650);
+      }
+    })();
+  </script>
+</body>
+</html>

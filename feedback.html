@@ -1,79 +1,93 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pikro Feedback &amp; Support — Magic Powers</title>
   <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #08080F; --card: #121220; --input: #1A1A2E;
-      --border: #262642; --gold: #F5C542; --cyan: #00D4FF;
-      --green: #00E676; --text: #FFFFFF; --muted: #A3A8BE;
+      --paper: #F9F4E8; --paper-deep: #F2E9D5; --card: #FDFBF5;
+      --maroon: #7E1318; --gold: #C8963E; --gold-line: rgba(196, 150, 62, 0.44);
+      --leaf: #26532B; --ink: #2A1B18; --muted: #65534C;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: "Segoe UI", system-ui, sans-serif;
-      background:
-        radial-gradient(circle at 15% 15%, rgba(224, 36, 224, 0.13), transparent 40%),
-        var(--bg);
-      color: var(--text); min-height: 100vh; padding: 36px 18px;
+      font-family: "Hind Siliguri", "Segoe UI", sans-serif;
+      background: var(--paper); color: var(--ink);
+      min-height: 100vh; padding: 34px 18px;
     }
     .wrap { max-width: 680px; margin: 0 auto; }
-    .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 800; font-size: 1.15rem; }
-    .brand img { width: 34px; height: 34px; border-radius: 9px; }
-    .back { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
-    .back:hover { color: var(--gold); }
+    .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 1.15rem; }
+    .brand img { width: 36px; height: 36px; border-radius: 9px; }
+    .back { color: var(--maroon); text-decoration: none; font-weight: 600; font-size: 0.94rem; }
     .card {
-      background: var(--card); border: 1px solid rgba(245, 197, 66, 0.3);
-      border-radius: 18px; padding: 26px;
+      background: var(--card); border: 1px solid var(--gold-line);
+      border-radius: 16px; padding: 26px;
+      box-shadow: 0 14px 34px rgba(68, 32, 22, 0.08);
     }
-    h1 { font-size: 1.55rem; color: var(--gold); margin-bottom: 6px; }
-    .sub { color: var(--muted); font-size: 0.93rem; margin-bottom: 22px; }
-    label { display: block; font-size: 0.86rem; font-weight: 600; color: #D5D9EA; margin: 14px 0 6px; }
+    h1 {
+      font-family: "Noto Serif Bengali", Georgia, serif;
+      font-size: 1.55rem; color: var(--maroon); margin-bottom: 6px;
+    }
+    .sub { color: var(--muted); font-size: 0.94rem; margin-bottom: 18px; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; color: var(--ink); margin: 14px 0 6px; }
     input, select, textarea {
-      width: 100%; background: var(--input); color: #fff;
-      border: 1px solid var(--border); border-radius: 10px;
-      padding: 11px 13px; font-family: inherit; font-size: 0.94rem; outline: none;
+      width: 100%; background: var(--paper); color: var(--ink);
+      border: 1px solid var(--gold-line); border-radius: 10px;
+      padding: 11px 13px; font-family: inherit; font-size: 0.95rem; outline: none;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
-    textarea { resize: vertical; min-height: 110px; }
+    input:focus, select:focus, textarea:focus { border-color: var(--maroon); background: #fff; }
+    textarea { resize: vertical; min-height: 108px; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
     button {
-      padding: 11px 18px; border-radius: 10px; border: none; font-weight: 700;
-      font-size: 0.92rem; cursor: pointer;
+      padding: 11px 18px; border-radius: 10px; border: none; font-family: inherit;
+      font-weight: 600; font-size: 0.94rem; cursor: pointer;
     }
-    .btn-wa { background: #16A34A; color: #fff; }
-    .btn-mail { background: linear-gradient(135deg, #F5C542, #D49B1A); color: #090910; }
-    .btn-copy { background: var(--input); color: #fff; border: 1px solid var(--border); }
-    #status { margin-top: 14px; font-size: 0.88rem; color: var(--green); min-height: 20px; }
+    .btn-wa { background: var(--leaf); color: #fff; }
+    .btn-mail { background: var(--maroon); color: #FFF9EE; }
+    .btn-copy { background: var(--paper-deep); color: var(--ink); border: 1px solid var(--gold-line); }
+    #status { margin-top: 14px; font-size: 0.9rem; color: var(--leaf); min-height: 22px; font-weight: 600; }
     @media (max-width: 560px) { .row-2 { grid-template-columns: 1fr; } }
+  
+/* PIKRO_MOBILE_FIX_V2 */
+html, body { max-width: 100%; overflow-x: clip; }
+    @media (max-width: 560px) {
+      body { padding: 20px 14px; }
+      .top { flex-wrap: wrap; gap: 8px; }
+      .card { padding: 20px 16px; }
+      .actions button { width: 100%; }
+    }
+/* END_PIKRO_MOBILE_FIX_V2 */
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="top">
       <a class="brand" href="index.html">
-        <img src="assets/logo.png" alt="Pikro" onerror="this.style.display='none'" />
+        <img src="assets/logo.png" alt="Pikro" />
         <span>Pikro Support</span>
       </a>
-      <a class="back" href="index.html">← Back to Website</a>
+      <a class="back" href="index.html">← ওয়েবসাইটে ফিরুন</a>
     </div>
 
     <div class="card">
-      <h1>Send Feedback or Report an Issue</h1>
-      <p class="sub">Share suggestions, feature requests, or bug reports directly with Magic Powers. If you faced an error, click <strong>Copy Error Log</strong> inside Pikro Settings and paste it below.</p>
+      <h1>Feedback ও Support</h1>
+      <p class="sub">আপনার মতামত, নতুন ফিচারের পরামর্শ বা কোনো সমস্যার কথা সরাসরি Magic Powers-কে জানান। সফটওয়্যারে কোনো এরর এলে Settings থেকে <strong>Copy Error Log</strong> করে নিচে পেস্ট করে দিন।</p>
 
       <div class="row-2">
         <div>
-          <label for="category">Topic</label>
+          <label for="category">বিষয় (Topic)</label>
           <select id="category">
-            <option value="Feature Request">Feature Request / Suggestion</option>
-            <option value="Bug Report">Bug Report / Error</option>
-            <option value="License Help">Pro License / Activation Help</option>
-            <option value="General Feedback">General Feedback</option>
+            <option value="Feature Request">নতুন ফিচারের পরামর্শ (Feature Request)</option>
+            <option value="Bug Report">কোনো সমস্যা / Error (Bug Report)</option>
+            <option value="License Help">Pro License / Activation সহায়তা</option>
+            <option value="General Feedback">সাধারণ মতামত (Feedback)</option>
           </select>
         </div>
         <div>
@@ -82,19 +96,19 @@
         </div>
       </div>
 
-      <label for="studio">Your Name / Studio Name</label>
-      <input id="studio" type="text" placeholder="e.g., Rahul Studio, Kolkata" />
+      <label for="studio">আপনার নাম / Studio Name</label>
+      <input id="studio" type="text" placeholder="যেমন: Protirup Studio, Kolkata" />
 
-      <label for="message">Message *</label>
-      <textarea id="message" placeholder="Tell us what you liked, what feature you want, or what issue occurred..."></textarea>
+      <label for="message">আপনার বার্তা (Message) *</label>
+      <textarea id="message" placeholder="সহজ ভাষায় লিখুন কী ভালো লেগেছে বা কী সমস্যা হচ্ছে..."></textarea>
 
-      <label for="errorlog">Error Log (Optional — paste from Pikro Settings → Copy Error Log)</label>
-      <textarea id="errorlog" style="min-height: 75px; font-family: Consolas, monospace; font-size: 0.82rem;" placeholder="Optional technical error log..."></textarea>
+      <label for="errorlog">Error Log (যদি থাকে — Pikro Settings → Copy Error Log)</label>
+      <textarea id="errorlog" style="min-height: 74px; font-family: Consolas, monospace; font-size: 0.82rem;" placeholder="Optional technical error log..."></textarea>
 
       <div class="actions">
-        <button class="btn-wa" type="button" onclick="sendWhatsApp()">Send via WhatsApp</button>
-        <button class="btn-mail" type="button" onclick="sendEmail()">Send via Email</button>
-        <button class="btn-copy" type="button" onclick="copyReport()">Copy Report Text</button>
+        <button class="btn-wa" type="button" onclick="sendWhatsApp()">WhatsApp-এ পাঠান</button>
+        <button class="btn-mail" type="button" onclick="sendEmail()">Email-এ পাঠান</button>
+        <button class="btn-copy" type="button" onclick="copyReport()">Copy Report</button>
       </div>
       <div id="status"></div>
     </div>
@@ -114,8 +128,8 @@
       const msg = document.getElementById("message").value.trim();
       const log = document.getElementById("errorlog").value.trim();
       if (!msg) {
-        document.getElementById("status").style.color = "#FF6B81";
-        document.getElementById("status").textContent = "Please write a brief message before sending.";
+        document.getElementById("status").style.color = "#7E1318";
+        document.getElementById("status").textContent = "অনুগ্রহ করে পাঠানোর আগে বার্তাটি লিখুন।";
         return null;
       }
       let out = `[PIKRO ${cat}]\nVersion: v${ver}\nStudio: ${studio}\n\nMessage:\n${msg}`;
@@ -126,8 +140,8 @@
     function sendWhatsApp() {
       const report = buildReport();
       if (!report) return;
-      document.getElementById("status").style.color = "#00E676";
-      document.getElementById("status").textContent = "Opening WhatsApp...";
+      document.getElementById("status").style.color = "#26532B";
+      document.getElementById("status").textContent = "WhatsApp খোলা হচ্ছে...";
       window.open("https://wa.me/918597804480?text=" + encodeURIComponent(report), "_blank");
     }
 
@@ -138,8 +152,8 @@
       const ver = document.getElementById("version").value.trim() || "1.0.0";
       const subj = encodeURIComponent(`Pikro v${ver} — ${cat}`);
       const body = encodeURIComponent(report);
-      document.getElementById("status").style.color = "#00E676";
-      document.getElementById("status").textContent = "Opening Email app...";
+      document.getElementById("status").style.color = "#26532B";
+      document.getElementById("status").textContent = "Email অ্যাপ খোলা হচ্ছে...";
       window.location.href = `mailto:magicpowers.dev@gmail.com?subject=${subj}&body=${body}`;
     }
 
@@ -147,8 +161,8 @@
       const report = buildReport();
       if (!report) return;
       navigator.clipboard.writeText(report).then(() => {
-        document.getElementById("status").style.color = "#00E676";
-        document.getElementById("status").textContent = "Report copied! You can paste it directly into WhatsApp or Email.";
+        document.getElementById("status").style.color = "#26532B";
+        document.getElementById("status").textContent = "রিপোর্ট কপি হয়েছে — সরাসরি WhatsApp বা Email-এ পেস্ট করতে পারেন।";
       });
     }
   </script>

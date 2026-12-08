@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pikro Installation Guide — 10-Step Visual Setup | Magic Powers</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F9F4E8; --paper-deep: #F2E9D5; --card: #FDFBF5;
+      --maroon: #7E1318; --maroon-deep: #5B0C10;
+      --gold: #C8963E; --gold-light: #E2BE74; --gold-line: rgba(196, 150, 62, 0.44);
+      --leaf: #26532B; --ink: #2A1B18; --muted: #65534C;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Hind Siliguri", "Segoe UI", sans-serif;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(200, 150, 62, 0.10), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(126, 19, 24, 0.06), transparent 38%);
+      color: var(--ink); min-height: 100vh; line-height: 1.66; padding-bottom: 54px;
+    }
+    a { color: inherit; text-decoration: none; }
+    code {
+      background: var(--paper-deep); padding: 1px 6px; border-radius: 5px;
+      font-family: Consolas, monospace; font-size: 0.88em; color: var(--maroon);
+    }
+
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(249, 244, 232, 0.93); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gold-line);
+    }
+    .nav-inner {
+      max-width: 980px; margin: 0 auto; padding: 0 20px;
+      height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.12rem; }
+    .brand img { width: 36px; height: 36px; border-radius: 9px; }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .lang-pill {
+      display: inline-flex; border: 1px solid var(--gold-line);
+      background: var(--card); border-radius: 999px; padding: 3px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 0.8rem; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--maroon); color: #FFF9EE; }
+    .back { color: var(--maroon); font-weight: 600; font-size: 0.92rem; }
+
+    .wrap { max-width: 980px; margin: 0 auto; padding: 34px 20px 0; }
+    .header-box { text-align: center; margin-bottom: 30px; }
+    .kicker {
+      font-size: 0.82rem; font-weight: 700; letter-spacing: 0.9px;
+      color: var(--gold); text-transform: uppercase;
+    }
+    h1 {
+      font-family: "Noto Serif Bengali", Georgia, serif;
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem); color: var(--maroon); margin: 6px 0 8px;
+    }
+    .header-box p { color: var(--muted); font-size: 1rem; max-width: 650px; margin: 0 auto; }
+
+    .step-list { display: flex; flex-direction: column; gap: 20px; }
+    .step-card {
+      background: var(--card); border: 1px solid var(--gold-line);
+      border-radius: 16px; padding: 22px 24px;
+      display: grid; grid-template-columns: 1fr 1.05fr; gap: 24px; align-items: center;
+      box-shadow: 0 12px 28px rgba(68, 32, 22, 0.06);
+    }
+    .step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .num {
+      width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%;
+      background: var(--maroon); color: #FFF9EE;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.96rem;
+    }
+    .step-card h2 { font-size: 1.15rem; color: var(--maroon); line-height: 1.3; }
+    .step-card p { color: var(--ink); font-size: 0.97rem; }
+    .tip {
+      margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+      background: var(--paper-deep); border-left: 3px solid var(--gold);
+      font-size: 0.9rem; color: var(--ink);
+    }
+
+    .shot-box {
+      position: relative; border-radius: 12px; overflow: hidden;
+      border: 1px solid rgba(42, 27, 24, 0.16);
+      background: #14141D; cursor: zoom-in;
+      box-shadow: 0 10px 24px rgba(42, 20, 14, 0.12);
+    }
+    .shot-box img { width: 100%; height: auto; display: block; }
+    .zoom-tag {
+      position: absolute; right: 10px; bottom: 10px;
+      background: rgba(20, 14, 14, 0.8); color: #FFF9EE;
+      font-size: 0.74rem; font-weight: 600; padding: 4px 10px;
+      border-radius: 999px; border: 1px solid rgba(226, 190, 116, 0.45);
+    }
+
+    .extra-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px; margin-top: 26px;
+    }
+    .info-card {
+      background: var(--card); border: 1px solid var(--gold-line);
+      border-radius: 16px; padding: 22px;
+    }
+    .info-card h3 { color: var(--maroon); font-size: 1.08rem; margin-bottom: 6px; }
+    .info-card p { color: var(--muted); font-size: 0.94rem; }
+
+    .cta-box {
+      margin-top: 26px; text-align: center;
+      background: var(--paper-deep); border: 1px dashed var(--gold);
+      border-radius: 16px; padding: 26px 20px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; font-family: inherit;
+      font-weight: 600; font-size: 0.95rem; cursor: pointer; border: none;
+    }
+    .btn-maroon { background: linear-gradient(135deg, var(--maroon), var(--maroon-deep)); color: #FFF9EE; }
+    .btn-leaf { background: var(--leaf); color: #F7FDF7; }
+    .btn-outline { background: var(--card); color: var(--maroon); border: 1px solid var(--gold-line); }
+
+    .lightbox {
+      position: fixed; inset: 0; z-index: 120;
+      background: rgba(16, 10, 10, 0.9);
+      display: none; align-items: center; justify-content: center;
+      padding: 20px; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw; max-height: 92vh;
+      border-radius: 10px; border: 2px solid var(--gold-light);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    @media (max-width: 780px) {
+      .step-card { grid-template-columns: 1fr; padding: 18px; }
+    }
+  
+/* PIKRO_MOBILE_FIX_V2 */
+html, body { max-width: 100%; overflow-x: clip; }
+    @media (max-width: 640px) {
+      .nav-inner { height: auto; flex-wrap: wrap; padding: 10px 14px; gap: 8px; }
+      .brand { font-size: 0.98rem; gap: 8px; }
+      .brand img { width: 30px; height: 30px; }
+      .nav-right { width: 100%; justify-content: space-between; padding-top: 6px; border-top: 1px solid rgba(196, 150, 62, 0.25); }
+      .wrap { padding: 22px 14px 0; }
+      .btn-row .btn { width: 100%; }
+    }
+/* END_PIKRO_MOBILE_FIX_V2 */
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.png" alt="Pikro" />
+        <span>Pikro Installation Guide</span>
+      </a>
+      <div class="nav-right">
+        <div class="lang-pill">
+          <button class="lang-btn active" id="btn-bn" type="button" onclick="setLang('bn')">বাংলা</button>
+          <button class="lang-btn" id="btn-en" type="button" onclick="setLang('en')">EN</button>
+        </div>
+        <a class="back" href="index.html" data-bn="← ওয়েবসাইটে ফিরুন" data-en="← Back to Home">← ওয়েবসাইটে ফিরুন</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="header-box">
+      <span class="kicker">Visual Step-by-Step Setup</span>
+      <h1 data-bn="ছবি দেখে ১ মিনিটে Pikro ইনস্টল করুন" data-en="Install Pikro in 1 Minute — Visual Guide">
+        ছবি দেখে ১ মিনিটে Pikro ইনস্টল করুন
+      </h1>
+      <p data-bn="Windows 10 এবং Windows 11 (64-bit) পিসিতে নিচের ১০টি সহজ ধাপ অনুসরণ করুন। যেকোনো ছবি বড় করে দেখতে ক্লিক করুন।"
+         data-en="Follow these 10 simple steps on Windows 10 &amp; Windows 11 (64-bit). Click any screenshot to zoom in.">
+        Windows 10 এবং Windows 11 (64-bit) পিসিতে নিচের ১০টি সহজ ধাপ অনুসরণ করুন। যেকোনো ছবি বড় করে দেখতে ক্লিক করুন।
+      </p>
+    </div>
+
+    <div class="step-list">
+      <article class="step-card">
+        <div class="step-text">
+          <div class="step-head">
+            <span class="num">1</span>
+            <h2 data-bn="নীল স্ক্রিন এলে 'More info'-তে ক্লিক করুন" data-en="Click 'More info' on the Blue Screen">নীল স্ক্রিন এলে 'More info'-তে ক্লিক করুন</h2>
+          </div>
+          <p data-bn-html="প্রথমবার <code>Pikro_Setup.exe</code>-এ ডাবল-ক্লিক করলে Windows থেকে <strong>Windows protected your PC</strong> লেখা নীল স্ক্রিন আসতে পারে। নতুন ইন্ডিপেন্ডেন্ট সফটওয়্যার বলে এটি দেখায় — ভয়ের কিছু নেই। বামদিকে থাকা <strong>More info</strong> লেখাটিতে ক্লিক করুন।" data-en-html="When you double-click <code>Pikro_Setup.exe</code> for the first time, Windows may show <strong>Windows protected your PC</strong>. This is normal for independent apps — simply click <strong>More info</strong>.">প্রথমবার <code>Pikro_Setup.exe</code>-এ ডাবল-ক্লিক করলে Windows থেকে <strong>Windows protected your PC</strong> লেখা নীল স্ক্রিন আসতে পারে। নতুন ইন্ডিপেন্ডেন্ট সফটওয়্যার বলে এটি দেখায় — ভয়ের কিছু নেই। বামদিকে থাকা <strong>More info</strong> লেখাটিতে ক্লিক করুন।</p>
+          <div class="tip" data-bn-html="নোট: আপনার পিসিতে এই নীল স্ক্রিন না এলে সরাসরি ৩ নম্বর ধাপে চলে যান।" data-en-html="Note: If this blue screen does not appear on your PC, jump straight to Step 3.">নোট: আপনার পিসিতে এই নীল স্ক্রিন না এলে সরাসরি ৩ নম্বর ধাপে চলে যান।</div>
+        </div>
+          <div class="shot-box" onclick="openLightbox('assets/install/step_01.png')">
+            <img src="assets/install/step_01.png" alt="Pikro Install Step 1" loading="lazy" />
+            <span class="zoom-tag" data-bn="বড় করে দেখুন" data-en="Click to zoom">বড় করে দেখুন</span>
+          </div>
+      </article>
+      <article class="step-card">
+        <div class="step-text">
+          <div class="step-head">
+            <span class="num">2</span>
+            <h2 data-bn="এবার 'Run anyway' বাটনে ক্লিক করুন" data-en="Click the 'Run anyway' Button">এবার 'Run anyway' বাটনে ক্লিক করুন</h2>
+          </div>
+          <p data-bn-html="More info-তে ক্লিক করলেই নিচে নতুন <strong>Run anyway</strong> বাটন চলে আসবে। ইনস্টলার চালু করতে <strong>Run anyway</strong> বাটনে ক্লিক করুন।" data-en-html="Clicking More info reveals the <strong>Run anyway</strong> button below. Click <strong>Run anyway</strong> to start the Pikro installer safely.">More info-তে ক্লিক করলেই নিচে নতুন <strong>Run anyway</strong> বাটন চলে আসবে। ইনস্টলার চালু করতে <strong>Run anyway</strong> বাটনে ক্লিক করুন।</p>
+        </div>
+          <div class="shot-box" onclick="openLightbox('assets/install/step_02.png')">
+            <img src="assets/install/step_02.png" alt="Pikro Install Step 2" loading="lazy" />
+            <span class="zoom-tag" data-bn="বড় করে দেখুন" data-en="Click to zoom">বড় করে দেখুন</span>
+          </div>
+      </article>
+      <article class="step-card">
+        <div class="step-text">
+          <div class="step-head">
+            <span class="num">3</span>
+            <h2 data-bn="Windows অনুমতি দিন (Click 'Yes')" data-en="Allow Windows Permission (Click 'Yes')">Windows অনুমতি দিন (Click 'Yes')</h2>
+          </div>
+          <p data-bn-html="এবার Windows থেকে ইনস্টল করার অনুমতির পপ-আপ আসবে। এখানে নীল রঙের <strong>Yes</strong> বাটনে ক্লিক করুন।" data-en-html="Windows User Account Control will ask for permission to install <code>Pikro_Setup.exe</code>. Click the blue <strong>Yes</strong> button.">এবার Windows থেকে ইনস্টল করার অনুমতির পপ-আপ আসবে। এখানে নীল রঙের <strong>Yes</strong> বাটনে ক্লিক করুন।</p>
+        </div>
+          <div class="shot-box" onclick="openLightbox('assets/install/step_03.png')">
+            <img src="assets/install/step_03.png" alt="Pikro Install Step 3" loading="lazy" />
+            <span class="zoom-tag" data-bn="বড় করে দেখুন" data-en="Click to zoom">বড় করে দেখুন</span>
+          </div>
+      </article>
+      <article class="step-card">
+        <div class="step-text">
+          <div class="step-head">
+            <span class="num">4</span>
+            <h2 data-bn="License Agreement গ্রহণ করুন" data-en="Accept the License Agreement">License Agreement গ্রহণ করুন</h2>
+          </div>
+          <p data-bn-html="বামদিকে <strong>I accept the agreement</strong> অপশনটি সিলেক্ট করে নিচে <strong>Next</strong> বাটনে ক্লিক করুন।" data-en-html="Select <strong>I accept the agreement</strong> and click <strong>Next</strong> to proceed.">বামদিকে <strong>I accept the agreement</strong> অপশনটি সিলেক্ট করে নিচে <strong>Next</strong> বাটনে ক্লিক করুন।</p>
+        </div>
+          <div class="shot-box" onclick="openLightbox('assets/install/step_04.png')">
+            <img src="assets/install/step_04.png" alt="Pikro Install Step 4" loading="lazy" />
+            <span class="zoom-tag" data-bn="বড় করে দেখুন" data-en="Click to zoom">বড় করে দেখুন</span>
+          </div>
+      </article>
+      <article class="step-card">
+        <div class="step-text">
+          <div class="step-head">
+            <span class="num">5</span>
+            <h2 data-bn="ইনস্টল ফোল্ডার ঠিক রাখুন (Click 'Next')" data-en="Keep Default Install Folder (Click 'Next')">ইনস্টল ফোল্ডার ঠিক রাখুন (Click 'Next')</h2>
+          </div>
+          <p data-bn-html="এখানে কোনো কিছু বদলানোর দরকার নেই (ডিফল্ট <code>C:\Program Files\Pikro</code> থাকবে)। সরাসরি <strong>Next</strong> চাপুন।" data-en-html="Leave the default destination folder (<code>C:\Program Files\Pikro</code>) as is and click <strong>Next</strong>.">এখানে কোনো কিছু বদলানোর দরকার নেই (ডিফল্ট <code>C:\Program Files\Pikro</code> থাকবে)। সরাসরি <strong>Next</strong> চাপুন।</p>
+        </div>
+          <div class="shot-box" onclick="openLightbox('assets/install/step_05.png')">
+            <img src="assets/install/step_05.png" alt="Pikro Install Step 5" loading="lazy" />
+            <span class="zoom-tag" data-bn="বড় করে দেখুন" data-en="Click to zoom">বড় করে দেখুন</span>
+          </div>
+      </article>
+      <article class="step-card">
+        <div class="step-text">
+          <div class="step-head">
+            <span class="num">6</span>
+            <h2 data-bn="Start Menu ফোল্ডার সিলেক্ট করুন" data-en="Select Start Menu Folder">Start Menu ফোল্ডার সিলেক্ট করুন</h2>
+          </div>
+          <p data-bn-html="Start Menu-তে Pikro যুক্ত করতে সরাসরি <strong>Next</strong> বাটনে ক্লিক করুন।" data-en-html="Keep the default Start Menu folder name and click <strong>Next</strong>.">Start Menu-তে Pikro যুক্ত করতে সরাসরি <strong>Next</strong> বাটনে ক্লিক করুন।</p>
+        </div>
+          <div class="shot-box" onclick="openLightbox('assets/install/step_06.png')">
+            <img src="assets/install/step_06.png" alt="Pikro Install Step 6" loading="lazy" />
+            <span class="zoom-tag" data-bn="বড় করে দেখুন" data-en="Click to zoom">বড় করে দেখুন</span>
+          </div>
+      </article>
+      <article class="step-card">
+        <div class="step-text">
+          <div class="step-head">
+            <span class="num">7</span>
+            <h2 data-bn="Desktop Shortcut টিক রেখে 'Next' চাপুন" data-en="Keep Desktop Shortcut Checked & Click 'Next'">Desktop Shortcut টিক রেখে 'Next' চাপুন</h2>
+          </div>
+          <p data-bn-html="<strong>Create a desktop shortcut</strong> বক্সটিতে টিক (✓) রাখা অবস্থায় <strong>Next</strong> চাপুন, যাতে ডেস্কটপ থেকেই ১ ক্লিকে Pikro ওপেন করা যায়।" data-en-html="Keep <strong>Create a desktop shortcut</strong> checked and click <strong>Next</strong> for quick access from your Desktop."><strong>Create a desktop shortcut</strong> বক্সটিতে টিক (✓) রাখা অবস্থায় <strong>Next</strong> চাপুন, যাতে ডেস্কটপ থেকেই ১ ক্লিকে Pikro ওপেন করা যায়।</p>
+        </div>
+          <div class="shot-box" onclick="openLightbox('assets/install/step_07.png')">
+            <img src="assets/install/step_07.png" alt="Pikro Install Step 7" loading="lazy" />
+            <span class="zoom-tag" data-bn="বড় করে দেখুন" data-en="Click to zoom">বড় করে দেখুন</span>
+          </div>
+      </article>
+      <article class="step-card">
+        <div class="step-text">
+          <div class="step-head">
+            <span class="num">8</span>
+            <h2 data-bn="ইনস্টলেশন শুরু করুন (Click 'Install')" data-en="Start Installation (Click 'Install')">ইনস্টলেশন শুরু করুন (Click 'Install')</h2>
+          </div>
+          <p data-bn-html="সব সেটিংস তৈরি — এবার নিচে <strong>Install</strong> বাটনে ক্লিক করলেই মাত্র ১০ সেকেন্ডে ইনস্টল হয়ে যাবে।" data-en-html="Everything is ready — click <strong>Install</strong> and setup will complete in about 10 seconds.">সব সেটিংস তৈরি — এবার নিচে <strong>Install</strong> বাটনে ক্লিক করলেই মাত্র ১০ সেকেন্ডে ইনস্টল হয়ে যাবে।</p>
+        </div>
+          <div class="shot-box" onclick="openLightbox('assets/install/step_08.png')">
+            <img src="assets/install/step_08.png" alt="Pikro Install Step 8" loading="lazy" />
+            <span class="zoom-tag" data-bn="বড় করে দেখুন" data-en="Click to zoom">বড় করে দেখুন</span>
+          </div>
+      </article>
+      <article class="step-card">
+        <div class="step-text">
+          <div class="step-head">
+            <span class="num">9</span>
+            <h2 data-bn="ইনস্টল সম্পন্ন (Click 'Finish')" data-en="Setup Complete (Click 'Finish')">ইনস্টল সম্পন্ন (Click 'Finish')</h2>
+          </div>
+          <p data-bn-html="<strong>Launch Pikro</strong> টিক করা অবস্থায় <strong>Finish</strong> বাটনে ক্লিক করলেই Pikro নিজে থেকেই চালু হয়ে যাবে।" data-en-html="Keep <strong>Launch Pikro</strong> checked and click <strong>Finish</strong> to launch Pikro immediately."><strong>Launch Pikro</strong> টিক করা অবস্থায় <strong>Finish</strong> বাটনে ক্লিক করলেই Pikro নিজে থেকেই চালু হয়ে যাবে।</p>
+        </div>
+          <div class="shot-box" onclick="openLightbox('assets/install/step_09.png')">
+            <img src="assets/install/step_09.png" alt="Pikro Install Step 9" loading="lazy" />
+            <span class="zoom-tag" data-bn="বড় করে দেখুন" data-en="Click to zoom">বড় করে দেখুন</span>
+          </div>
+      </article>
+      <article class="step-card">
+        <div class="step-text">
+          <div class="step-head">
+            <span class="num">10</span>
+            <h2 data-bn="Pikro ব্যবহারের জন্য তৈরি!" data-en="Pikro Is Ready to Use!">Pikro ব্যবহারের জন্য তৈরি!</h2>
+          </div>
+          <p data-bn-html="অভিনন্দন! আপনার পিসিতে <strong>Pikro v1.0</strong> চালু হয়ে গেছে। এবার <strong>4. Settings &amp; License</strong> থেকে আপনার Studio Name ও Logo বসিয়ে ১৫টি ছবি দিয়ে Free Trial টেস্ট করুন।" data-en-html="Congratulations! <strong>Pikro v1.0</strong> is now open on your PC. Visit <strong>4. Settings &amp; License</strong> to set your Studio Name &amp; Logo, and test the 15-photo Free Trial.">অভিনন্দন! আপনার পিসিতে <strong>Pikro v1.0</strong> চালু হয়ে গেছে। এবার <strong>4. Settings &amp; License</strong> থেকে আপনার Studio Name ও Logo বসিয়ে ১৫টি ছবি দিয়ে Free Trial টেস্ট করুন।</p>
+        </div>
+          <div class="shot-box" onclick="openLightbox('assets/install/step_10.png')">
+            <img src="assets/install/step_10.png" alt="Pikro Install Step 10" loading="lazy" />
+            <span class="zoom-tag" data-bn="বড় করে দেখুন" data-en="Click to zoom">বড় করে দেখুন</span>
+          </div>
+      </article>
+    </div>
+
+    <div class="extra-grid">
+      <div class="info-card">
+        <h3 data-bn="Lifetime Pro অ্যাক্টিভেট করার নিয়ম" data-en="How to Activate Lifetime Pro">
+          Lifetime Pro অ্যাক্টিভেট করার নিয়ম
+        </h3>
+        <p data-bn="Pikro-র '4. Settings &amp; License' ট্যাব থেকে 'Copy Machine ID' চাপুন। সেই ID-টি WhatsApp (+91 8597804480)-এ পাঠালেই আপনার স্থায়ী Activation Key পেয়ে যাবেন। Key পেস্ট করে 'Activate Pro' চাপলেই আনলিমিটেড প্রো চালু হয়ে যাবে।"
+           data-en="Open '4. Settings &amp; License' and click 'Copy Machine ID'. Send your ID on WhatsApp (+91 8597804480) to receive your permanent Activation Key, paste it, and click 'Activate Pro'.">
+          Pikro-র '4. Settings &amp; License' ট্যাব থেকে 'Copy Machine ID' চাপুন। সেই ID-টি WhatsApp (+91 8597804480)-এ পাঠালেই আপনার স্থায়ী Activation Key পেয়ে যাবেন। Key পেস্ট করে 'Activate Pro' চাপলেই আনলিমিটেড প্রো চালু হয়ে যাবে।
+        </p>
+      </div>
+      <div class="info-card">
+        <h3 data-bn="ভবিষ্যতে Update ও Safe Rollback" data-en="Future Updates &amp; Safe Rollback">
+          ভবিষ্যতে Update ও Safe Rollback
+        </h3>
+        <p data-bn="নতুন ভার্সন এলে পুরনো Pikro আনইনস্টল করবেন না — নতুন ইনস্টলার সরাসরি চালালেই আপনার সব ক্লায়েন্ট, সেটিংস ও লাইসেন্স সুরক্ষিত রেখে আপডেট হয়ে যাবে। আর Settings থেকে ১ ক্লিকেই আগের ভার্সনে ফেরা যাবে।"
+           data-en="Never uninstall Pikro to update — run the new installer directly to update in-place with zero data loss, and roll back anytime in 1 click from Settings.">
+          নতুন ভার্সন এলে পুরনো Pikro আনইনস্টল করবেন না — নতুন ইনস্টলার সরাসরি চালালেই আপনার সব ক্লায়েন্ট, সেটিংস ও লাইসেন্স সুরক্ষিত রেখে আপডেট হয়ে যাবে। আর Settings থেকে ১ ক্লিকেই আগের ভার্সনে ফেরা যাবে।
+        </p>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <strong style="color: var(--maroon); font-size: 1.06rem;"
+              data-bn="ইনস্টল করতে কোনো সাহায্য লাগলে সরাসরি WhatsApp করুন।"
+              data-en="Need help installing? Message us directly on WhatsApp.">
+        ইনস্টল করতে কোনো সাহায্য লাগলে সরাসরি WhatsApp করুন।
+      </strong>
+      <div class="btn-row">
+        <a class="btn btn-maroon" href="thank-you.html?start=1">Download Free Trial</a>
+        <a class="btn btn-leaf" target="_blank" rel="noopener"
+           href="https://wa.me/918597804480?text=Hi%20Magic%20Powers%2C%20I%20need%20help%20installing%20Pikro.">WhatsApp Support</a>
+        <a class="btn btn-outline" href="index.html" data-bn="← ওয়েবসাইটে ফিরুন" data-en="← Back to Website">← ওয়েবসাইটে ফিরুন</a>
+      </div>
+    </div>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Pikro Setup Step Zoom" />
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById("btn-bn").classList.toggle("active", lang === "bn");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.querySelectorAll("[data-bn][data-en]").forEach(function (el) {
+        el.textContent = el.getAttribute("data-" + lang);
+      });
+      document.querySelectorAll("[data-bn-html][data-en-html]").forEach(function (el) {
+        el.innerHTML = el.getAttribute("data-" + lang + "-html");
+      });
+      try { localStorage.setItem("pikro_lang", lang); } catch (e) {}
+    }
+
+    function openLightbox(src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    (function () {
+      try {
+        var saved = localStorage.getItem("pikro_lang");
+        if (saved === "en") setLang("en");
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
