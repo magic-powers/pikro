@@ -123,7 +123,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 
     function buildReport() {
       const cat = document.getElementById("category").value;
-      const ver = document.getElementById("version").value.trim() || "1.0.0";
+      const ver = (document.getElementById("version").value.trim() || "1.0.0").replace(/^v/i, "");
       const studio = document.getElementById("studio").value.trim() || "Not provided";
       const msg = document.getElementById("message").value.trim();
       const log = document.getElementById("errorlog").value.trim();
@@ -149,7 +149,7 @@ html, body { max-width: 100%; overflow-x: clip; }
       const report = buildReport();
       if (!report) return;
       const cat = document.getElementById("category").value;
-      const ver = document.getElementById("version").value.trim() || "1.0.0";
+      const ver = (document.getElementById("version").value.trim() || "1.0.0").replace(/^v/i, "");
       const subj = encodeURIComponent(`Pikro v${ver} — ${cat}`);
       const body = encodeURIComponent(report);
       document.getElementById("status").style.color = "#26532B";

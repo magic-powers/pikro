@@ -180,12 +180,25 @@ html, body { max-width: 100%; overflow-x: clip; }
         </a>
       </div>
 
+      
+      <div id="mobile-pc-tip" style="display:none; margin: 16px auto 4px; max-width: 600px; padding: 12px 15px; border-radius: 12px; background: #FFF8E6; border: 1px solid #C8963E; font-size: 0.9rem; color: #2A1B18; text-align: left;">
+        <strong style="color:#7E1318;" data-bn="ফোন থেকে ডাউনলোড করছেন?" data-en="Downloading from a smartphone?">ফোন থেকে ডাউনলোড করছেন?</strong>
+        <span data-bn=" Pikro হলো Windows 10/11 কম্পিউটারের সফটওয়্যার — ফোনে এটি ওপেন হবে না। ডাউনলোড করা ফাইলটি পিসিতে কপি করে ইনস্টল করুন, অথবা নিচের বাটন থেকে লিংক কপি করে পিসিতে খুলুন।"
+              data-en=" Pikro is a Windows 10/11 desktop software and will not run on phones. Transfer the file to your PC, or copy the website link below to open on your computer.">
+          Pikro হলো Windows 10/11 কম্পিউটারের সফটওয়্যার — ফোনে এটি ওপেন হবে না। ডাউনলোড করা ফাইলটি পিসিতে কপি করে ইনস্টল করুন, অথবা নিচের বাটন থেকে লিংক কপি করে পিসিতে খুলুন।
+        </span>
+        <div style="margin-top:8px;">
+          <button type="button" onclick="copyPcLink(this)" style="background:#7E1318; color:#FFF9EE; border:none; border-radius:8px; padding:6px 12px; font-family:inherit; font-size:0.84rem; font-weight:600; cursor:pointer;"
+                  data-bn="PC-র জন্য ওয়েবসাইট লিংক কপি করুন" data-en="Copy Website Link for PC">PC-র জন্য ওয়েবসাইট লিংক কপি করুন</button>
+        </div>
+      </div>
+
       <div class="btn-row">
         <a class="btn btn-maroon" href="install-guide.html">
           Read Installation Guide
         </a>
         <a class="btn btn-leaf" target="_blank" rel="noopener"
-           href="https://wa.me/918597804480?text=Hi%20Magic%20Powers%2C%20I%20just%20downloaded%20Pikro%20and%20need%20help%20or%20want%20to%20activate%20Pro."
+           href="https://wa.me/918597804480?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%20Magic%20Powers%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%8F%E0%A6%87%E0%A6%AE%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%B0%20Pikro%20%E0%A6%A1%E0%A6%BE%E0%A6%89%E0%A6%A8%E0%A6%B2%E0%A7%8B%E0%A6%A1%20%E0%A6%95%E0%A6%B0%E0%A7%87%E0%A6%9B%E0%A6%BF%E0%A5%A4%20%E0%A6%8F%E0%A6%9F%E0%A6%BF%20%E0%A6%B8%E0%A7%87%E0%A6%9F%E0%A6%86%E0%A6%AA%20%E0%A6%95%E0%A6%B0%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%20Pro%20%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%E0%A6%A8%20%E0%A6%A8%E0%A6%BF%E0%A7%9F%E0%A7%87%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%BF%E0%A6%9B%E0%A7%81%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%B0%20%E0%A6%86%E0%A6%9B%E0%A7%87%E0%A5%A4" data-bn-href="https://wa.me/918597804480?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%20Magic%20Powers%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%8F%E0%A6%87%E0%A6%AE%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%B0%20Pikro%20%E0%A6%A1%E0%A6%BE%E0%A6%89%E0%A6%A8%E0%A6%B2%E0%A7%8B%E0%A6%A1%20%E0%A6%95%E0%A6%B0%E0%A7%87%E0%A6%9B%E0%A6%BF%E0%A5%A4%20%E0%A6%8F%E0%A6%9F%E0%A6%BF%20%E0%A6%B8%E0%A7%87%E0%A6%9F%E0%A6%86%E0%A6%AA%20%E0%A6%95%E0%A6%B0%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%20Pro%20%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%E0%A6%A8%20%E0%A6%A8%E0%A6%BF%E0%A7%9F%E0%A7%87%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%BF%E0%A6%9B%E0%A7%81%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%B0%20%E0%A6%86%E0%A6%9B%E0%A7%87%E0%A5%A4" data-en-href="https://wa.me/918597804480?text=Hi%20Magic%20Powers%2C%20I%20just%20downloaded%20Pikro%20and%20have%20a%20quick%20question%20about%20setup%20or%20upgrading%20to%20Pro."
            data-bn="WhatsApp-এ যোগাযোগ করুন" data-en="Contact on WhatsApp">
           WhatsApp-এ যোগাযোগ করুন
         </a>
@@ -228,12 +241,25 @@ html, body { max-width: 100%; overflow-x: clip; }
   <script>
     var DOWNLOAD_URL = "https://github.com/magic-powers/pikro/releases/latest/download/Pikro_Setup.exe";
 
+    
+    function copyPcLink(btn) {
+      var url = "https://magic-powers.github.io/pikro/";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () {
+          btn.textContent = document.documentElement.lang === "en" ? "Link Copied! Open on PC" : "লিংক কপি হয়েছে! এবার পিসিতে খুলুন";
+        });
+      }
+    }
+
     function setLang(lang) {
       document.documentElement.lang = lang;
       document.getElementById("btn-bn").classList.toggle("active", lang === "bn");
       document.getElementById("btn-en").classList.toggle("active", lang === "en");
       document.querySelectorAll("[data-bn][data-en]").forEach(function (el) {
         el.textContent = el.getAttribute("data-" + lang);
+      });
+            document.querySelectorAll("[data-bn-href][data-en-href]").forEach(function (el) {
+        el.setAttribute("href", el.getAttribute("data-" + lang + "-href"));
       });
       try { localStorage.setItem("pikro_lang", lang); } catch (e) {}
     }
@@ -244,6 +270,11 @@ html, body { max-width: 100%; overflow-x: clip; }
         if (saved === "en") setLang("en");
       } catch (e) {}
 
+      if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) {
+        var tip = document.getElementById("mobile-pc-tip");
+        if (tip) tip.style.display = "block";
+      }
+
       var params = new URLSearchParams(window.location.search);
       if (params.get("start") === "1") {
         setTimeout(function () {
@@ -253,6 +284,15 @@ html, body { max-width: 100%; overflow-x: clip; }
           document.body.appendChild(a);
           a.click();
           a.remove();
+          try { window.history.replaceState({}, document.title, window.location.pathname); } catch (e) {}
+          var msg = document.getElementById("dl-msg");
+          if (msg) {
+            msg.setAttribute("data-bn", "ডাউনলোড শুরু হয়ে গেছে (Pikro_Setup.exe • 21 MB)।");
+            msg.setAttribute("data-en", "Your download has started (Pikro_Setup.exe • 21 MB).");
+            msg.textContent = document.documentElement.lang === "en"
+              ? msg.getAttribute("data-en")
+              : msg.getAttribute("data-bn");
+          }
         }, 650);
       }
     })();
