@@ -13,9 +13,10 @@
       --paper: #F9F4E8; --paper-deep: #F2E9D5; --card: #FDFBF5;
       --maroon: #7E1318; --maroon-deep: #5B0C10;
       --gold: #C8963E; --gold-light: #E2BE74; --gold-line: rgba(196, 150, 62, 0.45);
-      --leaf: #26532B; --ink: #2A1B18; --muted: #65534C;
+      --leaf: #26532B; --leaf-hover: #1E4422; --ink: #2A1B18; --muted: #65534C;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: clip; }
     body {
       font-family: "Hind Siliguri", "Segoe UI", sans-serif;
       background-color: var(--paper);
@@ -25,16 +26,16 @@
       color: var(--ink);
       min-height: 100vh;
       line-height: 1.65;
-      padding: 28px 18px 46px;
+      padding: 26px 18px 48px;
     }
     a { color: inherit; text-decoration: none; }
-    .wrap { max-width: 780px; margin: 0 auto; }
+    .wrap { max-width: 840px; margin: 0 auto; }
 
     .top {
       display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 26px; gap: 12px;
+      margin-bottom: 24px; gap: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.18rem; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; }
     .brand img { width: 38px; height: 38px; border-radius: 10px; }
     .top-right { display: flex; align-items: center; gap: 12px; }
     .lang-pill {
@@ -53,7 +54,7 @@
       background: var(--card);
       border: 1px solid var(--gold-line);
       border-radius: 20px;
-      padding: 36px 30px;
+      padding: 34px 28px 30px;
       text-align: center;
       box-shadow: 0 18px 42px rgba(68, 32, 22, 0.09);
       position: relative;
@@ -65,8 +66,8 @@
       background: linear-gradient(90deg, var(--maroon), var(--gold), var(--maroon));
     }
     .check-circle {
-      width: 68px; height: 68px; border-radius: 50%;
-      margin: 0 auto 18px;
+      width: 64px; height: 64px; border-radius: 50%;
+      margin: 0 auto 16px;
       background: rgba(38, 83, 43, 0.11);
       border: 1.5px solid rgba(38, 83, 43, 0.35);
       display: flex; align-items: center; justify-content: center;
@@ -74,62 +75,105 @@
     }
     h1 {
       font-family: "Noto Serif Bengali", Georgia, serif;
-      font-size: clamp(1.65rem, 3.4vw, 2.3rem);
-      color: var(--maroon); line-height: 1.28; margin-bottom: 12px;
+      font-size: clamp(1.6rem, 3.3vw, 2.25rem);
+      color: var(--maroon); line-height: 1.28; margin-bottom: 10px;
     }
     .gratitude {
-      font-size: 1.06rem; color: var(--ink);
-      max-width: 620px; margin: 0 auto 22px;
+      font-size: 1.04rem; color: var(--ink);
+      max-width: 640px; margin: 0 auto 20px;
     }
     .dl-status {
       display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center;
-      gap: 10px; padding: 12px 18px; border-radius: 12px;
+      gap: 8px; padding: 11px 18px; border-radius: 12px;
       background: var(--paper-deep); border: 1px dashed var(--gold);
-      font-size: 0.94rem; color: var(--ink); margin-bottom: 24px;
+      font-size: 0.93rem; color: var(--ink); margin-bottom: 10px;
     }
-    .dl-status strong { color: var(--maroon); }
     .dl-link { color: var(--maroon); font-weight: 700; text-decoration: underline; }
 
-    .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 11px; margin-bottom: 10px; }
+    /* Mobile visitor tip (only shown on smartphones) */
+    #mobile-pc-tip {
+      display: none;
+      margin: 14px auto 4px; max-width: 640px;
+      padding: 13px 16px; border-radius: 12px;
+      background: #FFF8E6; border: 1px solid var(--gold);
+      font-size: 0.9rem; color: var(--ink); text-align: left;
+    }
+
+    /* BIG PROMINENT 2-GUIDE ACTION CARDS */
+    .next-heading {
+      text-align: center; margin: 28px 0 14px;
+    }
+    .next-heading span {
+      display: inline-block; font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.9px; color: var(--gold); text-transform: uppercase;
+    }
+    .next-heading h2 {
+      font-family: "Noto Serif Bengali", Georgia, serif;
+      font-size: clamp(1.3rem, 2.4vw, 1.7rem); color: var(--maroon); margin-top: 2px;
+    }
+
+    .guide-duo {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+    }
+    .guide-big-card {
+      background: var(--card); border: 1.5px solid var(--gold-line);
+      border-radius: 18px; padding: 24px 22px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 14px 32px rgba(68, 32, 22, 0.08);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .guide-big-card:hover { transform: translateY(-2px); border-color: var(--maroon); }
+    .guide-big-card.highlight {
+      border-color: var(--maroon);
+      background: linear-gradient(180deg, #FFFDF7 0%, #FBF3E2 100%);
+    }
+    .step-pill {
+      display: inline-block; align-self: flex-start;
+      padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      background: var(--paper-deep); color: var(--maroon);
+      border: 1px solid var(--gold-line); margin-bottom: 12px;
+    }
+    .guide-big-card.highlight .step-pill { background: var(--maroon); color: #FFF9EE; border-color: var(--maroon); }
+    .guide-big-card h3 { font-size: 1.24rem; color: var(--maroon); margin-bottom: 8px; line-height: 1.3; }
+    .guide-big-card p { font-size: 0.95rem; color: var(--muted); margin-bottom: 18px; flex-grow: 1; }
+
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 20px; border-radius: 10px; font-family: inherit;
-      font-weight: 600; font-size: 0.95rem; cursor: pointer; border: none;
-      transition: transform 0.16s ease;
+      padding: 12px 20px; border-radius: 10px; font-family: inherit;
+      font-weight: 600; font-size: 0.96rem; cursor: pointer; border: none;
+      transition: transform 0.15s ease;
     }
     .btn:hover { transform: translateY(-1px); }
+    .btn-block { width: 100%; }
     .btn-maroon { background: linear-gradient(135deg, var(--maroon), var(--maroon-deep)); color: #FFF9EE; }
+    .btn-gold { background: linear-gradient(135deg, #E8C574, #C8963E); color: #26130E; font-weight: 700; }
     .btn-leaf { background: var(--leaf); color: #F7FDF7; }
-    .btn-outline { background: var(--paper); color: var(--maroon); border: 1px solid var(--gold-line); }
+    .btn-leaf:hover { background: var(--leaf-hover); }
+    .btn-outline { background: var(--card); color: var(--maroon); border: 1px solid var(--gold-line); }
 
-    .next-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px; margin-top: 22px; text-align: left;
+    .help-strip {
+      margin-top: 22px; background: var(--paper-deep); border: 1px dashed var(--gold);
+      border-radius: 14px; padding: 18px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .step-card {
-      background: var(--card); border: 1px solid var(--gold-line);
-      border-radius: 14px; padding: 18px;
-    }
-    .step-card h3 { font-size: 1rem; color: var(--maroon); margin-bottom: 5px; }
-    .step-card p { font-size: 0.9rem; color: var(--muted); }
+    .help-strip p { font-size: 0.94rem; color: var(--ink); }
+    .help-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    .signoff {
-      margin-top: 26px; text-align: center; font-size: 0.94rem; color: var(--muted);
-    }
+    .signoff { margin-top: 24px; text-align: center; font-size: 0.93rem; color: var(--muted); }
     .signoff strong { color: var(--maroon); }
-  
-/* PIKRO_MOBILE_FIX_V2 */
-html, body { max-width: 100%; overflow-x: clip; }
-    @media (max-width: 640px) {
+
+    @media (max-width: 720px) {
+      .guide-duo { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
       body { padding: 18px 14px 36px; }
       .top { flex-wrap: wrap; gap: 10px; }
       .brand { font-size: 1.02rem; }
       .brand img { width: 32px; height: 32px; }
       .top-right { width: 100%; justify-content: space-between; }
-      .hero-card { padding: 26px 18px; }
-      .btn-row .btn { width: 100%; }
+      .hero-card { padding: 24px 16px; }
+      .help-actions, .help-actions .btn { width: 100%; }
     }
-/* END_PIKRO_MOBILE_FIX_V2 */
   </style>
 </head>
 <body>
@@ -150,7 +194,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 
     <div class="hero-card">
       <div class="check-circle">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <path d="M20 6L9 17l-5-5"/>
         </svg>
       </div>
@@ -161,9 +205,9 @@ html, body { max-width: 100%; overflow-x: clip; }
       </h1>
 
       <p class="gratitude"
-         data-bn="আপনার স্টুডিওর মূল্যবান কাজের জন্য আমাদের ওপর ভরসা রাখায় Magic Powers-এর পক্ষ থেকে রইল অশেষ কৃতজ্ঞতা। আশা করি Pikro আপনার প্রতিদিনের Photo Selection-এর সময় বাঁচাবে এবং আপনার ক্লায়েন্টদের দারুণ অভিজ্ঞতা দেবে।"
-         data-en="We are truly grateful for your trust in Magic Powers. We built Pikro to save hours of tedious photo sorting and give your wedding clients a smooth, effortless selection experience.">
-        আপনার স্টুডিওর মূল্যবান কাজের জন্য আমাদের ওপর ভরসা রাখায় Magic Powers-এর পক্ষ থেকে রইল অশেষ কৃতজ্ঞতা। আশা করি Pikro আপনার প্রতিদিনের Photo Selection-এর সময় বাঁচাবে এবং আপনার ক্লায়েন্টদের দারুণ অভিজ্ঞতা দেবে।
+         data-bn="আপনার স্টুডিওর মূল্যবান কাজের জন্য আমাদের ওপর ভরসা রাখায় Magic Powers-এর পক্ষ থেকে রইল অশেষ কৃতজ্ঞতা। আশা করি Pikro আপনার প্রতিদিনের Photo Selection-এর অনেক সময় বাঁচাবে।"
+         data-en="We are truly grateful for your trust in Magic Powers. We built Pikro to save hours of tedious wedding photo sorting and give your clients a smooth selection experience.">
+        আপনার স্টুডিওর মূল্যবান কাজের জন্য আমাদের ওপর ভরসা রাখায় Magic Powers-এর পক্ষ থেকে রইল অশেষ কৃতজ্ঞতা। আশা করি Pikro আপনার প্রতিদিনের Photo Selection-এর অনেক সময় বাঁচাবে।
       </p>
 
       <div class="dl-status">
@@ -174,61 +218,86 @@ html, body { max-width: 100%; overflow-x: clip; }
         </span>
         <a class="dl-link" id="manual-dl"
            href="https://github.com/magic-powers/pikro/releases/latest/download/Pikro_Setup.exe"
-           data-bn="ডাউনলোড শুরু না হলে এখানে ক্লিক করুন"
-           data-en="Click here if download didn't start">
-          ডাউনলোড শুরু না হলে এখানে ক্লিক করুন
+           data-bn="শুরু না হলে এখানে ক্লিক করুন"
+           data-en="Click here if it didn't start">
+          শুরু না হলে এখানে ক্লিক করুন
         </a>
       </div>
 
-      
-      <div id="mobile-pc-tip" style="display:none; margin: 16px auto 4px; max-width: 600px; padding: 12px 15px; border-radius: 12px; background: #FFF8E6; border: 1px solid #C8963E; font-size: 0.9rem; color: #2A1B18; text-align: left;">
-        <strong style="color:#7E1318;" data-bn="ফোন থেকে ডাউনলোড করছেন?" data-en="Downloading from a smartphone?">ফোন থেকে ডাউনলোড করছেন?</strong>
+      <div id="mobile-pc-tip">
+        <strong style="color:#7E1318;" data-bn="ফোন থেকে ডাউনলোড করছেন?" data-en="Downloading on a smartphone?">ফোন থেকে ডাউনলোড করছেন?</strong>
         <span data-bn=" Pikro হলো Windows 10/11 কম্পিউটারের সফটওয়্যার — ফোনে এটি ওপেন হবে না। ডাউনলোড করা ফাইলটি পিসিতে কপি করে ইনস্টল করুন, অথবা নিচের বাটন থেকে লিংক কপি করে পিসিতে খুলুন।"
-              data-en=" Pikro is a Windows 10/11 desktop software and will not run on phones. Transfer the file to your PC, or copy the website link below to open on your computer.">
+              data-en=" Pikro is a Windows 10/11 PC app and will not run on phones. Copy the file to your PC, or copy the website link below to open on your computer.">
           Pikro হলো Windows 10/11 কম্পিউটারের সফটওয়্যার — ফোনে এটি ওপেন হবে না। ডাউনলোড করা ফাইলটি পিসিতে কপি করে ইনস্টল করুন, অথবা নিচের বাটন থেকে লিংক কপি করে পিসিতে খুলুন।
         </span>
         <div style="margin-top:8px;">
-          <button type="button" onclick="copyPcLink(this)" style="background:#7E1318; color:#FFF9EE; border:none; border-radius:8px; padding:6px 12px; font-family:inherit; font-size:0.84rem; font-weight:600; cursor:pointer;"
-                  data-bn="PC-র জন্য ওয়েবসাইট লিংক কপি করুন" data-en="Copy Website Link for PC">PC-র জন্য ওয়েবসাইট লিংক কপি করুন</button>
+          <button type="button" onclick="copyPcLink(this)"
+                  style="background:#7E1318; color:#FFF9EE; border:none; border-radius:8px; padding:7px 13px; font-family:inherit; font-size:0.86rem; font-weight:600; cursor:pointer;"
+                  data-bn="PC-র জন্য ওয়েবসাইট লিংক কপি করুন" data-en="Copy Website Link for PC">
+            PC-র জন্য ওয়েবসাইট লিংক কপি করুন
+          </button>
         </div>
       </div>
+    </div>
 
-      <div class="btn-row">
-        <a class="btn btn-maroon" href="install-guide.html">
-          Read Installation Guide
+    <!-- PROMINENT BIG NEXT-STEP GUIDES -->
+    <div class="next-heading">
+      <span data-bn="ডাউনলোডের পরের ২টি জরুরি ধাপ" data-en="YOUR NEXT 2 SIMPLE STEPS">ডাউনলোডের পরের ২টি জরুরি ধাপ</span>
+      <h2 data-bn="ছবি দেখে সহজেই ইনস্টল ও অ্যাক্টিভেট করুন" data-en="Install &amp; Activate Without Any Confusion">
+        ছবি দেখে সহজেই ইনস্টল ও অ্যাক্টিভেট করুন
+      </h2>
+    </div>
+
+    <div class="guide-duo">
+      <div class="guide-big-card">
+        <div>
+          <span class="step-pill" data-bn="ধাপ ১ • ইনস্টলেশন" data-en="STEP 1 • INSTALLATION">ধাপ ১ • ইনস্টলেশন</span>
+          <h3 data-bn="Installation Guide (ছবিসহ ১০ ধাপ)" data-en="Installation Guide (10 Visual Steps)">
+            Installation Guide (ছবিসহ ১০ ধাপ)
+          </h3>
+          <p data-bn="Windows-এ নীল স্ক্রিন এলে কী করবেন এবং ১ মিনিটে কীভাবে নিরাপদে Pikro ইনস্টল করবেন — প্রতিটি ধাপের আসল ছবিসহ সহজ গাইড।"
+             data-en="Exact visual walkthrough showing Windows SmartScreen ('More info → Run anyway') through completing setup in 1 minute.">
+            Windows-এ নীল স্ক্রিন এলে কী করবেন এবং ১ মিনিটে কীভাবে নিরাপদে Pikro ইনস্টল করবেন — প্রতিটি ধাপের আসল ছবিসহ সহজ গাইড।
+          </p>
+        </div>
+        <a class="btn btn-maroon btn-block" href="install-guide.html"
+           data-bn="Open Installation Guide →" data-en="Open Installation Guide →">
+          Open Installation Guide →
         </a>
-        <a class="btn btn-leaf" target="_blank" rel="noopener"
-           href="https://wa.me/918597804480?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%20Magic%20Powers%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%8F%E0%A6%87%E0%A6%AE%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%B0%20Pikro%20%E0%A6%A1%E0%A6%BE%E0%A6%89%E0%A6%A8%E0%A6%B2%E0%A7%8B%E0%A6%A1%20%E0%A6%95%E0%A6%B0%E0%A7%87%E0%A6%9B%E0%A6%BF%E0%A5%A4%20%E0%A6%8F%E0%A6%9F%E0%A6%BF%20%E0%A6%B8%E0%A7%87%E0%A6%9F%E0%A6%86%E0%A6%AA%20%E0%A6%95%E0%A6%B0%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%20Pro%20%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%E0%A6%A8%20%E0%A6%A8%E0%A6%BF%E0%A7%9F%E0%A7%87%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%BF%E0%A6%9B%E0%A7%81%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%B0%20%E0%A6%86%E0%A6%9B%E0%A7%87%E0%A5%A4" data-bn-href="https://wa.me/918597804480?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%20Magic%20Powers%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%8F%E0%A6%87%E0%A6%AE%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%B0%20Pikro%20%E0%A6%A1%E0%A6%BE%E0%A6%89%E0%A6%A8%E0%A6%B2%E0%A7%8B%E0%A6%A1%20%E0%A6%95%E0%A6%B0%E0%A7%87%E0%A6%9B%E0%A6%BF%E0%A5%A4%20%E0%A6%8F%E0%A6%9F%E0%A6%BF%20%E0%A6%B8%E0%A7%87%E0%A6%9F%E0%A6%86%E0%A6%AA%20%E0%A6%95%E0%A6%B0%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%20Pro%20%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%E0%A6%A8%20%E0%A6%A8%E0%A6%BF%E0%A7%9F%E0%A7%87%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%BF%E0%A6%9B%E0%A7%81%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%B0%20%E0%A6%86%E0%A6%9B%E0%A7%87%E0%A5%A4" data-en-href="https://wa.me/918597804480?text=Hi%20Magic%20Powers%2C%20I%20just%20downloaded%20Pikro%20and%20have%20a%20quick%20question%20about%20setup%20or%20upgrading%20to%20Pro."
-           data-bn="WhatsApp-এ যোগাযোগ করুন" data-en="Contact on WhatsApp">
-          WhatsApp-এ যোগাযোগ করুন
-        </a>
-        <a class="btn btn-outline" href="index.html" data-bn="মূল পেজে ফিরুন" data-en="Back to Website">
-          মূল পেজে ফিরুন
+      </div>
+
+      <div class="guide-big-card highlight">
+        <div>
+          <span class="step-pill" data-bn="ধাপ ২ • প্রো অ্যাক্টিভেশন ও ব্যবহার" data-en="STEP 2 • ACTIVATION &amp; USAGE">ধাপ ২ • প্রো অ্যাক্টিভেশন ও ব্যবহার</span>
+          <h3 data-bn="Activation &amp; Usage Guide" data-en="Activation &amp; Usage Guide">
+            Activation &amp; Usage Guide
+          </h3>
+          <p data-bn="Machine ID কোথায় পাবেন, কীভাবে WhatsApp-এ UPI পেমেন্ট করে Lifetime Key নিয়ে Pro চালু করবেন এবং প্রতিদিন কীভাবে কাজ করবেন — সবকিছু সহজ ভাষায়।"
+             data-en="Find your Machine ID, activate your Lifetime Pro Key in 5 easy steps, and learn the 4-step daily wedding workflow.">
+            Machine ID কোথায় পাবেন, কীভাবে WhatsApp-এ UPI পেমেন্ট করে Lifetime Key নিয়ে Pro চালু করবেন এবং প্রতিদিন কীভাবে কাজ করবেন — সবকিছু সহজ ভাষায়।
+          </p>
+        </div>
+        <a class="btn btn-gold btn-block" href="activation-guide.html"
+           data-bn="Open Activation Guide →" data-en="Open Activation Guide →">
+          Open Activation Guide →
         </a>
       </div>
     </div>
 
-    <div class="next-grid">
-      <div class="step-card">
-        <h3 data-bn="১. Pikro_Setup.exe রান করুন" data-en="1. Run Pikro_Setup.exe">১. Pikro_Setup.exe রান করুন</h3>
-        <p data-bn="ডাউনলোড শেষ হলে ফাইলটিতে ডাবল-ক্লিক করুন। Windows-এ নীল স্ক্রিন এলে More info → Run anyway চাপুন।"
-           data-en="Double-click the installer once finished. If Windows SmartScreen appears, click More info → Run anyway.">
-          ডাউনলোড শেষ হলে ফাইলটিতে ডাবল-ক্লিক করুন। Windows-এ নীল স্ক্রিন এলে <strong>More info → Run anyway</strong> চাপুন।
-        </p>
-      </div>
-      <div class="step-card">
-        <h3 data-bn="২. ১৫টি ছবি দিয়ে Free Trial দেখুন" data-en="2. Test Free Trial (15 Photos)">২. ১৫টি ছবি দিয়ে Free Trial দেখুন</h3>
-        <p data-bn="আপনার Studio Name ও Logo বসিয়ে নিজের ফোনেই অফলাইন গ্যালারি টেস্ট করে দেখে নিন।"
-           data-en="Add your Studio Name &amp; Logo in Settings and test the offline mobile gallery yourself.">
-          আপনার Studio Name ও Logo বসিয়ে নিজের ফোনেই অফলাইন গ্যালারি টেস্ট করে দেখে নিন।
-        </p>
-      </div>
-      <div class="step-card">
-        <h3 data-bn="৩. যেকোনো সাহায্যে আমরা পাশে আছি" data-en="3. We Are Here to Help">৩. যেকোনো সাহায্যে আমরা পাশে আছি</h3>
-        <p data-bn="ইনস্টল বা ব্যবহারে কোনো প্রশ্ন থাকলে নিঃসংকোচে +91 8597804480-এ WhatsApp করুন।"
-           data-en="Have any questions during setup? Message us directly anytime on WhatsApp (+91 8597804480).">
-          ইনস্টল বা ব্যবহারে কোনো প্রশ্ন থাকলে নিঃসংকোচে <strong>+91 8597804480</strong>-এ WhatsApp করুন।
-        </p>
+    <div class="help-strip">
+      <p data-bn="যেকোনো অসুবিধা হলে সরাসরি আমাদের সাথে কথা বলুন (+91 8597804480)।"
+         data-en="Need personal help with setup? Message us directly on WhatsApp (+91 8597804480).">
+        যেকোনো অসুবিধা হলে সরাসরি আমাদের সাথে কথা বলুন (+91 8597804480)।
+      </p>
+      <div class="help-actions">
+        <a class="btn btn-leaf" target="_blank" rel="noopener"
+           href="https://wa.me/918597804480?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%20Magic%20Powers%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%8F%E0%A6%87%E0%A6%AE%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%B0%20Pikro%20%E0%A6%A1%E0%A6%BE%E0%A6%89%E0%A6%A8%E0%A6%B2%E0%A7%8B%E0%A6%A1%20%E0%A6%95%E0%A6%B0%E0%A7%87%E0%A6%9B%E0%A6%BF%E0%A5%A4%20%E0%A6%B8%E0%A7%87%E0%A6%9F%E0%A6%86%E0%A6%AA%20%E0%A6%AC%E0%A6%BE%20Pro%20%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%E0%A6%A8%20%E0%A6%A8%E0%A6%BF%E0%A7%9F%E0%A7%87%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%BF%E0%A6%9B%E0%A7%81%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%B0%20%E0%A6%86%E0%A6%9B%E0%A7%87%E0%A5%A4" data-bn-href="https://wa.me/918597804480?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%20Magic%20Powers%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%8F%E0%A6%87%E0%A6%AE%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%B0%20Pikro%20%E0%A6%A1%E0%A6%BE%E0%A6%89%E0%A6%A8%E0%A6%B2%E0%A7%8B%E0%A6%A1%20%E0%A6%95%E0%A6%B0%E0%A7%87%E0%A6%9B%E0%A6%BF%E0%A5%A4%20%E0%A6%B8%E0%A7%87%E0%A6%9F%E0%A6%86%E0%A6%AA%20%E0%A6%AC%E0%A6%BE%20Pro%20%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%E0%A6%A8%20%E0%A6%A8%E0%A6%BF%E0%A7%9F%E0%A7%87%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%BF%E0%A6%9B%E0%A7%81%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%B0%20%E0%A6%86%E0%A6%9B%E0%A7%87%E0%A5%A4" data-en-href="https://wa.me/918597804480?text=Hi%20Magic%20Powers%2C%20I%20just%20downloaded%20Pikro%20and%20have%20a%20quick%20question%20about%20setup%20or%20upgrading%20to%20Pro."
+           data-bn="WhatsApp-এ যোগাযোগ করুন" data-en="Contact on WhatsApp">
+          WhatsApp-এ যোগাযোগ করুন
+        </a>
+        <a class="btn btn-outline" href="index.html" data-bn="মূল পেজে ফিরুন" data-en="Back to Home">
+          মূল পেজে ফিরুন
+        </a>
       </div>
     </div>
 
@@ -241,12 +310,13 @@ html, body { max-width: 100%; overflow-x: clip; }
   <script>
     var DOWNLOAD_URL = "https://github.com/magic-powers/pikro/releases/latest/download/Pikro_Setup.exe";
 
-    
     function copyPcLink(btn) {
       var url = "https://magic-powers.github.io/pikro/";
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).then(function () {
-          btn.textContent = document.documentElement.lang === "en" ? "Link Copied! Open on PC" : "লিংক কপি হয়েছে! এবার পিসিতে খুলুন";
+          btn.textContent = document.documentElement.lang === "en"
+            ? "Link Copied! Open on your PC"
+            : "লিংক কপি হয়েছে! এবার কম্পিউটারে খুলুন";
         });
       }
     }
@@ -258,7 +328,7 @@ html, body { max-width: 100%; overflow-x: clip; }
       document.querySelectorAll("[data-bn][data-en]").forEach(function (el) {
         el.textContent = el.getAttribute("data-" + lang);
       });
-            document.querySelectorAll("[data-bn-href][data-en-href]").forEach(function (el) {
+      document.querySelectorAll("[data-bn-href][data-en-href]").forEach(function (el) {
         el.setAttribute("href", el.getAttribute("data-" + lang + "-href"));
       });
       try { localStorage.setItem("pikro_lang", lang); } catch (e) {}
