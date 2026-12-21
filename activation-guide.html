@@ -3,631 +3,407 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pikro Activation &amp; Usage Guide — Step-by-Step | Magic Powers</title>
-  <meta name="description" content="Pikro Pro Lifetime অ্যাক্টিভেট করার ৫টি সহজ ধাপ এবং প্রতিদিন ওয়েডিং ফটো সিলেকশন ও RAW+JPG এক্সপোর্ট করার সম্পূর্ণ গাইড।" />
+  <title>Activation &amp; Usage Guide — Pikro by Magic Powers</title>
+  <meta name="description" content="মাত্র ১ মিনিটে Email OTP লগইন ও অনলাইন পেমেন্টে Pikro Pro অ্যাক্টিভেট করুন এবং ৪ ধাপে অফলাইনে ওয়েডিং ফটো সিলেকশন করুন।" />
   <link rel="icon" type="image/png" href="assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --paper: #F9F4E8;
-      --paper-deep: #F2E9D5;
-      --card: #FDFBF5;
+      --bg: #F9F4E8;
+      --card: #FFFDF8;
       --maroon: #7E1318;
-      --maroon-deep: #5B0C10;
-      --gold: #C8963E;
-      --gold-light: #E2BE74;
-      --gold-line: rgba(196, 150, 62, 0.44);
-      --leaf: #26532B;
-      --leaf-hover: #1E4422;
-      --ink: #2A1B18;
-      --muted: #65534C;
-      --code-bg: #161624;
+      --maroon-dark: #5C0C10;
+      --gold: #C89B3C;
+      --gold-soft: #F3E5C2;
+      --ink: #261A16;
+      --muted: #6A5850;
+      --border: #E7D8B9;
+      --green: #16803C;
+      --shadow: 0 10px 28px rgba(126, 19, 24, 0.08);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; max-width: 100%; overflow-x: clip; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: "Hind Siliguri", "Segoe UI", system-ui, sans-serif;
-      background-color: var(--paper);
-      background-image:
-        radial-gradient(circle at 12% 8%, rgba(200, 150, 62, 0.11), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(126, 19, 24, 0.06), transparent 38%);
+      background: var(--bg);
       color: var(--ink);
-      min-height: 100vh;
-      line-height: 1.68;
-      padding-bottom: 56px;
-      max-width: 100%;
-      overflow-x: clip;
+      font-family: "Hind Siliguri", "Plus Jakarta Sans", system-ui, sans-serif;
+      line-height: 1.65;
     }
     a { color: inherit; text-decoration: none; }
 
-    /* Sticky Header */
-    nav {
-      position: sticky; top: 0; z-index: 60;
+    /* Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
       background: rgba(249, 244, 232, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--gold-line);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
     }
-    .nav-inner {
-      max-width: 980px; margin: 0 auto; padding: 0 20px;
-      height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    .topbar-inner {
+      max-width: 1020px; margin: 0 auto; padding: 12px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.12rem; }
-    .brand img { width: 36px; height: 36px; border-radius: 9px; }
-    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--maroon); }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; object-fit: cover; }
+    .brand small { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 600; line-height: 1.1; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-link {
+      font-size: 0.88rem; font-weight: 600; color: var(--maroon);
+      padding: 6px 11px; border-radius: 999px; transition: 0.16s ease;
+    }
+    .nav-link:hover { background: var(--gold-soft); }
     .lang-pill {
-      display: inline-flex; border: 1px solid var(--gold-line);
-      background: var(--card); border-radius: 999px; padding: 3px;
+      display: inline-flex; background: var(--card); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px;
     }
     .lang-btn {
-      border: none; background: transparent; color: var(--muted);
-      font-family: inherit; font-size: 0.8rem; font-weight: 600;
-      padding: 4px 10px; border-radius: 999px; cursor: pointer;
+      border: 0; background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 0.8rem; font-weight: 700;
+      padding: 4px 11px; border-radius: 999px; cursor: pointer;
     }
-    .lang-btn.active { background: var(--maroon); color: #FFF9EE; }
-    .nav-link-sm { color: var(--maroon); font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
-    .nav-link-sm:hover { text-decoration: underline; }
+    .lang-btn.active { background: var(--maroon); color: #FFF8E8; }
 
-    .wrap { max-width: 960px; margin: 0 auto; padding: 30px 20px 0; }
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+      color: #FFF9EC; padding: 42px 18px 46px; text-align: center;
+      border-bottom: 3px solid var(--gold);
+    }
+    .hero-inner { max-width: 820px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-block; padding: 4px 14px; border-radius: 999px;
+      background: rgba(200, 155, 60, 0.2); border: 1px solid rgba(243, 229, 194, 0.45);
+      color: #F6DC9D; font-size: 0.82rem; font-weight: 700; margin-bottom: 12px;
+    }
+    .hero h1 { font-size: clamp(1.65rem, 3.8vw, 2.35rem); line-height: 1.25; margin-bottom: 10px; }
+    .hero p { color: rgba(255, 249, 236, 0.88); font-size: 1.02rem; max-width: 680px; margin: 0 auto 20px; }
 
-    /* Roadmap Progress Strip */
-    .roadmap-bar {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-      background: var(--card); border: 1px solid var(--gold-line);
-      border-radius: 14px; padding: 10px; margin-bottom: 28px;
-      box-shadow: 0 8px 22px rgba(68, 32, 22, 0.05);
+    /* Roadmap Strip */
+    .roadmap {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
     }
     .rm-step {
-      display: flex; align-items: center; gap: 8px;
-      padding: 8px 10px; border-radius: 10px;
-      font-size: 0.86rem; font-weight: 600; color: var(--muted);
-      transition: background 0.15s ease;
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 13px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFF9EC;
     }
-    .rm-step:hover { background: var(--paper-deep); color: var(--maroon); }
-    .rm-step.active { background: var(--maroon); color: #FFF9EE; }
-    .rm-num {
-      width: 24px; height: 24px; flex-shrink: 0; border-radius: 50%;
-      background: var(--paper-deep); color: var(--maroon);
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 0.78rem; font-weight: 700;
-    }
-    .rm-step.active .rm-num { background: var(--gold-light); color: #26130E; }
+    .rm-step.active { background: #F6DC9D; color: var(--maroon-dark); border-color: #F6DC9D; }
 
-    /* Header */
-    .header-box { text-align: center; margin-bottom: 30px; }
-    .kicker {
-      display: inline-block; font-size: 0.82rem; font-weight: 700;
-      letter-spacing: 0.9px; color: var(--gold); text-transform: uppercase;
-    }
-    h1 {
-      font-family: "Noto Serif Bengali", Georgia, serif;
-      font-size: clamp(1.7rem, 3.3vw, 2.4rem);
-      color: var(--maroon); margin: 6px 0 10px; line-height: 1.28;
-    }
-    .header-box p { color: var(--muted); font-size: 1.02rem; max-width: 680px; margin: 0 auto; }
-
-    /* Quick Jump Pills */
-    .jump-row {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px;
-    }
-    .jump-pill {
-      padding: 6px 14px; border-radius: 999px; font-size: 0.86rem; font-weight: 600;
-      background: var(--card); border: 1px solid var(--gold-line); color: var(--maroon);
-    }
-    .jump-pill:hover { background: var(--paper-deep); }
-
-    /* Section Headings */
-    .sec-block { margin-top: 38px; scroll-margin-top: 96px; }
-    .sec-title {
-      display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
-    }
+    /* Main Container */
+    .wrap { max-width: 920px; margin: 0 auto; padding: 34px 18px 60px; }
+    .section { margin-bottom: 36px; }
     .sec-tag {
-      background: var(--maroon); color: #FFF9EE; font-size: 0.78rem; font-weight: 700;
-      padding: 4px 11px; border-radius: 999px; letter-spacing: 0.4px;
+      display: inline-block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.5px;
+      text-transform: uppercase; color: var(--maroon); background: var(--gold-soft);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 8px;
     }
-    .sec-title h2 {
-      font-family: "Noto Serif Bengali", Georgia, serif;
-      font-size: clamp(1.3rem, 2.4vw, 1.7rem); color: var(--maroon);
-    }
+    .sec-title { font-size: 1.55rem; color: var(--maroon); margin-bottom: 6px; line-height: 1.3; }
+    .sec-sub { color: var(--muted); font-size: 0.96rem; margin-bottom: 18px; }
 
-    /* Callout & Step Cards */
-    .card-box {
-      background: var(--card); border: 1px solid var(--gold-line);
-      border-radius: 16px; padding: 22px 24px;
-      box-shadow: 0 10px 26px rgba(68, 32, 22, 0.06);
+    /* Cards */
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px 22px; box-shadow: var(--shadow);
+      margin-bottom: 14px;
     }
-    .step-stack { display: flex; flex-direction: column; gap: 16px; }
-    .act-step {
-      background: var(--card); border: 1px solid var(--gold-line);
-      border-radius: 16px; padding: 22px 24px;
-      display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start;
-      box-shadow: 0 10px 24px rgba(68, 32, 22, 0.05);
+    .step-card { display: flex; gap: 16px; align-items: flex-start; }
+    .step-num {
+      flex-shrink: 0; width: 38px; height: 38px; border-radius: 12px;
+      background: var(--maroon); color: #F6DC9D;
+      display: grid; place-items: center; font-weight: 800; font-size: 1.05rem;
     }
-    .big-num {
-      width: 42px; height: 42px; border-radius: 50%;
-      background: var(--maroon); color: #FFF9EE;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 1.08rem;
-    }
-    .act-step h3 { font-size: 1.14rem; color: var(--maroon); margin-bottom: 6px; line-height: 1.35; }
-    .act-step p { font-size: 0.98rem; color: var(--ink); }
+    .step-body h3 { font-size: 1.12rem; color: var(--ink); margin-bottom: 5px; }
+    .step-body p { color: var(--muted); font-size: 0.95rem; }
 
-    /* Visual UI Chips (exact app labels so nobody gets confused) */
     .ui-chip {
-      display: inline-block; padding: 2px 9px; border-radius: 7px;
-      background: var(--code-bg); color: #FFFFFF;
-      font-family: "Segoe UI", sans-serif; font-size: 0.85em; font-weight: 600;
-      border: 1px solid #353555; margin: 0 2px; vertical-align: baseline;
+      display: inline-block; padding: 1px 8px; border-radius: 6px;
+      background: #F4E9D2; border: 1px solid #DEC898; color: var(--maroon-dark);
+      font-size: 0.86em; font-weight: 700;
     }
-    .ui-chip.gold { color: #F6DC9D; border-color: #8C6D2E; }
-    .ui-chip.green { background: #12361D; color: #5BFF92; border-color: #267A40; }
+    .ui-chip.dark { background: #1A1A2E; border-color: #35355C; color: #00D4FF; }
+    .ui-chip.pink { background: #4A124A; border-color: #E024E0; color: #FFD6FF; }
 
-    /* Sample Visual Box showing exact ID / Key format */
-    .sample-box {
-      margin-top: 12px; padding: 12px 16px; border-radius: 12px;
-      background: var(--code-bg); color: #E4E7F5;
-      border: 1px solid #353558;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      font-size: 0.9rem;
+    .live-price-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: linear-gradient(135deg, #FFF7E4, #F7E8C3);
+      border: 1.5px solid var(--gold); border-radius: 14px;
+      padding: 14px 18px; margin-bottom: 18px;
     }
-    .sample-code {
-      font-family: Consolas, monospace; font-size: 0.96rem;
-      color: #00D4FF; font-weight: 700; letter-spacing: 0.5px; word-break: break-all;
-    }
-    .sample-btn-mock {
-      display: inline-block; padding: 5px 12px; border-radius: 8px;
-      background: #E024E0; color: #fff; font-weight: 700; font-size: 0.82rem;
-    }
-    .sample-btn-mock.gold { background: #E5C158; color: #161006; }
+    .lp-left { font-weight: 700; color: var(--maroon-dark); font-size: 0.98rem; }
+    .lp-price { font-size: 1.35rem; font-weight: 800; color: var(--maroon); }
+    .lp-cut { font-size: 0.92rem; text-decoration: line-through; color: var(--muted); margin-left: 6px; }
 
-    .tip-note {
-      margin-top: 11px; padding: 10px 14px; border-radius: 10px;
-      background: var(--paper-deep); border-left: 3px solid var(--gold);
-      font-size: 0.91rem; color: var(--ink);
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .wf-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 15px; padding: 18px; box-shadow: var(--shadow);
     }
+    .wf-badge {
+      display: inline-block; font-size: 0.75rem; font-weight: 700;
+      color: #FFF9EC; background: var(--maroon); padding: 2px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .wf-card h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--ink); }
+    .wf-card p { font-size: 0.92rem; color: var(--muted); }
 
-    /* Daily Usage 4-Card Grid */
-    .use-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;
+    /* FAQ */
+    details {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 13px; padding: 14px 18px; margin-bottom: 10px;
     }
-    .use-card {
-      background: var(--card); border: 1px solid var(--gold-line);
-      border-radius: 15px; padding: 20px 18px;
-      box-shadow: 0 8px 22px rgba(68, 32, 22, 0.05);
+    summary {
+      cursor: pointer; font-weight: 700; font-size: 0.98rem; color: var(--maroon-dark);
+      list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
-    .use-num {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 30px; height: 30px; border-radius: 50%;
-      background: var(--paper-deep); border: 1px solid var(--gold);
-      color: var(--maroon); font-weight: 700; font-size: 0.88rem; margin-bottom: 10px;
-    }
-    .use-card h3 { font-size: 1.04rem; color: var(--maroon); margin-bottom: 6px; }
-    .use-card p { font-size: 0.92rem; color: var(--muted); }
+    summary::after { content: "+"; font-size: 1.25rem; color: var(--gold); font-weight: 800; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; color: var(--muted); font-size: 0.94rem; }
 
-    /* FAQ Accordion */
-    .faq-list { display: flex; flex-direction: column; gap: 10px; }
-    details.faq-item {
-      background: var(--card); border: 1px solid var(--gold-line);
-      border-radius: 13px; padding: 14px 18px;
+    /* Bottom CTA */
+    .cta-box {
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+      color: #FFF9EC; border-radius: 20px; padding: 30px 24px; text-align: center;
+      border: 2px solid var(--gold); box-shadow: var(--shadow);
     }
-    details.faq-item summary {
-      cursor: pointer; font-weight: 700; font-size: 1rem; color: var(--maroon);
-      list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    details.faq-item summary::after { content: "+"; font-size: 1.25rem; color: var(--gold); }
-    details.faq-item[open] summary::after { content: "−"; }
-    details.faq-item p { margin-top: 9px; font-size: 0.94rem; color: var(--ink); }
-
-    /* Silk CTA Box */
-    .silk-cta {
-      margin-top: 34px; border-radius: 18px; padding: 10px;
-      background-color: var(--maroon);
-      background-image:
-        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 6px),
-        linear-gradient(135deg, #8B151B 0%, #5F0D12 100%);
-      color: #FFF9EE;
-      box-shadow: 0 18px 38px rgba(91, 12, 16, 0.24);
-    }
-    .silk-cta-inner {
-      border: 1.5px dashed rgba(226, 190, 116, 0.6);
-      border-radius: 12px; padding: 26px 22px; text-align: center;
-    }
-    .silk-cta h2 {
-      font-family: "Noto Serif Bengali", Georgia, serif;
-      font-size: 1.5rem; color: #F6DC9D; margin-bottom: 8px;
-    }
-    .silk-cta p { font-size: 0.98rem; opacity: 0.92; max-width: 600px; margin: 0 auto 18px; }
-
-    .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .cta-box h2 { font-size: 1.45rem; margin-bottom: 8px; }
+    .cta-box p { color: rgba(255, 249, 236, 0.88); max-width: 600px; margin: 0 auto 20px; font-size: 0.96rem; }
+    .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 20px; border-radius: 10px; font-family: inherit;
-      font-weight: 600; font-size: 0.95rem; cursor: pointer; border: none;
-      transition: transform 0.15s ease;
+      padding: 11px 20px; border-radius: 11px; font-weight: 700; font-size: 0.94rem;
+      cursor: pointer; transition: 0.16s ease;
     }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-gold { background: linear-gradient(135deg, #E8C574, #C8963E); color: #26130E; font-weight: 700; }
-    .btn-leaf { background: var(--leaf); color: #F7FDF7; }
-    .btn-leaf:hover { background: var(--leaf-hover); }
-    .btn-outline-light { background: rgba(255,255,255,0.08); color: #FFF9EE; border: 1px solid rgba(226, 190, 116, 0.55); }
-    .btn-outline { background: var(--card); color: var(--maroon); border: 1px solid var(--gold-line); }
+    .btn-gold { background: #F0CA73; color: #24120B; }
+    .btn-gold:hover { background: #E3B857; }
+    .btn-wa { background: #1EA851; color: #FFFFFF; }
+    .btn-wa:hover { background: #178C42; }
+    .btn-outline-light { border: 1.5px solid rgba(255, 249, 236, 0.55); color: #FFF9EC; }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.1); }
 
-    /* Mobile Responsive */
-    @media (max-width: 720px) {
-      .roadmap-bar { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    footer {
+      text-align: center; padding: 24px 18px; color: var(--muted);
+      font-size: 0.86rem; border-top: 1px solid var(--border);
     }
-    @media (max-width: 600px) {
-      .nav-inner { height: auto; flex-wrap: wrap; padding: 10px 14px; gap: 8px; }
-      .brand { font-size: 0.98rem; gap: 8px; }
-      .brand img { width: 30px; height: 30px; }
-      .nav-right {
-        width: 100%; justify-content: space-between;
-        padding-top: 7px; border-top: 1px solid rgba(196, 150, 62, 0.25);
-      }
-      .wrap { padding: 20px 14px 0; }
-      .act-step { grid-template-columns: 1fr; padding: 18px 16px; gap: 10px; }
-      .big-num { width: 34px; height: 34px; font-size: 0.95rem; }
-      .card-box { padding: 18px 16px; }
-      .btn-row .btn { width: 100%; }
+    @media (max-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .step-card { flex-direction: column; gap: 10px; }
     }
   </style>
 </head>
 <body>
-
-  <nav>
-    <div class="nav-inner">
+  <header class="topbar">
+    <div class="topbar-inner">
       <a class="brand" href="index.html">
-        <img src="assets/logo.png" alt="Pikro" />
-        <span>Pikro Activation Guide</span>
-      </a>
-      <div class="nav-right">
-        <div class="lang-pill">
-          <button class="lang-btn active" id="btn-bn" type="button" onclick="setLang('bn')">বাংলা</button>
-          <button class="lang-btn" id="btn-en" type="button" onclick="setLang('en')">EN</button>
+        <img src="assets/logo.png" alt="Pikro Logo" />
+        <div>
+          Pikro
+          <small>by Magic Powers</small>
         </div>
-        <a class="nav-link-sm" href="install-guide.html">Install Guide</a>
-        <a class="nav-link-sm" href="index.html" data-bn="← হোম" data-en="← Home">← হোম</a>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-link" href="index.html" data-bn="হোম" data-en="Home">হোম</a>
+        <a class="nav-link" href="install-guide.html" data-bn="Install Guide" data-en="Install Guide">Install Guide</a>
+        <a class="nav-link" href="feedback.html" data-bn="সাপোর্ট" data-en="Support">সাপোর্ট</a>
+        <div class="lang-pill">
+          <button class="lang-btn active" id="btn-bn" onclick="setLang('bn')">বাংলা</button>
+          <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
       </div>
     </div>
-  </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge" data-bn="১০০% অটোমেটেড অ্যাক্টিভেশন • কোনো ম্যানুয়াল কী নেই" data-en="100% Automated Activation • No Manual Keys">১০০% অটোমেটেড অ্যাক্টিভেশন • কোনো ম্যানুয়াল কী নেই</div>
+      <h1 data-bn="Pikro Pro অ্যাক্টিভেশন ও ব্যবহারের সম্পূর্ণ গাইড" data-en="Complete Pikro Pro Activation &amp; Usage Guide">Pikro Pro অ্যাক্টিভেশন ও ব্যবহারের সম্পূর্ণ গাইড</h1>
+      <p data-bn="মাত্র ১ মিনিটে অ্যাপের ভেতর থেকেই Email OTP ও অনলাইন পেমেন্টের মাধ্যমে Pikro Pro চালু করুন — আর এরপর প্রতিদিনের কাজ করুন ১০০% অফলাইনে।" data-en="Activate Pikro Pro right inside the app in 1 minute using Email OTP and online payment — then work 100% offline every day.">মাত্র ১ মিনিটে অ্যাপের ভেতর থেকেই Email OTP ও অনলাইন পেমেন্টের মাধ্যমে Pikro Pro চালু করুন — আর এরপর প্রতিদিনের কাজ করুন ১০০% অফলাইনে।</p>
+      <div class="roadmap">
+        <a class="rm-step" href="thank-you.html">1. <span data-bn="ডাউনলোড" data-en="Download">ডাউনলোড</span></a>
+        <a class="rm-step" href="install-guide.html">2. <span data-bn="ইনস্টল" data-en="Install">ইনস্টল</span></a>
+        <a class="rm-step active" href="#activate">3. <span data-bn="অটো Pro অ্যাক্টিভেট" data-en="Auto Activate Pro">অটো Pro অ্যাক্টিভেট</span></a>
+        <a class="rm-step" href="#workflow">4. <span data-bn="প্রতিদিনের ব্যবহার" data-en="Daily Workflow">প্রতিদিনের ব্যবহার</span></a>
+      </div>
+    </div>
+  </section>
 
   <main class="wrap">
-    <!-- Complete 4-Stage Customer Journey Strip -->
-    <div class="roadmap-bar" aria-label="Setup Roadmap">
-      <a class="rm-step" href="thank-you.html?start=1">
-        <span class="rm-num">1</span>
-        <span data-bn="ডাউনলোড" data-en="Download">ডাউনলোড</span>
-      </a>
-      <a class="rm-step" href="install-guide.html">
-        <span class="rm-num">2</span>
-        <span data-bn="ইনস্টল (১০ ধাপ)" data-en="Install (10 Steps)">ইনস্টল (১০ ধাপ)</span>
-      </a>
-      <a class="rm-step active" href="#activate">
-        <span class="rm-num">3</span>
-        <span data-bn="Pro অ্যাক্টিভেট" data-en="Activate Pro">Pro অ্যাক্টিভেট</span>
-      </a>
-      <a class="rm-step" href="#daily-use">
-        <span class="rm-num">4</span>
-        <span data-bn="প্রতিদিনের ব্যবহার" data-en="Daily Usage">প্রতিদিনের ব্যবহার</span>
-      </a>
-    </div>
-
-    <div class="header-box">
-      <span class="kicker">Complete Activation &amp; Usage Roadmap</span>
-      <h1 data-bn="Pikro Pro অ্যাক্টিভেট ও ব্যবহার করার একদম সহজ গাইড"
-          data-en="Simple Guide to Activate &amp; Use Pikro Pro">
-        Pikro Pro অ্যাক্টিভেট ও ব্যবহার করার একদম সহজ গাইড
-      </h1>
-      <p data-bn="কোনো কঠিন টেকনিক্যাল ভাষা নয় — নিচের ধাপগুলো পরপর অনুসরণ করলেই ২ মিনিটে আপনার পিসিতে আনলিমিটেড Lifetime Pro চালু হয়ে যাবে।"
-         data-en="Zero technical jargon — follow these clear steps to unlock Unlimited Lifetime Pro on your PC in under 2 minutes.">
-        কোনো কঠিন টেকনিক্যাল ভাষা নয় — নিচের ধাপগুলো পরপর অনুসরণ করলেই ২ মিনিটে আপনার পিসিতে আনলিমিটেড Lifetime Pro চালু হয়ে যাবে।
-      </p>
-      <div class="jump-row">
-        <a class="jump-pill" href="#trial" data-bn="আগে ফ্রি ট্রায়াল" data-en="Free Trial First">আগে ফ্রি ট্রায়াল</a>
-        <a class="jump-pill" href="#activate" data-bn="৫ ধাপে অ্যাক্টিভেশন" data-en="5-Step Activation">৫ ধাপে অ্যাক্টিভেশন</a>
-        <a class="jump-pill" href="#daily-use" data-bn="কীভাবে ব্যবহার করবেন" data-en="How to Use Daily">কীভাবে ব্যবহার করবেন</a>
-        <a class="jump-pill" href="#faq" data-bn="সাধারণ প্রশ্ন (FAQ)" data-en="Common FAQ">সাধারণ প্রশ্ন (FAQ)</a>
-      </div>
-    </div>
-
-    <!-- PART 1: Free Trial & Studio Setup -->
-    <section class="sec-block" id="trial">
-      <div class="sec-title">
-        <span class="sec-tag" data-bn="শুরুতে" data-en="BEFORE BUYING">শুরুতে</span>
-        <h2 data-bn="আগে Free Trial চালিয়ে নিজের স্টুডিও সেটআপ করে নিন"
-            data-en="Try Free Trial &amp; Set Up Your Studio First">
-          আগে Free Trial চালিয়ে নিজের স্টুডিও সেটআপ করে নিন
-        </h2>
-      </div>
-      <div class="card-box">
-        <p data-bn-html="Pikro ইনস্টল হয়ে গেলে ডেস্কটপ থেকে অ্যাপটি খুলুন। বামদিকের নিচে এখন <span class='ui-chip'>FREE TRIAL</span> লেখা দেখাবে। কেনার আগেই আপনি <span class='ui-chip'>4. Settings &amp; License</span> ট্যাবে গিয়ে নিজের <strong>Studio Name</strong>, <strong>Studio Logo</strong>, <strong>Tagline</strong> এবং <strong>WhatsApp Number</strong> সেভ করে নিন। এরপর ১৫টি বা তার কম ছবি আছে এমন একটি ফোল্ডার দিয়ে গ্যালারি বানিয়ে নিজেই ফোনে টেস্ট করে দেখুন — পছন্দ হলে তবেই নিচের ধাপে প্রো অ্যাক্টিভেট করুন।"
-           data-en-html="Open Pikro from your Desktop. You will see <span class='ui-chip'>FREE TRIAL</span> at the bottom-left. Before purchasing, open <span class='ui-chip'>4. Settings &amp; License</span> to save your <strong>Studio Name</strong>, <strong>Logo</strong>, <strong>Tagline</strong>, and <strong>WhatsApp Number</strong>. Test a gallery with up to 15 photos on your own phone first — then follow the steps below to unlock Lifetime Pro.">
-          Pikro ইনস্টল হয়ে গেলে ডেস্কটপ থেকে অ্যাপটি খুলুন। বামদিকের নিচে এখন <span class="ui-chip">FREE TRIAL</span> লেখা দেখাবে। কেনার আগেই আপনি <span class="ui-chip">4. Settings &amp; License</span> ট্যাবে গিয়ে নিজের <strong>Studio Name</strong>, <strong>Studio Logo</strong>, <strong>Tagline</strong> এবং <strong>WhatsApp Number</strong> সেভ করে নিন। এরপর ১৫টি বা তার কম ছবি আছে এমন একটি ফোল্ডার দিয়ে গ্যালারি বানিয়ে নিজেই ফোনে টেস্ট করে দেখুন — পছন্দ হলে তবেই নিচের ধাপে প্রো অ্যাক্টিভেট করুন।
+    <!-- BEFORE BUYING -->
+    <section class="section">
+      <span class="sec-tag" data-bn="শুরুতে" data-en="BEFORE BUYING">শুরুতে</span>
+      <h2 class="sec-title" data-bn="কেনার আগেই ফ্রি ট্রায়ালে নিজে টেস্ট করুন" data-en="Test Free Trial Before Buying">কেনার আগেই ফ্রি ট্রায়ালে নিজে টেস্ট করুন</h2>
+      <div class="card">
+        <p data-bn-html="Pikro ইনস্টল হওয়ার পর ডেস্কটপ থেকে অ্যাপটি খুলুন। শুরুতেই আপনি <span class='ui-chip'>FREE TRIAL</span> মোডে <strong>১৫টি ছবি পর্যন্ত</strong> সম্পূর্ণ ফ্রিতে গ্যালারি তৈরি, নিজের Studio Name/Logo সেট করা এবং RAW+JPG এক্সপোর্ট — সবকিছু টেস্ট করে দেখতে পারবেন। পছন্দ হলে নিচের মাত্র ৩টি ধাপে আনলিমিটেড <strong>Pro Lifetime</strong> চালু করে নিন।"
+           data-en-html="Open Pikro from your Desktop after installation. You start in <span class='ui-chip'>FREE TRIAL</span> mode where you can freely test up to <strong>15 photos</strong> — including White-Label Studio Branding, offline client galleries, and RAW+JPG export. Ready for unlimited photos? Follow the 3 simple steps below.">
+          Pikro ইনস্টল হওয়ার পর ডেস্কটপ থেকে অ্যাপটি খুলুন। শুরুতেই আপনি <span class="ui-chip">FREE TRIAL</span> মোডে <strong>১৫টি ছবি পর্যন্ত</strong> সম্পূর্ণ ফ্রিতে গ্যালারি তৈরি, নিজের Studio Name/Logo সেট করা এবং RAW+JPG এক্সপোর্ট — সবকিছু টেস্ট করে দেখতে পারবেন। পছন্দ হলে নিচের মাত্র ৩টি ধাপে আনলিমিটেড <strong>Pro Lifetime</strong> চালু করে নিন।
         </p>
       </div>
     </section>
 
-    <!-- PART 2: 5-Step Activation Guide -->
-    <section class="sec-block" id="activate">
-      <div class="sec-title">
-        <span class="sec-tag" data-bn="মূল ধাপ" data-en="5 EASY STEPS">মূল ধাপ</span>
-        <h2 data-bn="মাত্র ৫টি সহজ ধাপে Pikro Pro Lifetime অ্যাক্টিভেট করুন"
-            data-en="Activate Pikro Pro Lifetime in 5 Easy Steps">
-          মাত্র ৫টি সহজ ধাপে Pikro Pro Lifetime অ্যাক্টিভেট করুন
-        </h2>
+    <!-- 3-STEP AUTO ACTIVATION -->
+    <section class="section" id="activate">
+      <span class="sec-tag" data-bn="ধাপ ১ থেকে ৩" data-en="3 EASY STEPS">ধাপ ১ থেকে ৩</span>
+      <h2 class="sec-title" data-bn="মাত্র ১ মিনিটে Pikro Pro অ্যাক্টিভেট করুন" data-en="Activate Pikro Pro in 1 Minute">মাত্র ১ মিনিটে Pikro Pro অ্যাক্টিভেট করুন</h2>
+      <p class="sec-sub" data-bn="কোনো WhatsApp মেসেজ, স্ক্রিনশট পাঠানো বা লম্বা লাইসেন্স কী পেস্ট করার ঝামেলা নেই — সবকিছু সফটওয়্যারের ভেতর থেকেই অটোমেটিক হবে।" data-en="No WhatsApp messages, payment screenshots, or manual key pasting — everything happens automatically inside Pikro.">কোনো WhatsApp মেসেজ, স্ক্রিনশট পাঠানো বা লম্বা লাইসেন্স কী পেস্ট করার ঝামেলা নেই — সবকিছু সফটওয়্যারের ভেতর থেকেই অটোমেটিক হবে।</p>
+
+      <div class="live-price-bar">
+        <div class="lp-left" id="ag-offer-label" data-bn="বর্তমান লাইফটাইম অফার (এককালীন পেমেন্ট, কোনো বার্ষিক ফি নেই)" data-en="Current Lifetime Offer (One-time payment, zero yearly renewals)">বর্তমান লাইফটাইম অফার (এককালীন পেমেন্ট, কোনো বার্ষিক ফি নেই)</div>
+        <div>
+          <span class="lp-price" id="ag-price">₹999</span>
+          <span class="lp-cut" id="ag-mrp">₹4,999</span>
+        </div>
       </div>
 
-      <div class="step-stack">
-        <!-- Step 1 -->
-        <article class="act-step">
-          <div class="big-num">১</div>
-          <div>
-            <h3 data-bn="Pikro খুলে '4. Settings &amp; License' ট্যাবে যান"
-                data-en="Open Pikro &amp; Click '4. Settings &amp; License'">
-              Pikro খুলে '4. Settings &amp; License' ট্যাবে যান
-            </h3>
-            <p data-bn-html="আপনার Windows কম্পিউটারে Pikro অ্যাপটি চালু করুন। বামদিকের মেনুতে ৪ নম্বরে থাকা <span class='ui-chip'>4. Settings &amp; License</span> অপশনে ক্লিক করুন।"
-               data-en-html="Launch Pikro on your Windows PC. From the left sidebar menu, click on the 4th option: <span class='ui-chip'>4. Settings &amp; License</span>.">
-              আপনার Windows কম্পিউটারে Pikro অ্যাপটি চালু করুন। বামদিকের মেনুতে ৪ নম্বরে থাকা <span class="ui-chip">4. Settings &amp; License</span> অপশনে ক্লিক করুন।
-            </p>
-          </div>
-        </article>
-
-        <!-- Step 2 -->
-        <article class="act-step">
-          <div class="big-num">২</div>
-          <div>
-            <h3 data-bn="আপনার পিসির 'Machine ID' কপি করুন"
-                data-en="Copy Your PC's 'Machine ID'">
-              আপনার পিসির 'Machine ID' কপি করুন
-            </h3>
-            <p data-bn-html="সেটিংস পেজের ভেতরে লাইসেন্স অংশে আপনার কম্পিউটারের নিজস্ব একটি কোড দেখাবে। তার পাশে থাকা <span class='ui-chip gold'>Copy Machine ID</span> বাটনে ক্লিক করলেই কোডটি কপি হয়ে যাবে।"
-               data-en-html="Inside the License section, you will see your PC's unique code. Click the <span class='ui-chip gold'>Copy Machine ID</span> button right beside it to copy it.">
-              সেটিংস পেজের ভেতরে লাইসেন্স অংশে আপনার কম্পিউটারের নিজস্ব একটি কোড দেখাবে। তার পাশে থাকা <span class="ui-chip gold">Copy Machine ID</span> বাটনে ক্লিক করলেই কোডটি কপি হয়ে যাবে।
-            </p>
-            <div class="sample-box">
-              <div>
-                <div style="font-size:0.78rem; color:#A3A8BE;" data-bn="Machine ID দেখতে এইরকম হবে:" data-en="Your Machine ID looks like this:">Machine ID দেখতে এইরকম হবে:</div>
-                <div class="sample-code">PKR-XXXX-XXXX-XXXX</div>
-              </div>
-              <span class="sample-btn-mock gold">Copy Machine ID</span>
-            </div>
-            <div class="tip-note"
-                 data-bn="মনে রাখবেন: এই Machine ID-টি যে কম্পিউটারে Pikro ব্যবহার করবেন, ঠিক সেই কম্পিউটার থেকেই কপি করে পাঠাবেন।"
-                 data-en="Important: Always copy the Machine ID from the exact Windows PC where you plan to use Pikro.">
-              মনে রাখবেন: এই Machine ID-টি যে কম্পিউটারে Pikro ব্যবহার করবেন, ঠিক সেই কম্পিউটার থেকেই কপি করে পাঠাবেন।
-            </div>
-          </div>
-        </article>
-
-        <!-- Step 3 -->
-        <article class="act-step">
-          <div class="big-num">৩</div>
-          <div>
-            <h3 data-bn="WhatsApp-এ UPI পেমেন্ট ও Machine ID পাঠান"
-                data-en="Pay via UPI &amp; Send Your Machine ID on WhatsApp">
-              WhatsApp-এ UPI পেমেন্ট ও Machine ID পাঠান
-            </h3>
-            <p data-bn-html="আমাদের অফিশিয়াল WhatsApp নম্বর <strong>+91 8597804480</strong>-এ মেসেজ করে UPI ID / QR Code নিন। <strong>₹999</strong> (Launch Offer) পেমেন্ট করে তার <strong>স্ক্রিনশট</strong> এবং ধাপ ২-এ কপি করা আপনার <strong>Machine ID</strong> আমাদের পাঠিয়ে দিন।"
-               data-en-html="Message our official WhatsApp number <strong>+91 8597804480</strong> to get our UPI ID / QR Code. Send the <strong>₹999</strong> (Launch Offer) payment <strong>screenshot</strong> along with your copied <strong>Machine ID</strong>.">
-              আমাদের অফিশিয়াল WhatsApp নম্বর <strong>+91 8597804480</strong>-এ মেসেজ করে UPI ID / QR Code নিন। <strong>₹999</strong> (Launch Offer) পেমেন্ট করে তার <strong>স্ক্রিনশট</strong> এবং ধাপ ২-এ কপি করা আপনার <strong>Machine ID</strong> আমাদের পাঠিয়ে দিন।
-            </p>
-            <div style="margin-top: 12px;">
-              <a class="btn btn-leaf" target="_blank" rel="noopener"
-                 href="https://wa.me/918597804480?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%20Magic%20Powers%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20Pikro%20%E0%A6%87%E0%A6%A8%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%B2%20%E0%A6%95%E0%A6%B0%E0%A7%87%E0%A6%9B%E0%A6%BF%20%E0%A6%8F%E0%A6%AC%E0%A6%82%20%E2%82%B9999%20Launch%20Offer-%E0%A6%8F%20Lifetime%20Pro%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AD%E0%A7%87%E0%A6%9F%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4%20%E0%A6%85%E0%A6%A8%E0%A7%81%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%B9%20%E0%A6%95%E0%A6%B0%E0%A7%87%20UPI%20%E0%A6%A1%E0%A6%BF%E0%A6%9F%E0%A7%87%E0%A6%87%E0%A6%B2%E0%A6%B8%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%AC%E0%A7%87%E0%A6%A8%E0%A5%A4" data-bn-href="https://wa.me/918597804480?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%20Magic%20Powers%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20Pikro%20%E0%A6%87%E0%A6%A8%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%B2%20%E0%A6%95%E0%A6%B0%E0%A7%87%E0%A6%9B%E0%A6%BF%20%E0%A6%8F%E0%A6%AC%E0%A6%82%20%E2%82%B9999%20Launch%20Offer-%E0%A6%8F%20Lifetime%20Pro%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AD%E0%A7%87%E0%A6%9F%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4%20%E0%A6%85%E0%A6%A8%E0%A7%81%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%B9%20%E0%A6%95%E0%A6%B0%E0%A7%87%20UPI%20%E0%A6%A1%E0%A6%BF%E0%A6%9F%E0%A7%87%E0%A6%87%E0%A6%B2%E0%A6%B8%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%AC%E0%A7%87%E0%A6%A8%E0%A5%A4" data-en-href="https://wa.me/918597804480?text=Hi%20Magic%20Powers%2C%20I%20have%20installed%20Pikro%20and%20want%20to%20activate%20the%20Lifetime%20Pro%20License%20%28%E2%82%B9999%20Launch%20Offer%29.%20Please%20share%20the%20UPI%20payment%20details."
-                 data-bn="WhatsApp-এ মেসেজ করে UPI ডিটেইলস নিন"
-                 data-en="Message on WhatsApp for UPI Details">
-                WhatsApp-এ মেসেজ করে UPI ডিটেইলস নিন
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Step 4 -->
-        <article class="act-step">
-          <div class="big-num">৪</div>
-          <div>
-            <h3 data-bn="WhatsApp-এ আপনার স্থায়ী 'Activation Key' পেয়ে যাবেন"
-                data-en="Receive Your Permanent 'Activation Key' on WhatsApp">
-              WhatsApp-এ আপনার স্থায়ী 'Activation Key' পেয়ে যাবেন
-            </h3>
-            <p data-bn-html="পেমেন্ট কনফার্ম হওয়ার ১–২ মিনিটের মধ্যেই আমরা WhatsApp-এ আপনার পিসির জন্য তৈরি স্থায়ী <strong>Activation Key</strong> পাঠিয়ে দেব। ওই কোডটি সম্পূর্ণ কপি করে নিন।"
-               data-en-html="Within 1–2 minutes of payment confirmation, we will send your permanent offline <strong>Activation Key</strong> on WhatsApp. Copy the entire key cleanly.">
-              পেমেন্ট কনফার্ম হওয়ার ১–২ মিনিটের মধ্যেই আমরা WhatsApp-এ আপনার পিসির জন্য তৈরি স্থায়ী <strong>Activation Key</strong> পাঠিয়ে দেব। ওই কোডটি সম্পূর্ণ কপি করে নিন।
-            </p>
-            <div class="sample-box">
-              <div>
-                <div style="font-size:0.78rem; color:#A3A8BE;" data-bn="Activation Key দেখতে এইরকম (PIKRO- দিয়ে শুরু):" data-en="Your Activation Key starts with PIKRO-:">Activation Key দেখতে এইরকম (PIKRO- দিয়ে শুরু):</div>
-                <div class="sample-code">PIKRO-a8F9k2LpX7qR... (সম্পূর্ণ কোডটি কপি করুন)</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Step 5 -->
-        <article class="act-step">
-          <div class="big-num">৫</div>
-          <div>
-            <h3 data-bn="Key পেস্ট করে 'Activate Pro' বাটনে ক্লিক করুন"
-                data-en="Paste the Key &amp; Click 'Activate Pro'">
-              Key পেস্ট করে 'Activate Pro' বাটনে ক্লিক করুন
-            </h3>
-            <p data-bn-html="আবার Pikro-র <span class='ui-chip'>4. Settings &amp; License</span> ট্যাবে ফিরে আসুন। লাইসেন্স কী-এর ঘরে পুরো <code>PIKRO-...</code> কোডটি পেস্ট করে <span class='ui-chip'>Activate Pro</span> বাটনে ক্লিক করুন। সাথে সাথেই বামদিকের নিচে সবুজ <span class='ui-chip green'>PRO ACTIVE</span> লেখা চলে আসবে — ব্যাস, সারাজীবনের জন্য আনলিমিটেড প্রো চালু!"
-               data-en-html="Return to <span class='ui-chip'>4. Settings &amp; License</span> inside Pikro. Paste the full <code>PIKRO-...</code> key into the license box and click <span class='ui-chip'>Activate Pro</span>. The badge at the bottom-left immediately turns green <span class='ui-chip green'>PRO ACTIVE</span> — you are unlocked for life!">
-              আবার Pikro-র <span class="ui-chip">4. Settings &amp; License</span> ট্যাবে ফিরে আসুন। লাইসেন্স কী-এর ঘরে পুরো <code>PIKRO-...</code> কোডটি পেস্ট করে <span class="ui-chip">Activate Pro</span> বাটনে ক্লিক করুন। সাথে সাথেই বামদিকের নিচে সবুজ <span class="ui-chip green">PRO ACTIVE</span> লেখা চলে আসবে — ব্যাস, সারাজীবনের জন্য আনলিমিটেড প্রো চালু!
-            </p>
-            <div class="sample-box">
-              <div style="font-size:0.88rem; color:#5BFF92; font-weight:700;" data-bn="অ্যাক্টিভেশন সফল হলে দেখবেন: PRO ACTIVE ✓" data-en="Once activated, status shows: PRO ACTIVE ✓">অ্যাক্টিভেশন সফল হলে দেখবেন: PRO ACTIVE ✓</div>
-              <span class="sample-btn-mock">Activate Pro</span>
-            </div>
-            <div class="tip-note"
-                 data-bn="টিপস: অ্যাক্টিভেশন ১০০% অফলাইন — এর জন্য কোনো ইন্টারনেট লাগে না, এবং একবার অ্যাক্টিভেট করলে আর কখনোই রিনিউ করতে হয় না।"
-                 data-en="Tip: Activation is 100% offline — no internet connection is needed, and you never have to renew it again.">
-              টিপস: অ্যাক্টিভেশন ১০০% অফলাইন — এর জন্য কোনো ইন্টারনেট লাগে না, এবং একবার অ্যাক্টিভেট করলে আর কখনোই রিনিউ করতে হয় না।
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- PART 3: Daily Usage Routine after Activation -->
-    <section class="sec-block" id="daily-use">
-      <div class="sec-title">
-        <span class="sec-tag" data-bn="ব্যবহারের নিয়ম" data-en="DAILY WORKFLOW">ব্যবহারের নিয়ম</span>
-        <h2 data-bn="অ্যাক্টিভেট হয়ে গেলে প্রতিদিন ৪ ধাপে যেভাবে কাজ করবেন"
-            data-en="How to Use Pikro Every Day in 4 Simple Steps">
-          অ্যাক্টিভেট হয়ে গেলে প্রতিদিন ৪ ধাপে যেভাবে কাজ করবেন
-        </h2>
+      <div class="card step-card">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3 data-bn="ইমেইল OTP দিয়ে সাইন-ইন করুন" data-en="Sign In with Your Email OTP">ইমেইল OTP দিয়ে সাইন-ইন করুন</h3>
+          <p data-bn-html="Pikro খুলে বামদিক থেকে <span class='ui-chip'>4. Settings &amp; License</span> ট্যাবে যান। সেখানে <strong>Magic Powers Account &amp; Pro License</strong> বক্সে আপনার ইমেইল লিখে <span class='ui-chip dark'>Send OTP</span> বাটনে ক্লিক করুন। আপনার ইমেইলে আসা ৬ সংখ্যার কোড বসিয়ে <span class='ui-chip pink'>Verify &amp; Sign In</span> চাপুন।"
+             data-en-html="Open Pikro and go to <span class='ui-chip'>4. Settings &amp; License</span>. Inside <strong>Magic Powers Account &amp; Pro License</strong>, enter your email address, click <span class='ui-chip dark'>Send OTP</span>, enter the 6-digit code sent to your inbox, and click <span class='ui-chip pink'>Verify &amp; Sign In</span>.">
+            Pikro খুলে বামদিক থেকে <span class="ui-chip">4. Settings &amp; License</span> ট্যাবে যান। সেখানে <strong>Magic Powers Account &amp; Pro License</strong> বক্সে আপনার ইমেইল লিখে <span class="ui-chip dark">Send OTP</span> বাটনে ক্লিক করুন। আপনার ইমেইলে আসা ৬ সংখ্যার কোড বসিয়ে <span class="ui-chip pink">Verify &amp; Sign In</span> চাপুন।
+          </p>
+        </div>
       </div>
 
-      <div class="use-grid">
-        <div class="use-card">
-          <div class="use-num">১</div>
-          <h3 data-bn="গ্যালারি তৈরি করুন" data-en="Create Gallery">গ্যালারি তৈরি করুন</h3>
-          <p data-bn-html="<span class='ui-chip'>1. Create Gallery</span> ট্যাবে ক্লায়েন্টের নাম লিখুন, চাইলে ছবির লিমিট (যেমন ১২০) দিন, বিয়ের ফোল্ডারগুলো ড্রপ করে <strong>Generate Gallery</strong> চাপুন।"
-             data-en-html="In <span class='ui-chip'>1. Create Gallery</span>, enter Client Name, set an optional limit (e.g. 120), drop wedding folders, and click <strong>Generate Gallery</strong>.">
-            <span class="ui-chip">1. Create Gallery</span> ট্যাবে ক্লায়েন্টের নাম লিখুন, চাইলে ছবির লিমিট (যেমন ১২০) দিন, বিয়ের ফোল্ডারগুলো ড্রপ করে <strong>Generate Gallery</strong> চাপুন।
+      <div class="card step-card">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3 data-bn="'Buy Pro' ক্লিক করে অনলাইনে পেমেন্ট করুন" data-en="Click 'Buy Pro' &amp; Pay Securely Online">'Buy Pro' ক্লিক করে অনলাইনে পেমেন্ট করুন</h3>
+          <p data-bn-html="লগইন হয়ে গেলেই <span class='ui-chip pink'>Buy Pro</span> বাটন দেখতে পাবেন। ওটাতে ক্লিক করলে লাইভ দাম দেখাবে — আপনার নাম, স্টুডিওর নাম ও ফোন নম্বর দিয়ে <strong>Proceed to Payment</strong> চাপুন। ব্রাউজারে নিরাপদ Razorpay পেজ খুলবে, সেখানে UPI (PhonePe / GPay / Paytm), Card বা Netbanking দিয়ে পেমেন্ট সম্পন্ন করুন।"
+             data-en-html="Once signed in, click the <span class='ui-chip pink'>Buy Pro</span> button to view the current lifetime price. Enter your Name, Studio Name, and Mobile Number, then click <strong>Proceed to Payment</strong> to pay securely via Razorpay (UPI, GPay, PhonePe, Card, or Netbanking).">
+            লগইন হয়ে গেলেই <span class="ui-chip pink">Buy Pro</span> বাটন দেখতে পাবেন। ওটাতে ক্লিক করলে লাইভ দাম দেখাবে — আপনার নাম, স্টুডিওর নাম ও ফোন নম্বর দিয়ে <strong>Proceed to Payment</strong> চাপুন। ব্রাউজারে নিরাপদ Razorpay পেজ খুলবে, সেখানে UPI (PhonePe / GPay / Paytm), Card বা Netbanking দিয়ে পেমেন্ট সম্পন্ন করুন।
           </p>
         </div>
+      </div>
 
-        <div class="use-card">
-          <div class="use-num">২</div>
-          <h3 data-bn="WhatsApp-এ পাঠান" data-en="Share on WhatsApp">WhatsApp-এ পাঠান</h3>
-          <p data-bn-html="গ্যালারি তৈরি হলে নিচে থাকা <strong>Send to WhatsApp</strong> বা <strong>Share</strong> বাটনে ক্লিক করে ওই একটাই হালকা ফাইল ক্লায়েন্টকে পাঠিয়ে দিন।"
-             data-en-html="Once generated, use <strong>Send to WhatsApp</strong> or <strong>Share</strong> to send that single lightweight offline file directly to your client.">
-            গ্যালারি তৈরি হলে নিচে থাকা <strong>Send to WhatsApp</strong> বা <strong>Share</strong> বাটনে ক্লিক করে ওই একটাই হালকা ফাইল ক্লায়েন্টকে পাঠিয়ে দিন।
-          </p>
-        </div>
-
-        <div class="use-card">
-          <div class="use-num">৩</div>
-          <h3 data-bn="ক্লায়েন্ট ছবি বাছবে" data-en="Client Picks Offline">ক্লায়েন্ট ছবি বাছবে</h3>
-          <p data-bn-html="ক্লায়েন্ট ফাইলটি নিজের ফোনে খুলে (নেট ছাড়াও) পছন্দের ছবি বাছাই করবে এবং নিচের <strong>Send on WhatsApp</strong> বা <strong>Download .txt</strong> চেপে লিস্ট ফেরত পাঠাবে।"
-             data-en-html="Your client opens the file on their phone (even offline), selects favorite photos, and taps <strong>Send on WhatsApp</strong> or <strong>Download .txt</strong>.">
-            ক্লায়েন্ট ফাইলটি নিজের ফোনে খুলে (নেট ছাড়াও) পছন্দের ছবি বাছাই করবে এবং নিচের <strong>Send on WhatsApp</strong> বা <strong>Download .txt</strong> চেপে লিস্ট ফেরত পাঠাবে।
-          </p>
-        </div>
-
-        <div class="use-card">
-          <div class="use-num">৪</div>
-          <h3 data-bn="১ ক্লিকে RAW + JPG আলাদা" data-en="Export RAW + JPG">১ ক্লিকে RAW + JPG আলাদা</h3>
-          <p data-bn-html="Pikro-র <span class='ui-chip'>2. Export Selected</span> ট্যাবে ক্লায়েন্টের লিস্ট বা <code>.txt</code> ফাইল দিন — অরিজিনাল <strong>JPG + RAW</strong> (CR3/NEF/ARW) অটো আলাদা ফোল্ডারে কপি হয়ে যাবে।"
-             data-en-html="Open <span class='ui-chip'>2. Export Selected</span> and paste the WhatsApp list or load the <code>.txt</code> file — original <strong>JPG + RAW</strong> files are copied automatically.">
-            Pikro-র <span class="ui-chip">2. Export Selected</span> ট্যাবে ক্লায়েন্টের লিস্ট বা <code>.txt</code> ফাইল দিন — অরিজিনাল <strong>JPG + RAW</strong> (CR3/NEF/ARW) অটো আলাদা ফোল্ডারে কপি হয়ে যাবে।
+      <div class="card step-card">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3 data-bn="কয়েক সেকেন্ডেই অটো-অ্যাক্টিভেশন সম্পন্ন!" data-en="Instant Auto-Activation in Seconds!">কয়েক সেকেন্ডেই অটো-অ্যাক্টিভেশন সম্পন্ন!</h3>
+          <p data-bn-html="পেমেন্ট সফল হওয়ার সাথে সাথে Pikro-তে ফিরে আসুন — কিছু করতে হবে না, অ্যাপ নিজে থেকেই <strong>PRO ACTIVE (OFFLINE READY)</strong> হয়ে যাবে এবং আপনার ইমেইলে পেমেন্ট রিসিট চলে যাবে! এরপর থেকে প্রতিদিনের সমস্ত কাজ ১০০% অফলাইনেই চলবে।"
+             data-en-html="Return to Pikro after payment — within seconds, the app detects your payment and switches automatically to <strong>PRO ACTIVE (OFFLINE READY)</strong>, with a receipt emailed to your inbox. All daily work runs 100% offline thereafter.">
+            পেমেন্ট সফল হওয়ার সাথে সাথে Pikro-তে ফিরে আসুন — কিছু করতে হবে না, অ্যাপ নিজে থেকেই <strong>PRO ACTIVE (OFFLINE READY)</strong> হয়ে যাবে এবং আপনার ইমেইলে পেমেন্ট রিসিট চলে যাবে! এরপর থেকে প্রতিদিনের সমস্ত কাজ ১০০% অফলাইনেই চলবে।
           </p>
         </div>
       </div>
     </section>
 
-    <!-- PART 4: FAQ -->
-    <section class="sec-block" id="faq">
-      <div class="sec-title">
-        <span class="sec-tag">FAQ</span>
-        <h2 data-bn="অ্যাক্টিভেশন নিয়ে সাধারণ কিছু প্রশ্ন ও উত্তর"
-            data-en="Common Activation Questions">
-          অ্যাক্টিভেশন নিয়ে সাধারণ কিছু প্রশ্ন ও উত্তর
-        </h2>
-      </div>
+    <!-- 4-STEP DAILY WORKFLOW -->
+    <section class="section" id="workflow">
+      <span class="sec-tag" data-bn="প্রতিদিনের কাজ" data-en="DAILY STUDIO WORKFLOW">প্রতিদিনের কাজ</span>
+      <h2 class="sec-title" data-bn="৪ ধাপে ঝামেলামুক্ত ওয়েডিং ফটো সিলেকশন" data-en="4-Step Wedding Photo Selection Workflow">৪ ধাপে ঝামেলামুক্ত ওয়েডিং ফটো সিলেকশন</h2>
+      <p class="sec-sub" data-bn="এই সম্পূর্ণ টিউটোরিয়ালটি আপনি Pikro অ্যাপের ভেতরে '5. Guide &amp; Help' ট্যাবেও (বাংলা ও ইংরেজিতে) সবসময় পাবেন।" data-en="This full workflow tutorial is also built directly inside Pikro under '5. Guide &amp; Help' (in both Bengali &amp; English).">এই সম্পূর্ণ টিউটোরিয়ালটি আপনি Pikro অ্যাপের ভেতরে '5. Guide &amp; Help' ট্যাবেও (বাংলা ও ইংরেজিতে) সবসময় পাবেন।</p>
 
-      <div class="faq-list">
-        <details class="faq-item" open>
-          <summary data-bn="একটি Activation Key কি একাধিক কম্পিউটারে কাজ করবে?" data-en="Does one Activation Key work on multiple PCs?">
-            একটি Activation Key কি একাধিক কম্পিউটারে কাজ করবে?
-          </summary>
-          <p data-bn="না — একটি Lifetime License একটি Windows কম্পিউটারের (তার Machine ID অনুযায়ী) জন্য প্রযোজ্য। অন্য পিসির জন্য আলাদা লাইসেন্স নিতে হবে।"
-             data-en="No — each Lifetime License is locked to one Windows PC via its hardware Machine ID. Additional PCs require separate licenses.">
-            না — একটি Lifetime License একটি Windows কম্পিউটারের (তার Machine ID অনুযায়ী) জন্য প্রযোজ্য। অন্য পিসির জন্য আলাদা লাইসেন্স নিতে হবে।
-          </p>
-        </details>
-
-        <details class="faq-item">
-          <summary data-bn="ভবিষ্যতে Pikro-র নতুন ভার্সন আপডেট করলে কি আমার Pro License মুছে যাবে?" data-en="Will updating Pikro in the future erase my Pro License?">
-            ভবিষ্যতে Pikro-র নতুন ভার্সন আপডেট করলে কি আমার Pro License মুছে যাবে?
-          </summary>
-          <p data-bn="একদম না। নতুন ভার্সন এলে পুরনো Pikro আনইনস্টল করবেন না — নতুন ইনস্টলার সরাসরি রান করলেই আপনার Pro License, Studio Logo ও সব ক্লায়েন্ট ডেটা ১০০% সুরক্ষিত রেখে আপডেট হয়ে যাবে।"
-             data-en="Not at all. Never uninstall Pikro to update — simply run the new installer directly to update in-place while keeping your Pro License, Studio Logo, and all client records 100% intact.">
-            একদম না। নতুন ভার্সন এলে পুরনো Pikro আনইনস্টল করবেন না — নতুন ইনস্টলার সরাসরি রান করলেই আপনার Pro License, Studio Logo ও সব ক্লায়েন্ট ডেটা ১০০% সুরক্ষিত রেখে আপডেট হয়ে যাবে।
-          </p>
-        </details>
-
-        <details class="faq-item">
-          <summary data-bn="Key পেস্ট করার পর যদি Invalid দেখায় তাহলে কী করব?" data-en="What if it shows Invalid Key after pasting?">
-            Key পেস্ট করার পর যদি Invalid দেখায় তাহলে কী করব?
-          </summary>
-          <p data-bn="খেয়াল রাখবেন যেন WhatsApp মেসেজের অন্য কোনো লেখা (যেমন Buyer Name) পেস্ট না হয় — শুধু 'PIKRO-' দিয়ে শুরু কোডটুকু পেস্ট করবেন এবং নিশ্চিত করবেন যে আপনি ওই একই পিসির Machine ID পাঠিয়েছিলেন। তবুও সমস্যা হলে WhatsApp-এ স্ক্রিনশট দিন, আমরা সাথে সাথে সমাধান করে দেব।"
-             data-en="Make sure you paste ONLY the key starting with 'PIKRO-' without extra lines from WhatsApp, and verify you sent the Machine ID of that exact PC. If it still fails, send a screenshot on WhatsApp and we will fix it right away.">
-            খেয়াল রাখবেন যেন WhatsApp মেসেজের অন্য কোনো লেখা (যেমন Buyer Name) পেস্ট না হয় — শুধু 'PIKRO-' দিয়ে শুরু কোডটুকু পেস্ট করবেন এবং নিশ্চিত করবেন যে আপনি ওই একই পিসির Machine ID পাঠিয়েছিলেন। তবুও সমস্যা হলে WhatsApp-এ স্ক্রিনশট দিন, আমরা সাথে সাথে সমাধান করে দেব।
-          </p>
-        </details>
-
-        <details class="faq-item">
-          <summary data-bn="সফটওয়্যার অ্যাক্টিভেট করতে বা চালাতে কি ইন্টারনেট দরকার?" data-en="Do I need internet to activate or run Pikro?">
-            সফটওয়্যার অ্যাক্টিভেট করতে বা চালাতে কি ইন্টারনেট দরকার?
-          </summary>
-          <p data-bn="না — Pikro-র অ্যাক্টিভেশন এবং প্রতিদিনের সমস্ত কাজ (গ্যালারি তৈরি, ক্লায়েন্টের ছবি বাছাই ও RAW+JPG এক্সপোর্ট) ১০০% অফলাইনেই চলে।"
-             data-en="No — both activation and everyday usage (gallery generation, client phone selection, and RAW+JPG export) work 100% offline.">
-            না — Pikro-র অ্যাক্টিভেশন এবং প্রতিদিনের সমস্ত কাজ (গ্যালারি তৈরি, ক্লায়েন্টের ছবি বাছাই ও RAW+JPG এক্সপোর্ট) ১০০% অফলাইনেই চলে।
-          </p>
-        </details>
+      <div class="grid-2">
+        <div class="wf-card">
+          <span class="wf-badge" data-bn="ধাপ ১" data-en="STEP 1">ধাপ ১</span>
+          <h3 data-bn="স্টুডিও ব্র্যান্ডিং সেটআপ (একবার)" data-en="One-Time Studio Branding">স্টুডিও ব্র্যান্ডিং সেটআপ (একবার)</h3>
+          <p data-bn="4. Settings &amp; License-এ গিয়ে আপনার Studio Name, Tagline, Logo, WhatsApp নম্বর এবং চাইলে Watermark অন করে সেভ করুন।" data-en="Open 4. Settings &amp; License to save your Studio Name, Tagline, Logo, WhatsApp number, and optional Watermark.">4. Settings &amp; License-এ গিয়ে আপনার Studio Name, Tagline, Logo, WhatsApp নম্বর এবং চাইলে Watermark অন করে সেভ করুন।</p>
+        </div>
+        <div class="wf-card">
+          <span class="wf-badge" data-bn="ধাপ ২" data-en="STEP 2">ধাপ ২</span>
+          <h3 data-bn="অফলাইন ক্লায়েন্ট গ্যালারি তৈরি" data-en="Create Offline Client Gallery">অফলাইন ক্লায়েন্ট গ্যালারি তৈরি</h3>
+          <p data-bn="1. Create Gallery-তে ক্লায়েন্টের নাম, ছবির লিমিট (ঐচ্ছিক) দিয়ে মূল ছবির ফোল্ডার ড্র্যাগ করুন — সাব-ফোল্ডার (Halud, Wedding, Reception) অটো ট্যাব হয়ে যাবে।" data-en="In 1. Create Gallery, enter Client Name, optional photo limit, and drag your photo folder — sub-folders automatically become separate tabs.">1. Create Gallery-তে ক্লায়েন্টের নাম, ছবির লিমিট (ঐচ্ছিক) দিয়ে মূল ছবির ফোল্ডার ড্র্যাগ করুন — সাব-ফোল্ডার (Halud, Wedding, Reception) অটো ট্যাব হয়ে যাবে।</p>
+        </div>
+        <div class="wf-card">
+          <span class="wf-badge" data-bn="ধাপ ৩" data-en="STEP 3">ধাপ ৩</span>
+          <h3 data-bn="ক্লায়েন্টকে পাঠান ও ফোনে বাছাই" data-en="Share &amp; Let Client Select on Phone">ক্লায়েন্টকে পাঠান ও ফোনে বাছাই</h3>
+          <p data-bn="Send to WhatsApp চাপলেই হালকা .html গ্যালারি ক্লিপবোর্ডে কপি হবে — ক্লায়েন্টের চ্যাটে Ctrl+V করে পাঠিয়ে দিন। ক্লায়েন্ট ফোনে অফলাইনেই ছবি বেছে ও নোট লিখে ফেরত পাঠাবে।" data-en="Click Send to WhatsApp to auto-copy the lightweight .html gallery — press Ctrl+V in your client's chat. Clients select photos offline on their phone and send back their list.">Send to WhatsApp চাপলেই হালকা .html গ্যালারি ক্লিপবোর্ডে কপি হবে — ক্লায়েন্টের চ্যাটে Ctrl+V করে পাঠিয়ে দিন। ক্লায়েন্ট ফোনে অফলাইনেই ছবি বেছে ও নোট লিখে ফেরত পাঠাবে।</p>
+        </div>
+        <div class="wf-card">
+          <span class="wf-badge" data-bn="ধাপ ৪" data-en="STEP 4">ধাপ ৪</span>
+          <h3 data-bn="১ ক্লিকে JPG + RAW এক্সপোর্ট" data-en="1-Click JPG + RAW Export">১ ক্লিকে JPG + RAW এক্সপোর্ট</h3>
+          <p data-bn="2. Export Selected-এ ক্লায়েন্টের .txt ফাইল ছাড়ুন বা WhatsApp লিস্ট পেস্ট করুন — অরিজিনাল JPG + RAW (CR3/NEF/ARW) ও Client_Notes.txt আলাদা ফোল্ডারে কপি হয়ে যাবে।" data-en="Drop the client's .txt file or paste their WhatsApp list in 2. Export Selected — original JPG + matching RAW files and Client_Notes.txt are copied neatly into sub-folders.">2. Export Selected-এ ক্লায়েন্টের .txt ফাইল ছাড়ুন বা WhatsApp লিস্ট পেস্ট করুন — অরিজিনাল JPG + RAW (CR3/NEF/ARW) ও Client_Notes.txt আলাদা ফোল্ডারে কপি হয়ে যাবে।</p>
+        </div>
       </div>
     </section>
 
-    <!-- Bottom CTA -->
-    <div class="silk-cta">
-      <div class="silk-cta-inner">
-        <h2 data-bn="প্রো অ্যাক্টিভেট করতে বা কোনো সাহায্য নিতে প্রস্তুত?"
-            data-en="Ready to Activate Pro or Need Quick Help?">
-          প্রো অ্যাক্টিভেট করতে বা কোনো সাহায্য নিতে প্রস্তুত?
-        </h2>
-        <p data-bn="যেকোনো ধাপে আটকে গেলে নির্দ্বিধায় আমাদের WhatsApp (+91 8597804480)-এ মেসেজ করুন — আমরা নিজে হাতে আপনাকে সেটআপ করিয়ে দেব।"
-           data-en="Stuck at any step? Message us directly on WhatsApp (+91 8597804480) and we will personally help you get set up.">
-          যেকোনো ধাপে আটকে গেলে নির্দ্বিধায় আমাদের WhatsApp (+91 8597804480)-এ মেসেজ করুন — আমরা নিজে হাতে আপনাকে সেটআপ করিয়ে দেব।
-        </p>
-        <div class="btn-row">
-          <a class="btn btn-gold" target="_blank" rel="noopener"
-             href="https://wa.me/918597804480?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%20Magic%20Powers%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20Pikro%20%E0%A6%87%E0%A6%A8%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%B2%20%E0%A6%95%E0%A6%B0%E0%A7%87%E0%A6%9B%E0%A6%BF%20%E0%A6%8F%E0%A6%AC%E0%A6%82%20%E2%82%B9999%20Launch%20Offer-%E0%A6%8F%20Lifetime%20Pro%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AD%E0%A7%87%E0%A6%9F%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4%20%E0%A6%85%E0%A6%A8%E0%A7%81%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%B9%20%E0%A6%95%E0%A6%B0%E0%A7%87%20UPI%20%E0%A6%A1%E0%A6%BF%E0%A6%9F%E0%A7%87%E0%A6%87%E0%A6%B2%E0%A6%B8%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%AC%E0%A7%87%E0%A6%A8%E0%A5%A4" data-bn-href="https://wa.me/918597804480?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%20Magic%20Powers%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20Pikro%20%E0%A6%87%E0%A6%A8%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%B2%20%E0%A6%95%E0%A6%B0%E0%A7%87%E0%A6%9B%E0%A6%BF%20%E0%A6%8F%E0%A6%AC%E0%A6%82%20%E2%82%B9999%20Launch%20Offer-%E0%A6%8F%20Lifetime%20Pro%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AD%E0%A7%87%E0%A6%9F%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4%20%E0%A6%85%E0%A6%A8%E0%A7%81%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%B9%20%E0%A6%95%E0%A6%B0%E0%A7%87%20UPI%20%E0%A6%A1%E0%A6%BF%E0%A6%9F%E0%A7%87%E0%A6%87%E0%A6%B2%E0%A6%B8%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%AC%E0%A7%87%E0%A6%A8%E0%A5%A4" data-en-href="https://wa.me/918597804480?text=Hi%20Magic%20Powers%2C%20I%20have%20installed%20Pikro%20and%20want%20to%20activate%20the%20Lifetime%20Pro%20License%20%28%E2%82%B9999%20Launch%20Offer%29.%20Please%20share%20the%20UPI%20payment%20details."
-             data-bn="Lifetime Pro অ্যাক্টিভেট করুন (₹999)"
-             data-en="Activate Lifetime Pro (₹999)">
-            Lifetime Pro অ্যাক্টিভেট করুন (₹999)
-          </a>
-          <a class="btn btn-outline-light" target="_blank" rel="noopener"
-             href="https://wa.me/918597804480?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%20Magic%20Powers%2C%20Pikro%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AD%E0%A7%87%E0%A6%9F%20%E0%A6%AC%E0%A6%BE%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%B9%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A7%81%20%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%AF%E0%A7%8D%E0%A6%AF%20%E0%A6%B2%E0%A6%BE%E0%A6%97%E0%A6%AC%E0%A7%87%E0%A5%A4" data-bn-href="https://wa.me/918597804480?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%20Magic%20Powers%2C%20Pikro%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AD%E0%A7%87%E0%A6%9F%20%E0%A6%AC%E0%A6%BE%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%B9%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A7%81%20%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%AF%E0%A7%8D%E0%A6%AF%20%E0%A6%B2%E0%A6%BE%E0%A6%97%E0%A6%AC%E0%A7%87%E0%A5%A4" data-en-href="https://wa.me/918597804480?text=Hi%20Magic%20Powers%2C%20I%20need%20a%20little%20help%20activating%20or%20using%20Pikro."
-             data-bn="WhatsApp-এ সাহায্য নিন"
-             data-en="Get Help on WhatsApp">
-            WhatsApp-এ সাহায্য নিন
-          </a>
-          <a class="btn btn-outline-light" href="install-guide.html" data-bn="← Installation Guide" data-en="← Installation Guide">
-            ← Installation Guide
-          </a>
-        </div>
+    <!-- FAQ & PC TRANSFER POLICY -->
+    <section class="section" id="faq">
+      <span class="sec-tag" data-bn="জরুরি প্রশ্নোত্তর" data-en="FAQ &amp; LICENSE POLICY">জরুরি প্রশ্নোত্তর</span>
+      <h2 class="sec-title" data-bn="পিসি বদলানো, ফরম্যাট ও সাধারণ প্রশ্ন" data-en="PC Transfer, Formatting &amp; Common Questions">পিসি বদলানো, ফরম্যাট ও সাধারণ প্রশ্ন</h2>
+
+      <details open>
+        <summary data-bn="আমি নতুন কম্পিউটার কিনলে বা অন্য পিসিতে Pikro নিতে চাইলে কি আবার টাকা লাগবে?" data-en="If I switch to a new PC, do I have to pay again?">আমি নতুন কম্পিউটার কিনলে বা অন্য পিসিতে Pikro নিতে চাইলে কি আবার টাকা লাগবে?</summary>
+        <p data-bn="একদমই না! একটি অ্যাকাউন্ট একসাথে ১টি পিসিতে সক্রিয় থাকে। নতুন পিসিতে মুভ করতে চাইলে পুরনো পিসিতে ইন্টারনেট অন করে '4. Settings &amp; License' থেকে 'Log Out (Unlock for Another PC)' চাপুন, তারপর নতুন পিসিতে একই ইমেইল দিয়ে লগইন করলেই কোনো টাকা ছাড়াই Pro চালু হয়ে যাবে।" data-en="Not at all! Your license stays active on 1 PC at a time. To move to a new PC, connect to internet on your old PC → go to '4. Settings &amp; License' → click 'Log Out (Unlock for Another PC)' → sign in with the same email on your new PC and Pro activates automatically at ₹0.">একদমই না! একটি অ্যাকাউন্ট একসাথে ১টি পিসিতে সক্রিয় থাকে। নতুন পিসিতে মুভ করতে চাইলে পুরনো পিসিতে ইন্টারনেট অন করে '4. Settings &amp; License' থেকে 'Log Out (Unlock for Another PC)' চাপুন, তারপর নতুন পিসিতে একই ইমেইল দিয়ে লগইন করলেই কোনো টাকা ছাড়াই Pro চালু হয়ে যাবে।</p>
+      </details>
+
+      <details>
+        <summary data-bn="হঠাৎ Windows ফরম্যাট করলে বা পুরনো পিসি নষ্ট হয়ে গেলে লাইসেন্স কীভাবে ফেরত পাব?" data-en="What if my Windows PC crashes or gets formatted before I log out?">হঠাৎ Windows ফরম্যাট করলে বা পুরনো পিসি নষ্ট হয়ে গেলে লাইসেন্স কীভাবে ফেরত পাব?</summary>
+        <p data-bn="নতুন করে Pikro ইনস্টল করে আপনার একই ইমেইল দিয়ে লগইন করুন। পুরনো পিসি লক দেখালে লগইন বক্সের নিচেই 'Request Emergency Reset' বাটন চলে আসবে — সেখানে রিকোয়েস্ট পাঠালেই আমরা দ্রুত আপনার অ্যাকাউন্ট আনলক করে দেব, কোনো অতিরিক্ত চার্জ লাগবে না।" data-en="Reinstall Pikro and sign in with the same email. If the old PC is still locked, an inline 'Request Emergency Reset' panel appears right inside the login card — submit your request and we will unlock your account promptly at zero cost.">নতুন করে Pikro ইনস্টল করে আপনার একই ইমেইল দিয়ে লগইন করুন। পুরনো পিসি লক দেখালে লগইন বক্সের নিচেই 'Request Emergency Reset' বাটন চলে আসবে — সেখানে রিকোয়েস্ট পাঠালেই আমরা দ্রুত আপনার অ্যাকাউন্ট আনলক করে দেব, কোনো অতিরিক্ত চার্জ লাগবে না।</p>
+      </details>
+
+      <details>
+        <summary data-bn="প্রতিদিন কাজ করার জন্য কি ইন্টারনেট লাগবে?" data-en="Do I need an internet connection every day to use Pikro?">প্রতিদিন কাজ করার জন্য কি ইন্টারনেট লাগবে?</summary>
+        <p data-bn="না! ইন্টারনেট শুধু প্রথমবার ইমেইল লগইন, Pro কেনা বা পিসি ট্রান্সফারের সময় লাগে। একবার Pro অ্যাক্টিভেট হয়ে গেলে প্রতিদিনের গ্যালারি তৈরি, ক্লায়েন্টের ছবি বাছাই এবং RAW+JPG এক্সপোর্ট — সবকিছু ১০০% অফলাইনেই চলে।" data-en="No! Internet is only needed once for Email OTP login, buying Pro, or transferring PCs. Once activated, daily gallery creation, client photo selection, and RAW+JPG export all work 100% offline.">না! ইন্টারনেট শুধু প্রথমবার ইমেইল লগইন, Pro কেনা বা পিসি ট্রান্সফারের সময় লাগে। একবার Pro অ্যাক্টিভেট হয়ে গেলে প্রতিদিনের গ্যালারি তৈরি, ক্লায়েন্টের ছবি বাছাই এবং RAW+JPG এক্সপোর্ট — সবকিছু ১০০% অফলাইনেই চলে।</p>
+      </details>
+
+      <details>
+        <summary data-bn="ভবিষ্যতে Pikro আপডেট করলে কি আমার Pro License বা ক্লায়েন্ট ডেটা মুছে যাবে?" data-en="Will updating Pikro in the future erase my Pro License or client data?">ভবিষ্যতে Pikro আপডেট করলে কি আমার Pro License বা ক্লায়েন্ট ডেটা মুছে যাবে?</summary>
+        <p data-bn="কখনোই না। আপনার স্টুডিও ব্র্যান্ডিং, রিসেন্ট ক্লায়েন্ট এবং লাইসেন্স নিরাপদে আলাদা সিস্টেম ফোল্ডারে সংরক্ষিত থাকে। তাছাড়া প্রতিটি আপডেটে ১-ক্লিক Safe Rollback ব্যাকআপও থাকে।" data-en="Never. Your studio branding, recent clients, and license are stored safely outside the install folder — plus every update includes a 1-click Safe Rollback backup.">কখনোই না। আপনার স্টুডিও ব্র্যান্ডিং, রিসেন্ট ক্লায়েন্ট এবং লাইসেন্স নিরাপদে আলাদা সিস্টেম ফোল্ডারে সংরক্ষিত থাকে। তাছাড়া প্রতিটি আপডেটে ১-ক্লিক Safe Rollback ব্যাকআপও থাকে।</p>
+      </details>
+
+      <details>
+        <summary data-bn="ইমেইলে ৬ সংখ্যার OTP কোড না এলে কী করব?" data-en="What if I don't see the 6-digit OTP email?">ইমেইলে ৬ সংখ্যার OTP কোড না এলে কী করব?</summary>
+        <p data-bn="প্রথমে আপনার ইমেইলের Spam বা Promotions ফোল্ডার চেক করুন এবং ইমেইল বানান ঠিক আছে কি না দেখে নিন। ৩০ সেকেন্ড পর আবার 'Send OTP' চাপুন — তবুও সমস্যা হলে নিচের WhatsApp সাপোর্টে মেসেজ করুন।" data-en="First check your Spam or Promotions folder and verify your email spelling. Wait 30 seconds and click 'Send OTP' again — if it still doesn't arrive, message our WhatsApp support below.">প্রথমে আপনার ইমেইলের Spam বা Promotions ফোল্ডার চেক করুন এবং ইমেইল বানান ঠিক আছে কি না দেখে নিন। ৩০ সেকেন্ড পর আবার 'Send OTP' চাপুন — তবুও সমস্যা হলে নিচের WhatsApp সাপোর্টে মেসেজ করুন।</p>
+      </details>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <section class="cta-box">
+      <h2 data-bn="শুরু করতে প্রস্তুত, নাকি কোনো সাহায্য লাগবে?" data-en="Ready to Get Started or Need Help?">শুরু করতে প্রস্তুত, নাকি কোনো সাহায্য লাগবে?</h2>
+      <p data-bn="এখনই Pikro ফ্রি ট্রায়াল ডাউনলোড করে ব্যবহার শুরু করুন — আর যেকোনো টেকনিক্যাল সমস্যায় সরাসরি আমাদের সাথে যোগাযোগ করুন।" data-en="Download Pikro Free Trial now and get started — or reach out directly if you need any technical help.">এখনই Pikro ফ্রি ট্রায়াল ডাউনলোড করে ব্যবহার শুরু করুন — আর যেকোনো টেকনিক্যাল সমস্যায় সরাসরি আমাদের সাথে যোগাযোগ করুন।</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="thank-you.html" data-bn="Download Free Trial (Windows)" data-en="Download Free Trial (Windows)">Download Free Trial (Windows)</a>
+        <a class="btn btn-outline-light" href="install-guide.html" data-bn="← Installation Guide" data-en="← Installation Guide">← Installation Guide</a>
+        <a class="btn btn-wa" target="_blank" rel="noopener"
+           href="https://wa.me/918597804480?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%20Magic%20Powers%2C%20Pikro%20%E0%A6%B8%E0%A7%87%E0%A6%9F%E0%A6%86%E0%A6%AA%20%E0%A6%AC%E0%A6%BE%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%AD%E0%A7%87%E0%A6%B6%E0%A6%A8%20%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A7%81%20%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%AF%E0%A7%8D%E0%A6%AF%20%E0%A6%B2%E0%A6%BE%E0%A6%97%E0%A6%AC%E0%A7%87%E0%A5%A4"
+           data-bn="WhatsApp সাপোর্ট (+91 8597804480)" data-en="WhatsApp Support (+91 8597804480)">WhatsApp সাপোর্ট (+91 8597804480)</a>
       </div>
-    </div>
+    </section>
   </main>
+
+  <footer>
+    © Magic Powers • Pikro Offline Wedding Photo Selection Software
+  </footer>
 
   <script>
     function setLang(lang) {
+      localStorage.setItem("pikro_lang", lang);
       document.documentElement.lang = lang;
       document.getElementById("btn-bn").classList.toggle("active", lang === "bn");
       document.getElementById("btn-en").classList.toggle("active", lang === "en");
-      document.querySelectorAll("[data-bn][data-en]").forEach(function (el) {
-        el.textContent = el.getAttribute("data-" + lang);
+      document.querySelectorAll("[data-bn]").forEach(function (el) {
+        var val = el.getAttribute("data-" + lang);
+        if (val !== null) el.textContent = val;
       });
-      document.querySelectorAll("[data-bn-html][data-en-html]").forEach(function (el) {
-        el.innerHTML = el.getAttribute("data-" + lang + "-html");
+      document.querySelectorAll("[data-bn-html]").forEach(function (el) {
+        var val = el.getAttribute("data-" + lang + "-html");
+        if (val !== null) el.innerHTML = val;
       });
-      document.querySelectorAll("[data-bn-href][data-en-href]").forEach(function (el) {
-        el.setAttribute("href", el.getAttribute("data-" + lang + "-href"));
-      });
-      try { localStorage.setItem("pikro_lang", lang); } catch (e) {}
     }
 
     (function () {
-      try {
-        var saved = localStorage.getItem("pikro_lang");
-        if (saved === "en") setLang("en");
-      } catch (e) {}
+      var saved = localStorage.getItem("pikro_lang") || "bn";
+      setLang(saved === "en" ? "en" : "bn");
+
+      fetch("https://pikro-api.magic-powers.workers.dev/api/price")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.ok || !d.price_inr) return;
+          var p = Math.round(Number(d.price_inr));
+          var m = Math.round(Number(d.original_price_inr || 0));
+          var fmt = function (n) { return "₹" + n.toLocaleString("en-IN"); };
+          document.getElementById("ag-price").textContent = fmt(p);
+          var mrpEl = document.getElementById("ag-mrp");
+          if (m > p) {
+            mrpEl.textContent = fmt(m);
+            mrpEl.style.display = "";
+          } else {
+            mrpEl.style.display = "none";
+          }
+        })
+        .catch(function () {});
     })();
   </script>
 </body>
