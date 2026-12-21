@@ -1,6 +1,6 @@
 {
-  "latest_version": "1.1.0",
+  "latest_version": "1.1.1",
   "released_at": "2026-12-21",
   "download_url": "https://github.com/magic-powers/pikro/releases/latest/download/Pikro_Setup.exe",
-  "notes": "Pikro v1.1.0 — Automated Email OTP Login & Instant Pro Activation, Free PC Transfer, Bengali Heritage Light & Midnight Dark Themes, and Built-in Bilingual (বাংলা | EN) Guide."
+  "notes": "Pikro v1.1.1 — Mobile WhatsApp Viewer Fix: Clean 1-tap 'Send Selection' auto-copy with simple 2-step Paste & Send guide inside WhatsApp's Web content viewer (no blocked links or failed .txt downloads)."
 }
