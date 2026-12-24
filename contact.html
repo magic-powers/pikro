@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact & Support — Pikro by Magic Powers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <style>
+    :root {
+      --paper: #F9F4E8;
+      --paper-deep: #F2E9D5;
+      --card: #FDFBF5;
+      --maroon: #7E1318;
+      --maroon-deep: #5B0C10;
+      --maroon-soft: #9A1E24;
+      --gold: #C8963E;
+      --gold-light: #E2BE74;
+      --gold-line: rgba(196, 150, 62, 0.42);
+      --leaf: #26532B;
+      --leaf-hover: #1E4422;
+      --ink: #2A1B18;
+      --muted: #65534C;
+      --shadow-soft: 0 14px 34px rgba(68, 32, 22, 0.08);
+      --shadow-frame: 0 22px 50px rgba(42, 20, 14, 0.18);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(200, 150, 62, 0.13), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(126, 19, 24, 0.07), transparent 40%),
+        var(--paper);
+      color: var(--ink);
+      font-family: "Hind Siliguri", "Segoe UI", system-ui, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .serif { font-family: "Noto Serif Bengali", "Playfair Display", Georgia, serif; line-height: 1.25; }
+    a { color: var(--maroon); text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    nav {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(249, 244, 232, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--gold-line);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 11px 0; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; object-fit: contain; border: 1px solid var(--gold-line); background: #141218; padding: 3px; }
+    .brand-title { display: block; font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 1.25rem; color: var(--maroon-deep); line-height: 1.1; }
+    .brand-sub { display: block; font-size: 0.74rem; color: var(--muted); font-weight: 600; letter-spacing: 0.3px; }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 0.92rem; font-weight: 600; }
+    .nav-links a { color: var(--ink); opacity: 0.86; transition: 0.18s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--maroon); opacity: 1; }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .lang-pill { display: inline-flex; background: var(--card); border: 1px solid var(--gold-line); border-radius: 999px; padding: 3px; }
+    .lang-btn { border: 0; background: transparent; color: var(--muted); font-family: inherit; font-size: 0.8rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; cursor: pointer; transition: 0.18s ease; }
+    .lang-btn.active { background: var(--maroon); color: #FFF8EC; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 11px; font-family: inherit; font-weight: 700; font-size: 0.96rem;
+      cursor: pointer; border: 1px solid transparent; transition: 0.2s ease; text-align: center;
+    }
+    .btn-sm { padding: 8px 15px; font-size: 0.86rem; border-radius: 9px; }
+    .btn-maroon { background: linear-gradient(135deg, var(--maroon), var(--maroon-deep)); color: #FFF8EC; box-shadow: 0 8px 20px rgba(126, 19, 24, 0.22); }
+    .btn-maroon:hover { transform: translateY(-1px); background: linear-gradient(135deg, var(--maroon-soft), var(--maroon)); }
+    .btn-gold { background: linear-gradient(135deg, #D5A448, #B8832B); color: #26140D; box-shadow: 0 8px 20px rgba(200, 150, 62, 0.25); }
+    .btn-gold:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .btn-leaf { background: var(--leaf); color: #FFFFFF; }
+    .btn-leaf:hover { background: var(--leaf-hover); transform: translateY(-1px); }
+    .btn-outline { background: var(--card); color: var(--maroon-deep); border: 1px solid var(--gold-line); }
+    .btn-outline:hover { background: var(--paper-deep); border-color: var(--gold); }
+    .btn-outline-light { background: rgba(255,255,255,0.1); color: #FFF8EC; border: 1px solid rgba(226, 190, 116, 0.55); }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.18); }
+
+    /* Sections & Cards */
+    section { padding: 64px 0; }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 38px; }
+    .eyebrow {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: rgba(200, 150, 62, 0.14); border: 1px solid var(--gold-line);
+      color: var(--maroon-deep); font-size: 0.82rem; font-weight: 700; margin-bottom: 12px;
+    }
+    .sec-head h2 { margin: 0 0 10px; font-size: clamp(1.65rem, 3vw, 2.25rem); color: var(--maroon-deep); }
+    .sec-head p { margin: 0; color: var(--muted); font-size: 1.02rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--gold-line); border-radius: 18px;
+      padding: 24px; box-shadow: var(--shadow-soft);
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .alpona-rule {
+      height: 1px; max-width: 960px; margin: 0 auto;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.55;
+    }
+
+    /* Unified Footer */
+    footer {
+      background: #231412; color: #EADFCB; border-top: 2px solid var(--gold);
+      padding: 36px 0 28px; margin-top: 32px;
+    }
+    .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; margin-bottom: 22px; }
+    .foot-title { font-family: "Playfair Display", Georgia, serif; font-size: 1.15rem; font-weight: 700; color: var(--gold-light); margin: 0 0 8px; }
+    .foot-col h4 { margin: 0 0 10px; font-size: 0.92rem; color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.6px; }
+    .foot-col a { display: block; color: #E5D6BE; font-size: 0.9rem; margin-bottom: 6px; opacity: 0.88; }
+    .foot-col a:hover { color: #FFFFFF; opacity: 1; text-decoration: underline; }
+    .foot-meta { font-size: 0.88rem; color: #D7C6AC; margin: 4px 0; }
+    .foot-bottom { border-top: 1px solid rgba(226, 190, 116, 0.25); padding-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 0.84rem; color: #CBB89B; }
+
+    @media (max-width: 960px) {
+      .nav-links { order: 3; width: 100%; justify-content: center; gap: 14px; padding-top: 8px; border-top: 1px dashed var(--gold-line); font-size: 0.86rem; flex-wrap: wrap; }
+      .grid-3, .grid-2, .foot-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      section { padding: 44px 0; }
+      .hide-xs { display: none; }
+      .btn { padding: 11px 16px; font-size: 0.92rem; }
+    }
+    .doc-wrap { padding: 44px 0 56px; }
+    .doc-card { max-width: 840px; margin: 0 auto; padding: 34px 32px; }
+    .doc-card h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 3.2vw, 2.25rem); color: var(--maroon-deep); }
+    .doc-meta { font-size: 0.88rem; color: var(--muted); padding-bottom: 16px; border-bottom: 1px dashed var(--gold-line); margin-bottom: 22px; }
+    .doc-card h2 { margin: 26px 0 8px; font-size: 1.24rem; color: var(--maroon-deep); }
+    .doc-card p, .doc-card li { color: #3D2B26; font-size: 0.97rem; }
+    .doc-card ul { padding-left: 20px; }
+    .doc-card li { margin-bottom: 6px; }
+    .doc-card code { background: rgba(126,19,24,0.08); padding: 2px 6px; border-radius: 6px; font-size: 0.88rem; color: var(--maroon-deep); }
+    .info-box { background: var(--paper-deep); border: 1px solid var(--gold-line); border-radius: 14px; padding: 18px 20px; margin: 18px 0; }
+    @media (max-width: 600px) { .doc-card { padding: 24px 18px; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.png" alt="Pikro Logo" />
+        <div>
+          <span class="brand-title">Pikro</span>
+          <span class="brand-sub">by Magic Powers</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#how">How It Works</a>
+        <a href="install-guide.html">Install Guide</a>
+        <a href="activation-guide.html">Activation Guide</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="contact.html" class="active">Contact</a>
+      </div>
+      <div class="nav-right">
+
+        <a class="btn btn-maroon btn-sm" href="thank-you.html?start=1">Download<span class="hide-xs"> Free</span></a>
+      </div>
+    </div>
+  </nav>
+  <section class="doc-wrap">
+    <div class="container">
+      <div class="card doc-card">
+        <div class="eyebrow">MAGIC POWERS SUPPORT</div>
+        <h1>Contact Us — Pikro Support</h1>
+        <div class="doc-meta">We personally assist photographers with installation, Google Drive setup, PC transfers, and billing queries.</div>
+        <div class="info-box">
+          <p style="margin:0 0 8px;"><strong>Business / Brand Name:</strong> Magic Powers (Product: Pikro)</p>
+          <p style="margin:0 0 8px;"><strong>Proprietor / Developer:</strong> Ritwik Ghatak</p>
+          <p style="margin:0 0 8px;"><strong>Support Email:</strong> <a href="mailto:magicpowers.dev@gmail.com">magicpowers.dev@gmail.com</a></p>
+          <p style="margin:0 0 8px;"><strong>Phone &amp; WhatsApp:</strong> <a href="tel:+918597804480">+91 8597804480</a></p>
+          <p style="margin:0 0 8px;"><strong>Location:</strong> Purba Bardhaman, West Bengal – 713405, India</p>
+          <p style="margin:0;"><strong>Support Hours:</strong> Monday – Saturday, 10:00 AM – 8:00 PM IST</p>
+        </div>
+
+        <h2>How Can We Help?</h2>
+        <ul>
+          <li><strong>Setup &amp; Installation Help:</strong> Need assistance with Windows installation or Google Drive connection? Message us on WhatsApp with a screenshot.</li>
+          <li><strong>PC Format / Device Reset:</strong> If your computer crashed before signing out, share your registered Gmail and we will reset your active device slot promptly.</li>
+          <li><strong>Billing &amp; Invoices:</strong> For payment receipts, Razorpay payment issues, or refund requests under our <a href="refund.html">Refund Policy</a>, email us with your Payment ID.</li>
+        </ul>
+
+        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:20px;">
+          <a class="btn btn-leaf" target="_blank" rel="noopener" href="https://wa.me/918597804480?text=Hello%20Magic%20Powers%2C%20I%20have%20a%20question%20about%20Pikro%20v2.">Message on WhatsApp</a>
+          <a class="btn btn-maroon" href="mailto:magicpowers.dev@gmail.com?subject=Pikro%20v2%20Support">Email Support</a>
+          <a class="btn btn-outline" href="feedback.html">Submit Feedback / Bug Form</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <div class="foot-title">Pikro v2 — by Magic Powers</div>
+          <p class="foot-meta">Smart Cloud Photo Selection Software for Photographers &amp; Studios. Your original JPG + RAW files stay 100% on your PC; only compressed WebP previews sync to your own Google Drive.</p>
+          <p class="foot-meta">Support: <a href="mailto:magicpowers.dev@gmail.com" style="color:#F5D99B;">magicpowers.dev@gmail.com</a> &bull; Phone/WhatsApp: <a href="https://wa.me/918597804480?text=Hello%20Magic%20Powers%2C%20I%20have%20a%20question%20about%20Pikro%20v2." target="_blank" rel="noopener" style="color:#F5D99B;">+91 8597804480</a></p>
+          <p class="foot-meta">Purba Bardhaman, West Bengal – 713405, India</p>
+        </div>
+        <div class="foot-col">
+          <h4>Product &amp; Guides</h4>
+          <a href="thank-you.html?start=1">Download Free Trial</a>
+          <a href="install-guide.html">Installation Guide (10 Steps)</a>
+          <a href="activation-guide.html">Activation &amp; Usage Guide</a>
+          <a href="feedback.html">Feedback / Report Issue</a>
+          <a href="contact.html">Contact &amp; Support</a>
+        </div>
+        <div class="foot-col">
+          <h4>Policies &amp; Legal</h4>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="refund.html">Refund &amp; Cancellation Policy</a>
+          <a href="https://wa.me/918597804480?text=Hello%20Magic%20Powers%2C%20I%20have%20a%20question%20about%20Pikro%20v2." target="_blank" rel="noopener">WhatsApp Help Desk</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div>&copy; 2026 <strong>Magic Powers</strong> (Ritwik Ghatak). All rights reserved.</div>
+        <div>Windows 10 &amp; 11 Desktop Software &bull; Secure In-App Payments via Razorpay</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pikro — 100% Offline Wedding Photo Selection Software | by Magic Powers</title>
-  <meta name="description" content="Wedding Photo Selection এখন 100% Offline ও ঝামেলামুক্ত। White-Label Studio Branding, অফলাইন ফোনে ছবি বাছাই, ১ ক্লিকে RAW + JPG এক্সপোর্ট এবং ইন-অ্যাপ অটো-অ্যাক্টিভেশন।" />
-  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <title>Pikro v2 — Smart Cloud Wedding Photo Selection Software | Magic Powers</title>
+  <meta name="description" content="Pikro v2 by Magic Powers: নিজের ফ্রি Google Drive-এ কম্প্রেসড Web Gallery বানান, WhatsApp-এ ক্লিকেবল লিংক পাঠান, আর ক্লায়েন্ট ছবি বাছলেই ১ ক্লিকে আলাদা করুন অরিজিনাল JPG + RAW। কোনো মাসিক সাবস্ক্রিপশন নেই।" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
   <style>
     :root {
       --paper: #F9F4E8;
@@ -27,786 +27,410 @@
       --shadow-soft: 0 14px 34px rgba(68, 32, 22, 0.08);
       --shadow-frame: 0 22px 50px rgba(42, 20, 14, 0.18);
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: "Hind Siliguri", "Segoe UI", system-ui, sans-serif;
-      background-color: var(--paper);
-      background-image:
-        radial-gradient(circle at 10% 8%, rgba(200, 150, 62, 0.10), transparent 36%),
-        radial-gradient(circle at 92% 14%, rgba(126, 19, 24, 0.06), transparent 38%),
-        radial-gradient(circle at 50% 60%, rgba(200, 150, 62, 0.05), transparent 55%);
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(200, 150, 62, 0.13), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(126, 19, 24, 0.07), transparent 40%),
+        var(--paper);
       color: var(--ink);
+      font-family: "Hind Siliguri", "Segoe UI", system-ui, sans-serif;
       line-height: 1.65;
-      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.032;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    a { color: inherit; text-decoration: none; }
-    .container { position: relative; z-index: 2; max-width: 1140px; margin: 0 auto; padding: 0 22px; }
-
-    .corner-ornament {
-      position: absolute;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.24;
-    }
-    .corner-tr { top: 76px; right: -10px; width: 170px; }
+    h1, h2, h3, .serif { font-family: "Noto Serif Bengali", "Playfair Display", Georgia, serif; line-height: 1.25; }
+    a { color: var(--maroon); text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
     /* Navbar */
     nav {
       position: sticky; top: 0; z-index: 60;
-      background: rgba(249, 244, 232, 0.92);
-      backdrop-filter: blur(12px);
+      background: rgba(249, 244, 232, 0.94);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--gold-line);
     }
-    .nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 74px; gap: 14px;
-    }
-    .brand { display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
-    .brand img {
-      width: 40px; height: 40px; border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(42, 27, 24, 0.16);
-    }
-    .brand-title { font-weight: 700; font-size: 1.24rem; color: var(--ink); letter-spacing: 0.2px; line-height: 1.1; }
-    .brand-sub { font-size: 0.74rem; color: var(--gold); font-weight: 600; display: block; }
-
-    .nav-links { display: flex; align-items: center; gap: 16px; font-size: 0.89rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
-    .nav-links a:hover { color: var(--maroon); }
-    .nav-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-
-    .lang-pill {
-      display: inline-flex; align-items: center;
-      border: 1px solid var(--gold-line);
-      background: var(--card);
-      border-radius: 999px; padding: 3px;
-    }
-    .lang-btn {
-      border: none; background: transparent; color: var(--muted);
-      font-family: inherit; font-size: 0.82rem; font-weight: 600;
-      padding: 5px 11px; border-radius: 999px; cursor: pointer; transition: 0.18s ease;
-    }
-    .lang-btn.active { background: var(--maroon); color: #FFF9EE; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 11px 0; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; object-fit: contain; border: 1px solid var(--gold-line); background: #141218; padding: 3px; }
+    .brand-title { display: block; font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 1.25rem; color: var(--maroon-deep); line-height: 1.1; }
+    .brand-sub { display: block; font-size: 0.74rem; color: var(--muted); font-weight: 600; letter-spacing: 0.3px; }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 0.92rem; font-weight: 600; }
+    .nav-links a { color: var(--ink); opacity: 0.86; transition: 0.18s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--maroon); opacity: 1; }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .lang-pill { display: inline-flex; background: var(--card); border: 1px solid var(--gold-line); border-radius: 999px; padding: 3px; }
+    .lang-btn { border: 0; background: transparent; color: var(--muted); font-family: inherit; font-size: 0.8rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; cursor: pointer; transition: 0.18s ease; }
+    .lang-btn.active { background: var(--maroon); color: #FFF8EC; }
 
     /* Buttons */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 20px; border-radius: 10px; font-family: inherit;
-      font-weight: 600; font-size: 0.95rem; cursor: pointer; border: none;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+      padding: 12px 22px; border-radius: 11px; font-family: inherit; font-weight: 700; font-size: 0.96rem;
+      cursor: pointer; border: 1px solid transparent; transition: 0.2s ease; text-align: center;
     }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-maroon {
-      background: linear-gradient(135deg, var(--maroon), var(--maroon-deep));
-      color: #FFF9EE; box-shadow: 0 8px 22px rgba(126, 19, 24, 0.24);
-    }
-    .btn-maroon:hover { background: linear-gradient(135deg, var(--maroon-soft), var(--maroon)); }
-    .btn-leaf {
-      background: var(--leaf); color: #F7FDF7;
-      box-shadow: 0 8px 20px rgba(38, 83, 43, 0.22);
-    }
-    .btn-leaf:hover { background: var(--leaf-hover); }
-    .btn-gold {
-      background: linear-gradient(135deg, #E8C574, #C8963E);
-      color: #26130E; font-weight: 700;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
-    }
-    .btn-outline {
-      background: var(--card); color: var(--maroon);
-      border: 1px solid var(--gold-line);
-    }
-    .btn-outline:hover { border-color: var(--maroon); background: #fff; }
-    .btn-sm { padding: 9px 16px; font-size: 0.88rem; }
+    .btn-sm { padding: 8px 15px; font-size: 0.86rem; border-radius: 9px; }
+    .btn-maroon { background: linear-gradient(135deg, var(--maroon), var(--maroon-deep)); color: #FFF8EC; box-shadow: 0 8px 20px rgba(126, 19, 24, 0.22); }
+    .btn-maroon:hover { transform: translateY(-1px); background: linear-gradient(135deg, var(--maroon-soft), var(--maroon)); }
+    .btn-gold { background: linear-gradient(135deg, #D5A448, #B8832B); color: #26140D; box-shadow: 0 8px 20px rgba(200, 150, 62, 0.25); }
+    .btn-gold:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .btn-leaf { background: var(--leaf); color: #FFFFFF; }
+    .btn-leaf:hover { background: var(--leaf-hover); transform: translateY(-1px); }
+    .btn-outline { background: var(--card); color: var(--maroon-deep); border: 1px solid var(--gold-line); }
+    .btn-outline:hover { background: var(--paper-deep); border-color: var(--gold); }
+    .btn-outline-light { background: rgba(255,255,255,0.1); color: #FFF8EC; border: 1px solid rgba(226, 190, 116, 0.55); }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.18); }
 
+    /* Sections & Cards */
+    section { padding: 64px 0; }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 38px; }
+    .eyebrow {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: rgba(200, 150, 62, 0.14); border: 1px solid var(--gold-line);
+      color: var(--maroon-deep); font-size: 0.82rem; font-weight: 700; margin-bottom: 12px;
+    }
+    .sec-head h2 { margin: 0 0 10px; font-size: clamp(1.65rem, 3vw, 2.25rem); color: var(--maroon-deep); }
+    .sec-head p { margin: 0; color: var(--muted); font-size: 1.02rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--gold-line); border-radius: 18px;
+      padding: 24px; box-shadow: var(--shadow-soft);
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .alpona-rule {
+      height: 1px; max-width: 960px; margin: 0 auto;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.55;
+    }
+
+    /* Unified Footer */
+    footer {
+      background: #231412; color: #EADFCB; border-top: 2px solid var(--gold);
+      padding: 36px 0 28px; margin-top: 32px;
+    }
+    .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; margin-bottom: 22px; }
+    .foot-title { font-family: "Playfair Display", Georgia, serif; font-size: 1.15rem; font-weight: 700; color: var(--gold-light); margin: 0 0 8px; }
+    .foot-col h4 { margin: 0 0 10px; font-size: 0.92rem; color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.6px; }
+    .foot-col a { display: block; color: #E5D6BE; font-size: 0.9rem; margin-bottom: 6px; opacity: 0.88; }
+    .foot-col a:hover { color: #FFFFFF; opacity: 1; text-decoration: underline; }
+    .foot-meta { font-size: 0.88rem; color: #D7C6AC; margin: 4px 0; }
+    .foot-bottom { border-top: 1px solid rgba(226, 190, 116, 0.25); padding-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 0.84rem; color: #CBB89B; }
+
+    @media (max-width: 960px) {
+      .nav-links { order: 3; width: 100%; justify-content: center; gap: 14px; padding-top: 8px; border-top: 1px dashed var(--gold-line); font-size: 0.86rem; flex-wrap: wrap; }
+      .grid-3, .grid-2, .foot-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      section { padding: 44px 0; }
+      .hide-xs { display: none; }
+      .btn { padding: 11px 16px; font-size: 0.92rem; }
+    }
     /* Hero */
-    .hero { position: relative; padding: 60px 0 46px; }
-    .hero-grid {
-      display: grid; grid-template-columns: 1.03fr 1.07fr;
-      gap: 42px; align-items: center;
+    .hero { padding: 48px 0 56px; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 36px; align-items: center; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      background: rgba(126, 19, 24, 0.08); border: 1px solid var(--gold-line);
+      color: var(--maroon-deep); font-size: 0.84rem; font-weight: 700; margin-bottom: 16px;
     }
-    .badge-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px;
-      border: 1px solid var(--gold-line);
-      background: rgba(253, 251, 245, 0.85);
-      color: var(--muted); font-size: 0.86rem; font-weight: 600;
-      margin-bottom: 18px;
-    }
-    .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--maroon); }
-    .hero h1 {
-      font-family: "Noto Serif Bengali", "Playfair Display", Georgia, serif;
-      font-size: clamp(2rem, 3.8vw, 3.05rem);
-      line-height: 1.24; color: var(--maroon);
-      font-weight: 700; margin-bottom: 18px;
-    }
-    .hero-desc {
-      font-size: 1.07rem; color: var(--ink); opacity: 0.9;
-      margin-bottom: 24px; max-width: 540px;
-    }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
-    .hero-trust {
-      display: flex; flex-wrap: wrap; gap: 14px;
-      font-size: 0.9rem; color: var(--muted); font-weight: 500;
-    }
-    .hero-trust span::before { content: "✓ "; color: var(--leaf); font-weight: 700; }
+    .hero h1 { margin: 0 0 14px; font-size: clamp(2rem, 4vw, 2.9rem); color: var(--maroon-deep); }
+    .hero h1 span { color: var(--gold); text-shadow: 0 1px 0 rgba(42,27,24,0.12); }
+    .hero-lead { font-size: 1.06rem; color: var(--muted); margin: 0 0 22px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .trust-strip { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.86rem; color: var(--muted); font-weight: 600; }
+    .trust-strip span { display: inline-flex; align-items: center; gap: 5px; }
 
-    /* Arch-framed real laptop showcase */
-    .hero-visual { position: relative; padding: 34px 18px 10px; }
-    .arch-backdrop {
-      position: absolute; inset: 0 22px 24px;
-      pointer-events: none; z-index: 0;
-    }
-    .laptop-shell {
-      position: relative; z-index: 2;
-      background: #14141D;
-      border: 2px solid #2D2D3D;
-      border-radius: 16px 16px 6px 6px;
-      padding: 10px 10px 8px;
+    /* Heritage Arch Frame */
+    .arch-frame {
+      background: linear-gradient(160deg, #FDFBF5, #F1E5CC);
+      border: 2px solid var(--gold);
+      border-radius: 26px 26px 18px 18px;
+      padding: 14px;
       box-shadow: var(--shadow-frame);
     }
-    .laptop-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 7px; padding: 0 4px;
+    .laptop-bar { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 10px; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .dots { display: flex; gap: 6px; }
+    .dots i { width: 9px; height: 9px; border-radius: 50%; display: block; background: var(--gold); opacity: 0.7; }
+    .arch-frame img { width: 100%; border-radius: 12px; display: block; cursor: zoom-in; border: 1px solid rgba(42,27,24,0.12); }
+    .img-cap { text-align: center; font-size: 0.82rem; color: var(--muted); margin-top: 9px; }
+
+    /* Feature Icons */
+    .feat-ico {
+      width: 44px; height: 44px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(126, 19, 24, 0.09); border: 1px solid var(--gold-line); color: var(--maroon); font-size: 1.25rem; font-weight: 700; margin-bottom: 12px;
     }
-    .laptop-dots { display: flex; gap: 5px; }
-    .laptop-dots i { width: 7px; height: 7px; border-radius: 50%; background: #3A3A4E; display: block; }
-    .laptop-label { font-size: 0.7rem; color: #9DA2B8; letter-spacing: 0.3px; }
-    .laptop-screen {
-      overflow: hidden; border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: #0A0A10; cursor: zoom-in;
-      min-height: 220px;
-    }
-    .laptop-screen img { width: 100%; height: auto; display: block; }
-    .laptop-base {
-      position: relative; z-index: 2;
-      height: 12px; width: 106%; margin-left: -3%;
-      background: linear-gradient(180deg, #D5CFC2, #9F9788);
-      border-radius: 2px 2px 12px 12px;
-      box-shadow: 0 10px 24px rgba(42, 20, 14, 0.18);
-    }
-    .visual-caption {
-      text-align: center; font-size: 0.82rem; color: var(--muted);
-      margin-top: 12px;
+    .card h3 { margin: 0 0 8px; font-size: 1.18rem; color: var(--maroon-deep); }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    /* Steps */
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px;
+      border-radius: 50%; background: var(--maroon); color: #FFF8EC; font-weight: 700; font-size: 0.9rem; margin-bottom: 10px;
     }
 
-    /* Lotus Section Divider */
-    .lotus-divider {
-      display: flex; align-items: center; justify-content: center;
-      gap: 16px; margin: 16px auto 12px; max-width: 920px;
-    }
-    .lotus-divider::before, .lotus-divider::after {
-      content: ""; flex: 1; height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
-    }
-
-    /* Sections */
-    section { padding: 48px 0; position: relative; z-index: 2; }
-    .sec-head { text-align: center; max-width: 700px; margin: 0 auto 34px; }
-    .sec-kicker {
-      display: inline-block; font-size: 0.82rem; font-weight: 700;
-      letter-spacing: 0.9px; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 6px;
-    }
-    .sec-head h2 {
-      font-family: "Noto Serif Bengali", "Playfair Display", Georgia, serif;
-      font-size: clamp(1.55rem, 2.8vw, 2.2rem);
-      color: var(--maroon); line-height: 1.28; margin-bottom: 8px;
-    }
-    .sec-head p { color: var(--muted); font-size: 1rem; }
-
-    /* Cards */
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--gold-line);
-      border-radius: 14px; padding: 24px 22px;
-      box-shadow: var(--shadow-soft);
-      transition: transform 0.16s ease, border-color 0.16s ease;
-    }
-    .card:hover { transform: translateY(-2px); border-color: var(--gold); }
-    .icon-box {
-      width: 44px; height: 44px; border-radius: 11px;
-      background: rgba(126, 19, 24, 0.07);
-      border: 1px solid rgba(126, 19, 24, 0.14);
-      display: inline-flex; align-items: center; justify-content: center;
-      color: var(--maroon); margin-bottom: 14px;
-    }
-    .card h3 { font-size: 1.12rem; color: var(--ink); margin-bottom: 6px; font-weight: 700; }
-    .card p { color: var(--muted); font-size: 0.95rem; }
-
-    /* Real Software & Client Gallery Showcase */
-    .showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
-    .shot-card {
-      background: var(--card); border: 1px solid var(--gold-line);
-      border-radius: 16px; padding: 18px; box-shadow: var(--shadow-soft);
-    }
-    .shot-frame {
-      border-radius: 10px; overflow: hidden;
-      border: 1px solid rgba(42, 27, 24, 0.14);
-      background: #0A0A10; cursor: zoom-in;
-      min-height: 200px;
-    }
-    .shot-frame img { width: 100%; height: auto; display: block; }
-    .shot-meta { margin-top: 14px; }
-    .shot-meta h3 { font-size: 1.06rem; color: var(--maroon); margin-bottom: 4px; }
-    .shot-meta p { font-size: 0.92rem; color: var(--muted); }
-
-    /* Steps & SmartScreen Guide */
-    .step-badge {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 32px; height: 32px; border-radius: 50%;
-      background: var(--maroon); color: #FFF9EE;
-      font-weight: 700; font-size: 0.92rem; margin-bottom: 12px;
-    }
-    .smartscreen-box {
-      margin-top: 24px;
-      background: var(--paper-deep);
-      border: 1px dashed var(--gold);
-      border-radius: 14px; padding: 20px 24px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
-    }
-    .smartscreen-box h4 { color: var(--maroon); font-size: 1.02rem; margin-bottom: 4px; }
-    .smartscreen-box p { color: var(--ink); font-size: 0.93rem; max-width: 760px; }
+    /* Preview Gallery */
+    .preview-card img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; background: #141218; border-radius: 12px; border: 1px solid var(--gold-line); cursor: zoom-in; display: block; margin-bottom: 12px; }
 
     /* Comparison Table */
-    .table-wrap {
-      overflow-x: auto; background: var(--card);
-      border: 1px solid var(--gold-line); border-radius: 16px;
-      box-shadow: var(--shadow-soft);
-    }
-    table { width: 100%; border-collapse: collapse; min-width: 560px; }
-    th, td { padding: 15px 18px; text-align: left; border-bottom: 1px solid rgba(196, 150, 62, 0.22); font-size: 0.95rem; }
-    th { background: var(--paper-deep); color: var(--maroon); font-weight: 700; }
-    tr:last-child td { border-bottom: none; }
-    .col-good { color: var(--leaf); font-weight: 700; }
-    .col-bad { color: #9E3B3B; }
+    .table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--gold-line); background: var(--card); box-shadow: var(--shadow-soft); }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid rgba(196, 150, 62, 0.25); font-size: 0.95rem; }
+    th { background: var(--maroon-deep); color: #FFF8EC; font-weight: 700; }
+    tr:last-child td { border-bottom: 0; }
+    .col-pikro { background: rgba(200, 150, 62, 0.11); font-weight: 600; color: var(--maroon-deep); }
 
     /* Pricing */
-    .pricing-grid {
-      display: grid; grid-template-columns: 0.85fr 1.15fr;
-      gap: 22px; align-items: stretch; max-width: 960px; margin: 0 auto;
-    }
-    .trial-card {
-      background: var(--card); border: 1px solid var(--gold-line);
-      border-radius: 18px; padding: 28px 24px;
-      display: flex; flex-direction: column; box-shadow: var(--shadow-soft);
-    }
-    .silk-card {
-      position: relative; border-radius: 18px; padding: 10px;
-      background-color: var(--maroon);
-      background-image:
-        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 6px),
-        radial-gradient(circle at 18% 20%, rgba(226, 190, 116, 0.20), transparent 46%),
-        linear-gradient(135deg, #8B151B 0%, #5F0D12 100%);
-      color: #FFF9EE;
-      box-shadow: 0 20px 44px rgba(91, 12, 16, 0.28);
-    }
-    .silk-inner {
-      height: 100%; border: 1.5px dashed rgba(226, 190, 116, 0.62);
-      border-radius: 12px; padding: 24px 24px 26px;
-      display: flex; flex-direction: column;
+    .price-grid { display: grid; grid-template-columns: 0.9fr 1.15fr; gap: 24px; align-items: stretch; }
+    .pro-card {
+      background: linear-gradient(155deg, var(--maroon), var(--maroon-deep));
+      color: #FFF8EC; border: 2px dashed var(--gold-light); border-radius: 22px; padding: 30px 26px;
+      box-shadow: var(--shadow-frame); position: relative;
     }
     .offer-ribbon {
-      display: inline-block; align-self: flex-start;
-      background: rgba(226, 190, 116, 0.18);
-      border: 1px solid rgba(226, 190, 116, 0.55);
-      color: #F6DC9D; font-size: 0.78rem; font-weight: 700;
-      letter-spacing: 0.6px; padding: 4px 12px; border-radius: 999px;
-      margin-bottom: 12px;
+      display: inline-block; background: var(--gold-light); color: #2B130E; font-weight: 700;
+      font-size: 0.78rem; letter-spacing: 0.6px; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
     }
     .price-line { display: flex; align-items: baseline; gap: 12px; margin: 10px 0 4px; }
-    .price-big { font-size: 2.55rem; font-weight: 700; line-height: 1; }
-    .price-cut { font-size: 1.25rem; text-decoration: line-through; opacity: 0.68; }
-    .price-sub { font-size: 0.9rem; margin-bottom: 18px; opacity: 0.88; }
-    .check-list { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 24px; flex-grow: 1; }
-    .check-list li { font-size: 0.95rem; }
-    .trial-card .check-list li::before { content: "✓ "; color: var(--leaf); font-weight: 700; }
-    .silk-card .check-list li::before { content: "✓ "; color: var(--gold-light); font-weight: 700; }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--gold-line);
-      background: var(--paper-deep);
-      padding: 28px 0; margin-top: 24px;
-      font-size: 0.9rem; color: var(--muted);
+    .price-big { font-size: 2.65rem; font-weight: 700; line-height: 1; color: #FFFFFF; }
+    .price-cut { font-size: 1.25rem; text-decoration: line-through; opacity: 0.7; }
+    .price-sub { font-size: 0.92rem; margin-bottom: 16px; opacity: 0.9; }
+    .check-list { list-style: none; padding: 0; margin: 0 0 20px; }
+    .check-list li { padding: 5px 0 5px 24px; position: relative; font-size: 0.94rem; }
+    .check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--gold-light); font-weight: 700; }
+    .trial-list li::before { color: var(--leaf); }
+    .pay-note {
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(226, 190, 116, 0.35);
+      border-radius: 12px; padding: 12px 14px; font-size: 0.85rem; margin-top: 14px; color: #F7E8CC;
     }
-    .foot-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
-    .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
-    .foot-links a:hover { color: var(--maroon); }
+
+    /* FAQ */
+    .faq-item { background: var(--card); border: 1px solid var(--gold-line); border-radius: 14px; padding: 18px 20px; margin-bottom: 12px; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 1.06rem; color: var(--maroon-deep); }
+    .faq-item p { margin: 0; color: var(--muted); font-size: 0.94rem; }
 
     /* Lightbox */
-    .lightbox {
-      position: fixed; inset: 0; z-index: 120;
-      background: rgba(16, 10, 10, 0.88);
-      display: none; align-items: center; justify-content: center;
-      padding: 24px; cursor: zoom-out;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img {
-      max-width: 96vw; max-height: 90vh;
-      border-radius: 10px; border: 2px solid var(--gold-light);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-    }
+    .lb { position: fixed; inset: 0; background: rgba(18, 10, 8, 0.9); z-index: 100; display: none; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
+    .lb.open { display: flex; }
+    .lb img { max-width: 95vw; max-height: 90vh; border-radius: 12px; border: 2px solid var(--gold); }
 
-    @media (max-width: 1080px) {
-      .nav-links { display: none; }
+    @media (max-width: 960px) {
+      .hero-grid, .price-grid { grid-template-columns: 1fr; }
     }
-    @media (max-width: 900px) {
-      .hero-grid, .pricing-grid { grid-template-columns: 1fr; }
-      .hero { padding-top: 36px; }
-    }
-  
-/* PIKRO_MOBILE_FIX_V2 */
-html, body { max-width: 100%; overflow-x: clip; }
-    section, header { scroll-margin-top: 112px; }
-
-    @media (max-width: 1080px) {
-      nav .container { padding: 0 14px; }
-      .nav-inner {
-        height: auto;
-        flex-wrap: wrap;
-        padding: 10px 0 0;
-        gap: 8px;
-      }
-      .brand { order: 1; gap: 8px; min-width: 0; }
-      .brand img { width: 32px; height: 32px; border-radius: 8px; }
-      .brand-title { font-size: 1.06rem; }
-      .brand-sub { font-size: 0.68rem; }
-      .nav-right { order: 2; gap: 6px; margin-left: auto; }
-      .lang-pill { padding: 2px; }
-      .lang-btn { font-size: 0.74rem; padding: 4px 8px; }
-      .nav-right .btn-sm { padding: 7px 11px; font-size: 0.78rem; white-space: nowrap; }
-
-      /* Always-visible sleek mobile top menu bar */
-      .nav-links {
-        order: 3;
-        display: flex !important;
-        width: calc(100% + 28px);
-        margin: 2px -14px 0;
-        padding: 8px 14px;
-        gap: 16px;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        border-top: 1px solid rgba(196, 150, 62, 0.30);
-        background: rgba(242, 233, 213, 0.62);
-        white-space: nowrap;
-        font-size: 0.85rem;
-      }
-      .nav-links::-webkit-scrollbar { display: none; }
-      .nav-links a { flex-shrink: 0; padding: 2px 0; color: var(--ink); }
-    }
-
-    @media (max-width: 440px) {
-      .hide-xs { display: none; }
-    }
-
-    @media (max-width: 640px) {
-      .container { padding: 0 16px; }
-      .hero { padding: 26px 0 34px; }
-      .badge-pill { font-size: 0.78rem; padding: 5px 12px; margin-bottom: 14px; }
-      .hero h1 { font-size: 1.85rem; line-height: 1.26; margin-bottom: 14px; }
-      .hero-desc { font-size: 0.98rem; margin-bottom: 20px; }
-      .hero-cta { flex-direction: column; gap: 10px; }
-      .hero-cta .btn { width: 100%; justify-content: center; padding: 12px 18px; }
-      .hero-trust { gap: 8px 14px; font-size: 0.84rem; }
-      .hero-visual { padding: 22px 4px 8px; }
-      .arch-backdrop { inset: 0 4px 18px; }
-      .laptop-base { width: 100%; margin-left: 0; height: 9px; }
-      .laptop-screen { min-height: 140px; }
-      .corner-ornament { width: 110px; right: -18px; top: 106px; opacity: 0.16; }
-
-      section { padding: 36px 0; }
-      .grid-3, .showcase-grid { grid-template-columns: 1fr; }
-      .card { padding: 20px 18px; }
-      .shot-card { padding: 14px; }
-      .shot-frame { min-height: 140px; }
-      .smartscreen-box { padding: 18px 16px; }
-      .smartscreen-box .btn { width: 100%; }
-      .trial-card { padding: 22px 18px; }
-      .silk-inner { padding: 20px 16px; }
-      .foot-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
-    }
-/* END_PIKRO_MOBILE_FIX_V2 */
   </style>
 </head>
 <body>
-
-  <svg class="corner-ornament corner-tr" viewBox="0 0 180 180" fill="none" aria-hidden="true">
-    <g stroke="#C8963E" stroke-width="1.3">
-      <rect x="65" y="18" width="44" height="44" transform="rotate(45 87 40)"/>
-      <rect x="75" y="28" width="24" height="24" transform="rotate(45 87 40)"/>
-      <circle cx="87" cy="40" r="4"/>
-      <rect x="115" y="68" width="44" height="44" transform="rotate(45 137 90)"/>
-      <rect x="125" y="78" width="24" height="24" transform="rotate(45 137 90)"/>
-      <circle cx="137" cy="90" r="4"/>
-      <line x1="20" y1="40" x2="170" y2="40" stroke-dasharray="3 4"/>
-      <line x1="137" y1="10" x2="137" y2="165" stroke-dasharray="3 4"/>
-    </g>
-  </svg>
-
   <nav>
     <div class="container nav-inner">
-      <a class="brand" href="#">
+      <a class="brand" href="index.html">
         <img src="assets/logo.png" alt="Pikro Logo" />
         <div>
           <span class="brand-title">Pikro</span>
           <span class="brand-sub">by Magic Powers</span>
         </div>
       </a>
-
-      <!-- Always clean English navigation labels -->
       <div class="nav-links">
         <a href="#features">Features</a>
-        <a href="#preview">Real Screens</a>
         <a href="#how">How It Works</a>
         <a href="install-guide.html">Install Guide</a>
         <a href="activation-guide.html">Activation Guide</a>
         <a href="#pricing">Pricing</a>
-        <a href="feedback.html">Support</a>
+        <a href="contact.html">Contact</a>
       </div>
-
       <div class="nav-right">
         <div class="lang-pill" role="group" aria-label="Language switcher">
           <button class="lang-btn active" id="btn-bn" type="button" onclick="setLang('bn')">বাংলা</button>
           <button class="lang-btn" id="btn-en" type="button" onclick="setLang('en')">EN</button>
         </div>
-        <a class="btn btn-maroon btn-sm" href="thank-you.html?start=1">
-          Download<span class="hide-xs"> Free</span>
-        </a>
+        <a class="btn btn-maroon btn-sm" href="thank-you.html?start=1">Download<span class="hide-xs"> Free</span></a>
       </div>
     </div>
   </nav>
 
-  <header class="hero">
+  <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="badge-pill">
-          <span class="badge-dot"></span>
-          <span>100% Offline • Windows 10 &amp; 11 • v1.1.0</span>
-        </div>
-
-        <h1 data-bn="Wedding Photo Selection — এখন 100% Offline ও ঝামেলামুক্ত"
-            data-en="Wedding Photo Selection — Now 100% Offline &amp; Effortless">
-          Wedding Photo Selection — এখন 100% Offline ও ঝামেলামুক্ত
+        <div class="hero-badge">Pikro v2.0 &bull; Your Own Google Drive &bull; Windows 10 &amp; 11</div>
+        <h1
+          data-bn-html="বিয়ের ছবি বাছাই এখন <span>১-ট্যাপ ওয়েব গ্যালারিতে</span> — কোনো মাসিক ভাড়া ছাড়াই"
+          data-en-html="Wedding Photo Selection via <span>1-Tap Web Gallery</span> — Zero Monthly Storage Rent">
+          বিয়ের ছবি বাছাই এখন <span>১-ট্যাপ ওয়েব গ্যালারিতে</span> — কোনো মাসিক ভাড়া ছাড়াই
         </h1>
-
-        <p class="hero-desc"
-           data-bn="ক্লাউড আপলোড বা প্রতি বছর সাবস্ক্রিপশন দেওয়ার দিন শেষ। নিজের পিসিতেই বানিয়ে নিন হালকা Client Gallery, WhatsApp-এ পাঠান, আর ক্লায়েন্ট ছবি বাছলেই ১ ক্লিকে আলাদা করে নিন অরিজিনাল JPG + RAW ফাইল।"
-           data-en="Stop uploading gigabytes to slow cloud portals or paying yearly fees. Create a lightweight offline Client Gallery on your PC, share it on WhatsApp, and auto-export original JPG + RAW files in 1 click.">
-          ক্লাউড আপলোড বা প্রতি বছর সাবস্ক্রিপশন দেওয়ার দিন শেষ। নিজের পিসিতেই বানিয়ে নিন হালকা Client Gallery, WhatsApp-এ পাঠান, আর ক্লায়েন্ট ছবি বাছলেই ১ ক্লিকে আলাদা করে নিন অরিজিনাল JPG + RAW ফাইল।
+        <p class="hero-lead"
+          data-bn="প্রতি বছর ₹৪,০০০–₹৬,০০০ ক্লাউড পোর্টাল ভাড়া দেওয়ার দিন শেষ। Pikro v2 আপনার অরিজিনাল JPG + RAW ছবি পিসিতেই সুরক্ষিত রেখে শুধু হালকা WebP প্রিভিউ আপনার নিজের ফ্রি Google Drive-এ আপলোড করে। ক্লায়েন্ট ফোনেই ছবি বেছে Submit করলেই ১ ক্লিকে অরিজিনাল ফাইল আলাদা হয়ে যাবে।"
+          data-en="Stop paying ₹4,000–₹6,000 every year for cloud photo portals. Pikro v2 keeps your original JPG + RAW files safe on your PC and syncs only lightweight WebP previews to your own free Google Drive. Share a clickable WhatsApp link, let clients select on their phone, and auto-export originals in 1 click.">
+          প্রতি বছর ₹৪,০০০–₹৬,০০০ ক্লাউড পোর্টাল ভাড়া দেওয়ার দিন শেষ। Pikro v2 আপনার অরিজিনাল JPG + RAW ছবি পিসিতেই সুরক্ষিত রেখে শুধু হালকা WebP প্রিভিউ আপনার নিজের ফ্রি Google Drive-এ আপলোড করে। ক্লায়েন্ট ফোনেই ছবি বেছে Submit করলেই ১ ক্লিকে অরিজিনাল ফাইল আলাদা হয়ে যাবে।
         </p>
-
         <div class="hero-cta">
-          <a class="btn btn-maroon" href="thank-you.html?start=1">
-            Download Free Trial
-          </a>
-          <a class="btn btn-outline" href="#pricing" data-bn="লাইভ প্রাইসিং ও Pro দেখুন" data-en="View Pricing &amp; Pro">লাইভ প্রাইসিং ও Pro দেখুন</a>
-          <a class="btn btn-outline" href="install-guide.html">
-            Installation Guide
-          </a>
+          <a class="btn btn-maroon" href="thank-you.html?start=1"
+            data-bn="ফ্রি ট্রায়াল ডাউনলোড করুন (Windows)"
+            data-en="Download Free Trial (Windows)">ফ্রি ট্রায়াল ডাউনলোড করুন (Windows)</a>
+          <a class="btn btn-outline" href="#pricing"
+            data-bn="দাম ও লাইসেন্স দেখুন"
+            data-en="View Pricing &amp; License">দাম ও লাইসেন্স দেখুন</a>
         </div>
-
-        <div class="hero-trust">
-          <span>15 Photos Free Trial</span>
-          <span data-bn="কোনো ইন্টারনেট লাগে না" data-en="Works 100% Offline">কোনো ইন্টারনেট লাগে না</span>
-          <span>Lifetime License</span>
+        <div class="trust-strip">
+          <span data-bn="✓ ১৫ ছবি ফ্রি ট্রায়াল" data-en="✓ 15-Photo Free Trial">✓ ১৫ ছবি ফ্রি ট্রায়াল</span>
+          <span data-bn="✓ কোনো অ্যাপ ছাড়াই ফোনে গ্যালারি" data-en="✓ No Client App Needed">✓ কোনো অ্যাপ ছাড়াই ফোনে গ্যালারি</span>
+          <span data-bn="✓ ১-ক্লিক Google Sign-In" data-en="✓ 1-Click Google Sign-In">✓ ১-ক্লিক Google Sign-In</span>
+          <span data-bn="✓ ১-ক্লিক RAW + JPG এক্সপোর্ট" data-en="✓ 1-Click RAW + JPG Export">✓ ১-ক্লিক RAW + JPG এক্সপোর্ট</span>
         </div>
       </div>
 
-      <div class="hero-visual">
-        <svg class="arch-backdrop" viewBox="0 0 560 400" fill="none" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M22 390 L22 140 Q22 72 150 58 Q250 46 280 10 Q310 46 410 58 Q538 72 538 140 L538 390"
-                stroke="#C8963E" stroke-width="1.6" stroke-opacity="0.58"/>
-          <path d="M34 390 L34 146 Q34 84 156 70 Q252 58 280 24 Q308 58 404 70 Q526 84 526 146 L526 390"
-                stroke="#C8963E" stroke-width="0.9" stroke-dasharray="4 4" stroke-opacity="0.48"/>
-        </svg>
-
-        <div class="laptop-shell">
-          <div class="laptop-bar">
-            <div class="laptop-dots"><i></i><i></i><i></i></div>
-            <span class="laptop-label">Pikro v1.1 — Live Windows App</span>
-          </div>
-          <div class="laptop-screen" onclick="openLightbox('assets/app_dashboard.png')">
-            <img src="assets/app_dashboard.png" alt="Pikro Desktop App Dashboard — Create Offline Client Gallery" />
-          </div>
+      <div class="arch-frame">
+        <div class="laptop-bar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span>Pikro v2.0 — Windows Studio Dashboard</span>
         </div>
-        <div class="laptop-base"></div>
-        <div class="visual-caption"
-             data-bn="আসল Pikro v1.1 ড্যাশবোর্ড — বড় করে দেখতে ছবিতে ক্লিক করুন"
-             data-en="Real Pikro v1.1 Dashboard — Click image to zoom">
-          আসল Pikro v1.1 ড্যাশবোর্ড — বড় করে দেখতে ছবিতে ক্লিক করুন
+        <img src="assets/app_dashboard.png" alt="Pikro v2 Windows Dashboard" onclick="openLb(this.src)" />
+        <div class="img-cap"
+          data-bn="আসল Pikro ড্যাশবোর্ড — বড় করে দেখতে ছবিতে ক্লিক করুন"
+          data-en="Real Pikro Dashboard — Click image to zoom">
+          আসল Pikro ড্যাশবোর্ড — বড় করে দেখতে ছবিতে ক্লিক করুন
         </div>
       </div>
     </div>
-  </header>
+  </section>
 
-  <div class="container">
-    <div class="lotus-divider" aria-hidden="true">
-      <svg width="34" height="22" viewBox="0 0 34 22" fill="none">
-        <path d="M17 2 C14 7 14 14 17 19 C20 14 20 7 17 2 Z" stroke="#C8963E" stroke-width="1.3"/>
-        <path d="M17 19 C11 16 9 10 11 5 C14 8 15 13 17 19 Z" stroke="#C8963E" stroke-width="1.2"/>
-        <path d="M17 19 C23 16 25 10 23 5 C20 8 19 13 17 19 Z" stroke="#C8963E" stroke-width="1.2"/>
-        <path d="M17 19 C9 19 4 15 3 10 C8 11 12 14 17 19 Z" stroke="#C8963E" stroke-width="1.1"/>
-        <path d="M17 19 C25 19 30 15 31 10 C26 11 22 14 17 19 Z" stroke="#C8963E" stroke-width="1.1"/>
-      </svg>
-    </div>
-  </div>
+  <div class="alpona-rule"></div>
 
-  <!-- Core Features -->
   <section id="features">
     <div class="container">
       <div class="sec-head">
-        <span class="sec-kicker">Why Pikro</span>
-        <h2 data-bn="স্টুডিওর প্রতিদিনের ঝামেলা কমানোর সহজ সমাধান"
-            data-en="Built to Save Hours for Every Wedding Studio">
-          স্টুডিওর প্রতিদিনের ঝামেলা কমানোর সহজ সমাধান
-        </h2>
-        <p data-bn="কোনো জটিল সেটিংস নেই — যে কেউ ৫ মিনিটেই পুরো কাজ শিখে নিতে পারবেন।"
-           data-en="Zero technical complexity — designed for fast, everyday Indian wedding studio workflows.">
-          কোনো জটিল সেটিংস নেই — যে কেউ ৫ মিনিটেই পুরো কাজ শিখে নিতে পারবেন।
-        </p>
+        <div class="eyebrow" data-bn="কেন Pikro v2 স্টুডিওর সেরা পছন্দ" data-en="WHY PHOTOGRAPHERS CHOOSE PIKRO v2">কেন Pikro v2 স্টুডিওর সেরা পছন্দ</div>
+        <h2 data-bn="আধুনিক ক্লাউড অভিজ্ঞতা, কিন্তু আপনার নিয়ন্ত্রণে" data-en="Modern Cloud Selection — 100% Under Your Control">আধুনিক ক্লাউড অভিজ্ঞতা, কিন্তু আপনার নিয়ন্ত্রণে</h2>
+        <p data-bn="ক্লায়েন্ট পাবে ঝকঝকে মোবাইল ওয়েব গ্যালারি, আর আপনার থাকবে শূন্য মাসিক স্টোরেজ খরচ ও তাৎক্ষণিক অটো-এক্সপোর্ট।" data-en="Give clients a premium mobile web gallery experience while keeping zero monthly cloud rent and instant local export."></p>
       </div>
 
       <div class="grid-3">
         <div class="card">
-          <div class="icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <rect x="6" y="2" width="12" height="20" rx="2.5"/>
-              <path d="M9.5 11.5 L11.5 13.5 L15 9.5"/>
-            </svg>
-          </div>
-          <h3 data-bn="ফোনেই ছবি বাছাই (100% Offline)" data-en="Offline Mobile Photo Selection">ফোনেই ছবি বাছাই (100% Offline)</h3>
-          <p data-bn="হলুদ, বিয়ে বা রিসেপশনের ফোল্ডার দিন — Pikro একটিমাত্র হালকা গ্যালারি ফাইল বানিয়ে দেবে। ক্লায়েন্ট ইন্টারনেট ছাড়াই নিজের ফোনে ছবি বাছতে পারবেন।"
-             data-en="Drop your Halud, Wedding &amp; Reception folders to generate one compact gallery file. Clients select photos right on their phone — even without internet.">
-            হলুদ, বিয়ে বা রিসেপশনের ফোল্ডার দিন — Pikro একটিমাত্র হালকা গ্যালারি ফাইল বানিয়ে দেবে। ক্লায়েন্ট ইন্টারনেট ছাড়াই নিজের ফোনে ছবি বাছতে পারবেন।
-          </p>
+          <div class="feat-ico">☁</div>
+          <h3 data-bn="নিজের Google Drive-এ অটো-আপলোড (₹0 ভাড়া)" data-en="Your Own Google Drive (₹0 Storage Rent)">নিজের Google Drive-এ অটো-আপলোড (₹0 ভাড়া)</h3>
+          <p data-bn="Pikro ছবিগুলোকে আল্ট্রা-শার্প হালকা WebP প্রিভিউয়ে রূপান্তর করে আপনার নিজের ফ্রি 15GB Google Drive-এ আপলোড করে — ১,০০০ ছবিতে লাগে মাত্র ~150 MB।" data-en="Pikro converts previews into crisp lightweight WebP files and uploads them to your own free 15GB Google Drive — 1,000 photos take only ~150 MB."></p>
         </div>
-
         <div class="card">
-          <div class="icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M4 7h3l2-2h6l2 2h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/>
-              <circle cx="12" cy="13.5" r="3.2"/>
-            </svg>
-          </div>
-          <h3>White-Label Studio Branding</h3>
-          <p data-bn="ক্লায়েন্ট গ্যালারিতে থাকবে আপনার নিজের Studio Name, Logo, Tagline, WhatsApp নম্বর এবং চাইলে অটোমেটিক Watermark।"
-             data-en="Every gallery carries your own Studio Name, Logo, Tagline, WhatsApp number, and optional automatic Watermark.">
-            ক্লায়েন্ট গ্যালারিতে থাকবে আপনার নিজের Studio Name, Logo, Tagline, WhatsApp নম্বর এবং চাইলে অটোমেটিক Watermark।
-          </p>
+          <div class="feat-ico">✦</div>
+          <h3 data-bn="White-Label মোবাইল ওয়েব গ্যালারি + PIN লক" data-en="White-Label Web Gallery + 4-Digit PIN">White-Label মোবাইল ওয়েব গ্যালারি + PIN লক</h3>
+          <p data-bn="কভার ফটো, আপনার স্টুডিওর নাম ও ওয়াটারমার্ক, ৪-সংখ্যার প্রাইভেসি PIN, ফোল্ডার ট্যাব, Select ✓ / Important ★ / Note ✎ এবং ক্লাউড অটো-সেভ — কোনো অ্যাপ ইনস্টল ছাড়াই।" data-en="Cover photo, your studio branding &amp; watermark, 4-digit PIN lock, folder tabs, Select ✓ / Important ★ / Note ✎, cloud auto-save, and 1-tap Submit in any phone browser."></p>
         </div>
-
         <div class="card">
-          <div class="icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-              <path d="M14 2v6h6"/>
-              <path d="M9 15l2 2 4-4"/>
-            </svg>
-          </div>
-          <h3 data-bn="১ ক্লিকে RAW + JPG আলাদা" data-en="1-Click Auto RAW + JPG Export">১ ক্লিকে RAW + JPG আলাদা</h3>
-          <p data-bn="ক্লায়েন্টের পাঠানো লিস্ট দিলেই ফোল্ডার অনুযায়ী অরিজিনাল JPG এবং RAW (CR2, CR3, NEF, ARW, DNG) ফাইল আলাদা ফোল্ডারে অটো কপি হয়ে যাবে।"
-             data-en="Load the client's selection list to automatically copy matching original JPG and RAW (CR2, CR3, NEF, ARW, DNG) files into folder-matched folders.">
-            ক্লায়েন্টের পাঠানো লিস্ট দিলেই ফোল্ডার অনুযায়ী অরিজিনাল JPG এবং RAW (CR2, CR3, NEF, ARW, DNG) ফাইল আলাদা ফোল্ডারে অটো কপি হয়ে যাবে।
-          </p>
+          <div class="feat-ico">⚡</div>
+          <h3 data-bn="১-ক্লিক অটো-সিঙ্ক ও RAW + JPG এক্সপোর্ট" data-en="1-Click Auto-Sync &amp; RAW + JPG Export">১-ক্লিক অটো-সিঙ্ক ও RAW + JPG এক্সপোর্ট</h3>
+          <p data-bn="ক্লায়েন্ট Submit চাপলেই Pikro ড্যাশবোর্ডে লাইভ স্ট্যাটাস দেখাবে। ১ ক্লিকেই Selected, Important, অরিজিনাল RAW (.CR2/.CR3/.ARW/.NEF), Client_Notes.txt ও Excel CSV আলাদা হবে।" data-en="The moment your client taps Submit, refresh live status in Pikro and export Selected, Important, matching RAW files (.CR2/.CR3/.ARW/.NEF), Client_Notes.txt, and Excel CSV."></p>
         </div>
-
         <div class="card">
-          <div class="icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <circle cx="12" cy="12" r="9"/>
-              <path d="M12 7v5l3 2"/>
-            </svg>
-          </div>
-          <h3 data-bn="Selection Limit ও Client Notes" data-en="Selection Limit &amp; Client Notes">Selection Limit ও Client Notes</h3>
-          <p data-bn="অ্যালবামের জন্য ছবির লিমিট (যেমন ১২০টি) বেঁধে দিতে পারবেন। ক্লায়েন্ট কোনো ছবির নিচে রিটাচিং নোট লিখলে তা আলাদা ফাইলে সেভ হয়ে যাবে।"
-             data-en="Set optional album photo limits (e.g., 120 photos) and receive per-photo client retouching notes saved neatly in a text file.">
-            অ্যালবামের জন্য ছবির লিমিট (যেমন ১২০টি) বেঁধে দিতে পারবেন। ক্লায়েন্ট কোনো ছবির নিচে রিটাচিং নোট লিখলে তা আলাদা ফাইলে সেভ হয়ে যাবে।
-          </p>
+          <div class="feat-ico">↻</div>
+          <h3 data-bn="এক্সটার্নাল হার্ডড্রাইভ স্মার্ট Relink" data-en="Smart External Hard-Drive Relink">এক্সটার্নাল হার্ডড্রাইভ স্মার্ট Relink</h3>
+          <p data-bn="২ সপ্তাহ পর হার্ডড্রাইভ লাগালে ড্রাইভ লেটার E: থেকে F: হয়ে গেলেও সমস্যা নেই — Pikro স্মার্ট Relink করে ১ সেকেন্ডে অরিজিনাল ফোল্ডার খুঁজে নেয়।" data-en="Even if your external drive letter changes from E: to F: weeks later, Pikro detects missing folders and relinks your original wedding folders in 1 click."></p>
         </div>
-
         <div class="card">
-          <div class="icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            </svg>
-          </div>
-          <h3 data-bn="১০০% নিরাপদ — ছবি আপনার পিসিতেই" data-en="100% Private — Photos Stay on Your PC">১০০% নিরাপদ — ছবি আপনার পিসিতেই</h3>
-          <p data-bn="কোনো বাইরের সার্ভারে অরিজিনাল ছবি আপলোড করতে হয় না। আপনার ক্লায়েন্টের সব ছবি সম্পূর্ণ আপনার কম্পিউটারেই সুরক্ষিত থাকে।"
-             data-en="Never upload original wedding files to third-party servers. Your originals stay safely on your Windows PC at all times.">
-            কোনো বাইরের সার্ভারে অরিজিনাল ছবি আপলোড করতে হয় না। আপনার ক্লায়েন্টের সব ছবি সম্পূর্ণ আপনার কম্পিউটারেই সুরক্ষিত থাকে।
-          </p>
+          <div class="feat-ico">🔒</div>
+          <h3 data-bn="সুরক্ষিত Drive প্রাইভেসি (drive.file)" data-en="Strict Drive Privacy (drive.file Scope)">সুরক্ষিত Drive প্রাইভেসি (drive.file)</h3>
+          <p data-bn="Pikro শুধুমাত্র নিজের বানানো গ্যালারি ফোল্ডারই দেখতে ও মুছতে পারে — আপনার Google Drive-এর অন্য কোনো ব্যক্তিগত ফাইল বা ফোল্ডারে Pikro-র কোনো অ্যাক্সেস নেই।" data-en="Pikro uses Google's non-sensitive drive.file permission: it can only access preview folders Pikro itself creates, never your personal Drive files."></p>
         </div>
-
         <div class="card">
-          <div class="icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
-              <path d="M3 3v5h5"/>
-            </svg>
-          </div>
-          <h3 data-bn="Smart Updates ও Safe Rollback" data-en="Smart Updates &amp; Safe Rollback">Smart Updates ও Safe Rollback</h3>
-          <p data-bn="ভবিষ্যতে নতুন আপডেট এলে কোনো পুরনো ক্লায়েন্ট বা লাইসেন্স না হারিয়েই আপডেট করতে পারবেন, আর প্রয়োজনে ১ ক্লিকে আগের ভার্সনে ফিরতে পারবেন।"
-             data-en="Update in-place with zero data loss, and safely roll back to the previous version in 1 click anytime from Settings.">
-            ভবিষ্যতে নতুন আপডেট এলে কোনো পুরনো ক্লায়েন্ট বা লাইসেন্স না হারিয়েই আপডেট করতে পারবেন, আর প্রয়োজনে ১ ক্লিকে আগের ভার্সনে ফিরতে পারবেন।
-          </p>
+          <div class="feat-ico">⇄</div>
+          <h3 data-bn="১-ক্লিক Google Sign-In ও ফ্রি PC ট্রান্সফার" data-en="1-Click Google Sign-In &amp; Free PC Transfer">১-ক্লিক Google Sign-In ও ফ্রি PC ট্রান্সফার</h3>
+          <p data-bn="কোনো OTP বা পাসওয়ার্ডের ঝামেলা নেই। পিসি বদলালে বা উইন্ডোজ ফরম্যাট করলে একই Gmail দিয়ে সাইন-ইন করলেই আপনার Pro লাইসেন্স ও স্টুডিও ব্র্যান্ডিং অটোমেটিক ফিরে আসবে।" data-en="Sign in with your Gmail in 1 click. Moving to a new PC or formatting Windows? Sign out or restore via your Google account — your Pro license and studio branding sync back automatically."></p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Real Software & Client Gallery Showcase -->
+  <div class="alpona-rule"></div>
+
   <section id="preview">
     <div class="container">
       <div class="sec-head">
-        <span class="sec-kicker">Actual Interface</span>
-        <h2 data-bn="সফটওয়্যার এবং ক্লায়েন্ট গ্যালারি — একদম আসল চেহারা"
-            data-en="Exact Software &amp; Client Gallery Previews">
-          সফটওয়্যার এবং ক্লায়েন্ট গ্যালারি — একদম আসল চেহারা
-        </h2>
-        <p data-bn="কোনো নকল মকআপ নয় — ইনস্টল করলে ঠিক এই ইন্টারফেসই পাবেন। বড় করে দেখতে ছবিতে ক্লিক করুন।"
-           data-en="Real unedited screenshots of Pikro v1.1. Click any screenshot to inspect full screen.">
-          কোনো নকল মকআপ নয় — ইনস্টল করলে ঠিক এই ইন্টারফেসই পাবেন। বড় করে দেখতে ছবিতে ক্লিক করুন।
-        </p>
+        <div class="eyebrow" data-bn="আসল ইন্টারফেস" data-en="REAL SOFTWARE PREVIEWS">আসল ইন্টারফেস</div>
+        <h2 data-bn="স্টুডিও ড্যাশবোর্ড ও ক্লায়েন্ট ওয়েব গ্যালারি" data-en="Studio Desktop App &amp; Mobile Client Gallery">স্টুডিও ড্যাশবোর্ড ও ক্লায়েন্ট ওয়েব গ্যালারি</h2>
+        <p data-bn="ক্লিক করে ফুল-স্ক্রিনে প্রতিটি বিবরণ দেখে নিন।" data-en="Click any screenshot to inspect full screen."></p>
       </div>
-
-      <div class="showcase-grid">
-        <div class="shot-card">
-          <div class="shot-frame" onclick="openLightbox('assets/app_dashboard.png')">
-            <img src="assets/app_dashboard.png" alt="Pikro Desktop Software — Create Offline Client Gallery" />
-          </div>
-          <div class="shot-meta">
-            <h3 data-bn="১. আপনার পিসিতে Pikro ড্যাশবোর্ড" data-en="1. Pikro Desktop App on Your PC">১. আপনার পিসিতে Pikro ড্যাশবোর্ড</h3>
-            <p data-bn="ক্লায়েন্টের নাম, ছবির লিমিট ও ফোল্ডার ড্র্যাগ-অ্যান্ড-ড্রপ করে ১ ক্লিকেই গ্যালারি বানান এবং WhatsApp-এ পাঠান।"
-               data-en="Enter client name, optional selection limit, drag &amp; drop wedding folders, and generate a shareable offline gallery in 1 click.">
-              ক্লায়েন্টের নাম, ছবির লিমিট ও ফোল্ডার ড্র্যাগ-অ্যান্ড-ড্রপ করে ১ ক্লিকেই গ্যালারি বানান এবং WhatsApp-এ পাঠান।
-            </p>
-          </div>
+      <div class="grid-2">
+        <div class="card preview-card">
+          <img src="assets/app_dashboard.png" alt="Pikro v2 Desktop App" onclick="openLb(this.src)" />
+          <h3 data-bn="১. Pikro Windows স্টুডিও অ্যাপ" data-en="1. Pikro Windows Studio App">১. Pikro Windows স্টুডিও অ্যাপ</h3>
+          <p data-bn="মাল্টি-ফোল্ডার ড্র্যাগ অ্যান্ড ড্রপ, রিজিউমেবল Drive আপলোড, WhatsApp লিংক শেয়ার, লাইভ ক্লায়েন্ট স্ট্যাটাস ও RAW+JPG এক্সপোর্ট।" data-en="Multi-folder drag &amp; drop, resumable Google Drive upload, clickable WhatsApp link sharing, live selection status, and RAW+JPG export."></p>
         </div>
-
-        <div class="shot-card">
-          <div class="shot-frame" onclick="openLightbox('assets/client_gallery.jpg')">
-            <img src="assets/client_gallery.jpg" alt="Pikro Client Selection Gallery — White-Label Studio Branding" />
-          </div>
-          <div class="shot-meta">
-            <h3 data-bn="২. ক্লায়েন্ট যেভাবে ছবি বাছবে (White-Label)" data-en="2. What Your Client Sees (White-Label)">২. ক্লায়েন্ট যেভাবে ছবি বাছবে (White-Label)</h3>
-            <p data-bn="ওপরে থাকবে আপনার স্টুডিওর নাম ও লোগো। ক্লায়েন্ট ছবি বেছে নিচে থাকা 'Send on WhatsApp' বা 'Download .txt' বাটনে ক্লিক করে পাঠিয়ে দেবে।"
-               data-en="Displays your own Studio Logo &amp; Name at the top. Clients pick photos and tap 'Send on WhatsApp' or 'Download .txt' to send their list back.">
-              ওপরে থাকবে আপনার স্টুডিওর নাম ও লোগো। ক্লায়েন্ট ছবি বেছে নিচে থাকা 'Send on WhatsApp' বা 'Download .txt' বাটনে ক্লিক করে পাঠিয়ে দেবে।
-            </p>
-          </div>
+        <div class="card preview-card">
+          <img src="assets/client_gallery.jpg" alt="Pikro v2 Client Mobile Web Gallery" onclick="openLb(this.src)" />
+          <h3 data-bn="২. ক্লায়েন্ট ওয়েব গ্যালারি (ফোন ও কম্পিউটার)" data-en="2. Client Web Gallery (Phone &amp; Desktop)">২. ক্লায়েন্ট ওয়েব গ্যালারি (ফোন ও কম্পিউটার)</h3>
+          <p data-bn="ক্লায়েন্ট WhatsApp-এ লিংকে ট্যাপ করলেই ফোনের ব্রাউজারে কভার পেজ ও ফোল্ডার ট্যাব খুলবে — Select ✓, Important ★ ও Note ✎ দিয়ে ১-ট্যাপে Submit করবে।" data-en="Clients tap your WhatsApp link to open a branded cover &amp; folder gallery right in their browser — Select ✓, Important ★, add Note ✎, and tap Submit."></p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- How It Works + Installation Guide Banner -->
+  <div class="alpona-rule"></div>
+
   <section id="how">
     <div class="container">
       <div class="sec-head">
-        <span class="sec-kicker">Simple 3-Step Workflow</span>
-        <h2 data-bn="মাত্র ৩টি সহজ ধাপে পুরো কাজ শেষ" data-en="Complete Workflow in 3 Simple Steps">
-          মাত্র ৩টি সহজ ধাপে পুরো কাজ শেষ
-        </h2>
+        <div class="eyebrow" data-bn="মাত্র ৪টি সহজ ধাপ" data-en="SIMPLE 4-STEP WORKFLOW">মাত্র ৪টি সহজ ধাপ</div>
+        <h2 data-bn="প্রতিদিনের বিয়ের কাজ শেষ করুন অর্ধেক সময়ে" data-en="Finish Wedding Photo Selection in Half the Time">প্রতিদিনের বিয়ের কাজ শেষ করুন অর্ধেক সময়ে</h2>
       </div>
-
-      <div class="grid-3">
+      <div class="grid-2">
         <div class="card">
-          <div class="step-badge">১</div>
-          <h3 data-bn="ফোল্ডার দিন ও গ্যালারি বানান" data-en="Drop Folders &amp; Generate">ফোল্ডার দিন ও গ্যালারি বানান</h3>
-          <p data-bn="Pikro খুলে বিয়ের ফোল্ডারগুলো ড্রপ করুন আর 'Generate Gallery' চাপুন। কয়েক সেকেন্ডেই হালকা অফলাইন ফাইল তৈরি হয়ে যাবে।"
-             data-en="Open Pikro, drop your wedding photo folders, and click 'Generate Gallery'. Your compact offline file is ready in seconds.">
-            Pikro খুলে বিয়ের ফোল্ডারগুলো ড্রপ করুন আর 'Generate Gallery' চাপুন। কয়েক সেকেন্ডেই হালকা অফলাইন ফাইল তৈরি হয়ে যাবে।
-          </p>
+          <div class="step-num">1</div>
+          <h3 data-bn="ফোল্ডার ড্রপ ও Google Drive আপলোড" data-en="Drop Folders &amp; Sync Previews to Your Drive">ফোল্ডার ড্রপ ও Google Drive আপলোড</h3>
+          <p data-bn="গায়ে হলুদ, বিয়ে, রিসেপশন ফোল্ডারগুলো Pikro-তে ড্রপ করে অপশনাল ৪-ডিজিট PIN দিন। Pikro হালকা WebP প্রিভিউ বানিয়ে আপনার Google Drive-এ আপলোড করবে।" data-en="Drop Haldi, Wedding, and Reception folders into Pikro, set an optional 4-digit PIN, and upload compressed WebP previews to your own Google Drive."></p>
         </div>
         <div class="card">
-          <div class="step-badge">২</div>
-          <h3 data-bn="WhatsApp-এ ক্লায়েন্টকে পাঠান" data-en="Share on WhatsApp">WhatsApp-এ ক্লায়েন্টকে পাঠান</h3>
-          <p data-bn="ফাইলটা ক্লায়েন্টকে WhatsApp-এ দিন। ক্লায়েন্ট নিজের ফোনেই (নেট ছাড়াও) ছবি বাছাই করে লিস্ট ফেরত পাঠিয়ে দেবে।"
-             data-en="Send the gallery file on WhatsApp. Clients browse smoothly on their phone — even offline — and send their selection back.">
-            ফাইলটা ক্লায়েন্টকে WhatsApp-এ দিন। ক্লায়েন্ট নিজের ফোনেই (নেট ছাড়াও) ছবি বাছাই করে লিস্ট ফেরত পাঠিয়ে দেবে।
-          </p>
+          <div class="step-num">2</div>
+          <h3 data-bn="WhatsApp-এ ক্লিকেবল গ্যালারি লিংক পাঠান" data-en="Share Clickable Web Link on WhatsApp">WhatsApp-এ ক্লিকেবল গ্যালারি লিংক পাঠান</h3>
+          <p data-bn="১ ক্লিকেই কভার প্রিভিউ ও PIN-সহ প্রফেশনাল মেসেজ ক্লায়েন্টের WhatsApp-এ পাঠিয়ে দিন — কোনো ভারী ফাইল পাঠানোর ঝামেলা নেই।" data-en="Send a clean clickable HTTPS gallery link with PIN and cover preview directly on WhatsApp — zero blocked files or downloads."></p>
         </div>
         <div class="card">
-          <div class="step-badge">৩</div>
-          <h3 data-bn="১ ক্লিকে RAW + JPG আলাদা করুন" data-en="Auto-Export RAW + JPG">১ ক্লিকে RAW + JPG আলাদা করুন</h3>
-          <p data-bn="'2. Export Selected' ট্যাবে ক্লায়েন্টের লিস্ট দিন — অরিজিনাল JPG ও RAW ফাইল আলাদা Selected ফোল্ডারে কপি হয়ে যাবে।"
-             data-en="Paste or load the client's list in '2. Export Selected' to copy original JPG + RAW files automatically into Selected subfolders.">
-            '2. Export Selected' ট্যাবে ক্লায়েন্টের লিস্ট দিন — অরিজিনাল JPG ও RAW ফাইল আলাদা Selected ফোল্ডারে কপি হয়ে যাবে।
-          </p>
+          <div class="step-num">3</div>
+          <h3 data-bn="ক্লায়েন্ট ফোনে ছবি বেছে Submit করবে" data-en="Client Selects on Phone &amp; Taps Submit">ক্লায়েন্ট ফোনে ছবি বেছে Submit করবে</h3>
+          <p data-bn="ক্লায়েন্ট নিজের সুবিধা মতো সময়ে ফোনে Select ✓, Important ★ ও নোট ✎ দেবে (সব অটো-সেভ হবে) এবং শেষে ১-ট্যাপে Submit Selection করবে।" data-en="Clients browse at their own pace on Android, iPhone, or PC, mark Select ✓, Important ★, and Notes ✎ (auto-saved), then tap Submit Selection."></p>
         </div>
-      </div>
-
-      <div class="smartscreen-box">
-        <div>
-          <h4 data-bn="Windows-এ প্রথমবার ইনস্টল করার সময় নীল স্ক্রিন এলে কী করবেন?"
-              data-en="Seeing a Windows Blue Screen during first-time install?">
-            Windows-এ প্রথমবার ইনস্টল করার সময় নীল স্ক্রিন এলে কী করবেন?
-          </h4>
-          <p data-bn="Pikro নতুন ইন্ডিপেন্ডেন্ট সফটওয়্যার হওয়ায় প্রথমবার Pikro_Setup.exe চালালে Windows-এ 'Windows protected your PC' দেখাতে পারে। ভয়ের কিছু নেই — শুধু 'More info' লেখাটিতে ক্লিক করে 'Run anyway' চাপুন। বিস্তারিত জানতে Installation Guide দেখুন।"
-             data-en="Because Pikro is an independent release, Windows SmartScreen may appear on first run. Simply click 'More info' → 'Run anyway' to install safely. View the full Installation Guide for step-by-step instructions.">
-            Pikro নতুন ইন্ডিপেন্ডেন্ট সফটওয়্যার হওয়ায় প্রথমবার Pikro_Setup.exe চালালে Windows-এ 'Windows protected your PC' দেখাতে পারে। ভয়ের কিছু নেই — শুধু <strong>More info → Run anyway</strong> চাপুন। বিস্তারিত জানতে Installation Guide দেখুন।
-          </p>
+        <div class="card">
+          <div class="step-num">4</div>
+          <h3 data-bn="১ ক্লিকে অরিজিনাল JPG + RAW এক্সপোর্ট" data-en="1-Click Original JPG + RAW Export">১ ক্লিকে অরিজিনাল JPG + RAW এক্সপোর্ট</h3>
+          <p data-bn="Pikro-তে 'Sync Cloud' চেপে 'Export Photos' চাপলেই হার্ডড্রাইভ থেকে ফোল্ডার অনুযায়ী JPG + RAW ফাইল ও নোটস কপি হয়ে যাবে।" data-en="Hit Sync Cloud in Pikro and export matching high-res JPG + RAW files, folder-wise, along with Client_Notes.txt and Excel CSV."></p>
         </div>
-        <a class="btn btn-outline btn-sm" href="install-guide.html">
-          Open Installation Guide →
-        </a>
       </div>
     </div>
   </section>
 
-  <!-- Comparison Table -->
+  <div class="alpona-rule"></div>
+
   <section id="compare">
     <div class="container">
       <div class="sec-head">
-        <span class="sec-kicker">Comparison</span>
-        <h2 data-bn="অনলাইন পোর্টাল বনাম Pikro Pro" data-en="Online Portals vs Pikro Pro">
-          অনলাইন পোর্টাল বনাম Pikro Pro
-        </h2>
+        <div class="eyebrow" data-bn="তুলনা করে দেখুন" data-en="SIDE-BY-SIDE COMPARISON">তুলনা করে দেখুন</div>
+        <h2 data-bn="ক্লাউড সাবস্ক্রিপশন পোর্টাল বনাম Pikro v2" data-en="Yearly Cloud Portals vs Pikro v2">ক্লাউড সাবস্ক্রিপশন পোর্টাল বনাম Pikro v2</h2>
       </div>
-
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th data-bn="বিষয়" data-en="Feature">বিষয়</th>
-              <th data-bn="অনলাইন ক্লাউড পোর্টাল" data-en="Online Cloud Portals">অনলাইন ক্লাউড পোর্টাল</th>
-              <th>Pikro Pro (100% Offline)</th>
+              <th data-bn="সাধারণ অনলাইন পোর্টাল" data-en="Typical Cloud Portals">সাধারণ অনলাইন পোর্টাল</th>
+              <th data-bn="Pikro v2 (Magic Powers)" data-en="Pikro v2 (Magic Powers)">Pikro v2 (Magic Powers)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td data-bn="খরচ (Pricing)" data-en="Pricing">খরচ (Pricing)</td>
-              <td class="col-bad" data-bn="প্রতি বছর ₹3,600 – ₹6,000" data-en="₹3,600 – ₹6,000 every year">প্রতি বছর ₹3,600 – ₹6,000</td>
-              <td id="dyn-compare-price" class="col-good" data-bn="মাত্র ₹999 এককালীন (Lifetime)" data-en="₹999 One-Time Lifetime">মাত্র ₹999 এককালীন (Lifetime)</td>
+              <td data-bn="খরচ" data-en="Pricing">খরচ</td>
+              <td data-bn="প্রতি বছর ₹4,000 – ₹8,000+ রিনিউয়াল" data-en="₹4,000 – ₹8,000+ every year">প্রতি বছর ₹4,000 – ₹8,000+ রিনিউয়াল</td>
+              <td class="col-pikro" data-bn="এককালীন Founding v2 Lifetime (কোনো মাসিক বিল নেই)" data-en="One-Time Founding v2 Lifetime (Zero Monthly Bills)">এককালীন Founding v2 Lifetime (কোনো মাসিক বিল নেই)</td>
             </tr>
             <tr>
-              <td data-bn="ইন্টারনেট ও আপলোড" data-en="Uploads &amp; Internet">ইন্টারনেট ও আপলোড</td>
-              <td class="col-bad" data-bn="জিবি-জিবি ছবি আপলোডে ঘণ্টার পর ঘণ্টা" data-en="Hours spent uploading GBs">জিবি-জিবি ছবি আপলোডে ঘণ্টার পর ঘণ্টা</td>
-              <td class="col-good" data-bn="০ সেকেন্ড আপলোড — ১০০% অফলাইন" data-en="Zero uploads — Ready in seconds">০ সেকেন্ড আপলোড — ১০০% অফলাইন</td>
+              <td data-bn="স্টোরেজ ও ডেটা মালিকানা" data-en="Storage Ownership">স্টোরেজ ও ডেটা মালিকানা</td>
+              <td data-bn="থার্ড-পার্টি সার্ভার; রিনিউ না করলে গ্যালারি বন্ধ" data-en="Third-party servers; locked if you stop renewing">থার্ড-পার্টি সার্ভার; রিনিউ না করলে গ্যালারি বন্ধ</td>
+              <td class="col-pikro" data-bn="আপনার নিজের Google Drive (~1,000 ছবি মাত্র ~150 MB)" data-en="Your Own Google Drive (~1,000 photos ≈ ~150 MB)">আপনার নিজের Google Drive (~1,000 ছবি মাত্র ~150 MB)</td>
             </tr>
             <tr>
-              <td data-bn="RAW + JPG আলাদা করা" data-en="RAW + JPG Sorting">RAW + JPG আলাদা করা</td>
-              <td class="col-bad" data-bn="হাতে খুঁজে ফাইল আলাদা করতে হয়" data-en="Manual searching across folders">হাতে খুঁজে ফাইল আলাদা করতে হয়</td>
-              <td class="col-good" data-bn="১ ক্লিকে ফোল্ডার অনুযায়ী অটো কপি" data-en="1-Click automatic folder-matched copy">১ ক্লিকে ফোল্ডার অনুযায়ী অটো কপি</td>
+              <td data-bn="অরিজিনাল RAW + JPG এক্সপোর্ট" data-en="Original RAW + JPG Export">অরিজিনাল RAW + JPG এক্সপোর্ট</td>
+              <td data-bn="অনেক সময় ফাইল নাম ম্যানুয়ালি খুঁজতে হয়" data-en="Often requires manual filename filtering">অনেক সময় ফাইল নাম ম্যানুয়ালি খুঁজতে হয়</td>
+              <td class="col-pikro" data-bn="১ ক্লিকে অটো-সিঙ্ক, ফোল্ডার অনুযায়ী RAW+JPG ও Relink" data-en="1-Click Auto-Sync, Folder-wise RAW+JPG &amp; Smart Relink">১ ক্লিকে অটো-সিঙ্ক, ফোল্ডার অনুযায়ী RAW+JPG ও Relink</td>
             </tr>
             <tr>
-              <td data-bn="ছবির নিরাপত্তা (Privacy)" data-en="Photo Privacy">ছবির নিরাপত্তা (Privacy)</td>
-              <td data-bn="অন্যের সার্ভারে জমা থাকে" data-en="Stored on third-party servers">অন্যের সার্ভারে জমা থাকে</td>
-              <td class="col-good" data-bn="অরিজিনাল ছবি কখনোই পিসির বাইরে যায় না" data-en="Originals never leave your PC">অরিজিনাল ছবি কখনোই পিসির বাইরে যায় না</td>
+              <td data-bn="ক্লায়েন্ট ব্র্যান্ডিং" data-en="White-Label Branding">ক্লায়েন্ট ব্র্যান্ডিং</td>
+              <td data-bn="বেসিক প্ল্যানে কোম্পানির বিজ্ঞাপন থাকে" data-en="Vendor branding on basic plans">বেসিক প্ল্যানে কোম্পানির বিজ্ঞাপন থাকে</td>
+              <td class="col-pikro" data-bn="Pro-তে ১০০% White-Label (আপনার স্টুডিও, লোগো ও PIN)" data-en="100% White-Label in Pro (Your Studio, Watermark &amp; PIN)">Pro-তে ১০০% White-Label (আপনার স্টুডিও, লোগো ও PIN)</td>
             </tr>
           </tbody>
         </table>
@@ -814,186 +438,202 @@ html, body { max-width: 100%; overflow-x: clip; }
     </div>
   </section>
 
-  <!-- Pricing -->
+  <div class="alpona-rule"></div>
+
   <section id="pricing">
     <div class="container">
       <div class="sec-head">
-        <span class="sec-kicker">Pricing</span>
-        <h2 data-bn="আগে ফ্রিতে চালিয়ে দেখুন, ভালো লাগলে তবেই কিনুন"
-            data-en="Try Free on Your PC First — Upgrade Anytime">
-          আগে ফ্রিতে চালিয়ে দেখুন, ভালো লাগলে তবেই কিনুন
-        </h2>
-        <p data-bn="কোনো মাসিক বা বার্ষিক রিনিউয়াল ঝামেলা নেই — একবার কিনলেই সারাজীবনের জন্য।"
-           data-en="One-time lifetime activation per Windows PC. Zero recurring subscriptions.">
-          কোনো মাসিক বা বার্ষিক রিনিউয়াল ঝামেলা নেই — একবার কিনলেই সারাজীবনের জন্য।
-        </p>
+        <div class="eyebrow" data-bn="স্বচ্ছ ও এককালীন মূল্য" data-en="SIMPLE TRANSPARENT PRICING">স্বচ্ছ ও এককালীন মূল্য</div>
+        <h2 data-bn="আগে ফ্রি ট্রায়ালে টেস্ট করুন, সন্তুষ্ট হলে Pro আনলক করুন" data-en="Try Free First — Upgrade Inside the App Anytime">আগে ফ্রি ট্রায়ালে টেস্ট করুন, সন্তুষ্ট হলে Pro আনলক করুন</h2>
+        <p data-bn="কোনো লুকানো চার্জ বা অটো-ডেবিট সাবস্ক্রিপশন নেই।" data-en="No hidden charges, no recurring auto-debit subscriptions."></p>
       </div>
 
-      <div class="pricing-grid">
-        <div class="trial-card">
-          <h3>Free Trial</h3>
+      <div class="price-grid">
+        <div class="card">
+          <div class="eyebrow" data-bn="ফ্রি ট্রায়াল" data-en="FREE TRIAL">ফ্রি ট্রায়াল</div>
+          <h3 style="font-size:1.45rem;" data-bn="Pikro v2 Free Trial" data-en="Pikro v2 Free Trial">Pikro v2 Free Trial</h3>
           <div class="price-line">
-            <span class="price-big" style="color: var(--maroon);">₹0</span>
+            <span class="price-big" style="color:var(--maroon-deep);">₹0</span>
           </div>
-          <div class="price-sub" style="color: var(--muted);"
-               data-bn="কোনো সময়সীমা নেই — আগে নিজে টেস্ট করুন"
-               data-en="No time limit — test every feature free">
-            কোনো সময়সীমা নেই — আগে নিজে টেস্ট করুন
+          <p style="margin-bottom:16px;" data-bn="কোনো কার্ড ছাড়াই পুরো সিস্টেম নিজের পিসি ও ফোনে পরীক্ষা করুন।" data-en="Test the complete workflow on your own PC and phone before paying a single rupee."></p>
+          <ul class="check-list trial-list">
+            <li data-bn="প্রতি গ্যালারিতে সর্বোচ্চ ১৫টি ছবি" data-en="Up to 15 photos per gallery">প্রতি গ্যালারিতে সর্বোচ্চ ১৫টি ছবি</li>
+            <li data-bn="Google Drive অটো-আপলোড ও মোবাইল ওয়েব গ্যালারি" data-en="Google Drive preview upload &amp; mobile web gallery">Google Drive অটো-আপলোড ও মোবাইল ওয়েব গ্যালারি</li>
+            <li data-bn="Select ✓, Important ★, Notes ✎ ও RAW+JPG এক্সপোর্ট" data-en="Select ✓, Important ★, Notes ✎ &amp; RAW+JPG export">Select ✓, Important ★, Notes ✎ ও RAW+JPG এক্সপোর্ট</li>
+            <li data-bn="গ্যালারি ফুটারে 'Powered by Pikro' ব্যাজ থাকবে" data-en="Includes 'Powered by Pikro' footer badge">গ্যালারি ফুটারে 'Powered by Pikro' ব্যাজ থাকবে</li>
+          </ul>
+          <a class="btn btn-outline" style="width:100%;" href="thank-you.html?start=1"
+            data-bn="ফ্রি ট্রায়াল ডাউনলোড করুন" data-en="Download Free Trial">ফ্রি ট্রায়াল ডাউনলোড করুন</a>
+        </div>
+
+        <div class="pro-card">
+          <div id="dyn-offer-ribbon" class="offer-ribbon">FOUNDING v2 LIFETIME • 80% OFF</div>
+          <h3 style="margin:0; font-size:1.55rem; color:#FFFFFF;" data-bn="Pikro v2 Pro — Founding Lifetime" data-en="Pikro v2 Pro — Founding Lifetime">Pikro v2 Pro — Founding Lifetime</h3>
+          <div class="price-line">
+            <span id="dyn-price-big" class="price-big">₹999</span>
+            <span id="dyn-price-cut" class="price-cut">₹4,999</span>
+          </div>
+          <div class="price-sub"
+            data-bn="এককালীন পেমেন্ট • Pikro v2.x কোর ফিচার আজীবন • ১টি অ্যাক্টিভ Windows PC"
+            data-en="One-time payment • Lifetime access to Pikro v2.x core features • 1 Active Windows PC">
+            এককালীন পেমেন্ট • Pikro v2.x কোর ফিচার আজীবন • ১টি অ্যাক্টিভ Windows PC
           </div>
           <ul class="check-list">
-            <li data-bn="প্রতি গ্যালারিতে ১৫টি ছবি পর্যন্ত ফ্রি" data-en="Up to 15 photos per gallery">প্রতি গ্যালারিতে ১৫টি ছবি পর্যন্ত ফ্রি</li>
-            <li data-bn="মাল্টি-ফোল্ডার, ব্র্যান্ডিং ও ওয়াটারমার্ক সুবিধা" data-en="All multi-folder, branding &amp; watermark features">মাল্টি-ফোল্ডার, ব্র্যান্ডিং ও ওয়াটারমার্ক সুবিধা</li>
-            <li data-bn="অটো RAW + JPG Exporter চালু থাকবে" data-en="Full RAW + JPG Exporter included">অটো RAW + JPG Exporter চালু থাকবে</li>
-            <li data-bn="Windows 10 &amp; 11 (64-bit) ইনস্টলার" data-en="Windows 10 &amp; 11 (64-bit) installer">Windows 10 &amp; 11 (64-bit) ইনস্টলার</li>
+            <li data-bn="আনলিমিটেড ছবি ও আনলিমিটেড ক্লায়েন্ট গ্যালারি" data-en="Unlimited photos &amp; unlimited client galleries">আনলিমিটেড ছবি ও আনলিমিটেড ক্লায়েন্ট গ্যালারি</li>
+            <li data-bn="১০০% White-Label (কোনো Pikro ব্র্যান্ডিং থাকবে না)" data-en="100% White-Label ('Powered by Pikro' badge removed)">১০০% White-Label (কোনো Pikro ব্র্যান্ডিং থাকবে না)</li>
+            <li data-bn="কভার ফটো, ৪-ডিজিট PIN লক, অটো-ওয়াটারমার্ক ও Excel CSV" data-en="Cover photo, 4-digit PIN lock, watermark &amp; Excel CSV">কভার ফটো, ৪-ডিজিট PIN লক, অটো-ওয়াটারমার্ক ও Excel CSV</li>
+            <li data-bn="পিসি বদলালে বা ফরম্যাট করলে ফ্রি লাইসেন্স ও ব্র্যান্ডিং রিস্টোর" data-en="Free PC transfer via Sign Out &amp; automatic license restore">পিসি বদলালে বা ফরম্যাট করলে ফ্রি লাইসেন্স ও ব্র্যান্ডিং রিস্টোর</li>
+            <li data-bn="ভবিষ্যতের ঐচ্ছিক অ্যাড-অন (AI Culling / Flipbook) আলাদা থাকবে — v2 কোর চিরকাল চলবে" data-en="Optional future add-ons (AI Culling / Flipbook) stay separate — v2 core stays yours for life">ভবিষ্যতের ঐচ্ছিক অ্যাড-অন (AI Culling / Flipbook) আলাদা থাকবে — v2 কোর চিরকাল চলবে</li>
           </ul>
-          <a class="btn btn-outline" href="thank-you.html?start=1">
-            Download Free Trial
-          </a>
-        </div>
-
-        <div class="silk-card">
-          <div class="silk-inner">
-            <span id="dyn-offer-ribbon" class="offer-ribbon">LAUNCH OFFER • 80% OFF</span>
-            <h3 style="font-size: 1.35rem; color: #FFF9EE;">Pikro Pro — Lifetime License</h3>
-            <div class="price-line">
-              <span id="dyn-price-big" class="price-big" style="color: #F6DC9D;">₹999</span>
-              <span id="dyn-price-cut" class="price-cut">₹4,999</span>
-            </div>
-            <div class="price-sub"
-                 data-bn="এককালীন পেমেন্ট • কোনো বার্ষিক ফি নেই • 1 Windows PC"
-                 data-en="One-time payment • Zero renewal fees • 1 Windows PC">
-              এককালীন পেমেন্ট • কোনো বার্ষিক ফি নেই • 1 Windows PC
-            </div>
-            <ul class="check-list">
-              <li data-bn="আনলিমিটেড ছবি ও আনলিমিটেড ক্লায়েন্ট গ্যালারি" data-en="Unlimited photos &amp; unlimited client galleries">আনলিমিটেড ছবি ও আনলিমিটেড ক্লায়েন্ট গ্যালারি</li>
-              <li data-bn="সম্পূর্ণ White-Label Studio Logo ও Watermark" data-en="Full White-Label Studio Logo &amp; Watermark">সম্পূর্ণ White-Label Studio Logo ও Watermark</li>
-              <li data-bn="১ ক্লিকে Auto RAW + JPG Export ও Client Notes" data-en="1-Click Auto RAW + JPG Export &amp; Client Notes">১ ক্লিকে Auto RAW + JPG Export ও Client Notes</li>
-              <li data-bn="ইমেইল OTP লগইন ও তাৎক্ষণিক অটো-অ্যাক্টিভেশন (নতুন পিসিতে ফ্রি ট্রান্সফার)" data-en="Email OTP Login &amp; Instant Auto-Activation (Free PC Transfer)">ইমেইল OTP লগইন ও তাৎক্ষণিক অটো-অ্যাক্টিভেশন (নতুন পিসিতে ফ্রি ট্রান্সফার)</li>
-              <li data-bn="Smart Updates ও ১-ক্লিক Safe Rollback সুরক্ষা" data-en="Smart In-Place Updates &amp; 1-Click Safe Rollback">Smart Updates ও ১-ক্লিক Safe Rollback সুরক্ষা</li>
-              <li data-bn="সরাসরি WhatsApp সাপোর্ট (+91 8597804480)" data-en="Direct WhatsApp Support (+91 8597804480)">সরাসরি WhatsApp সাপোর্ট (+91 8597804480)</li>
-            </ul>
-            <a class="btn btn-gold btn-block" href="thank-you.html" data-bn="ডাউনলোড করে অ্যাপে Buy Pro করুন" data-en="Download &amp; Buy Pro Inside App">ডাউনলোড করে অ্যাপে Buy Pro করুন</a>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a class="btn btn-gold" style="flex:1;" href="thank-you.html?start=1"
+              data-bn="ডাউনলোড করে অ্যাপ থেকেই কিনুন" data-en="Download &amp; Upgrade Inside App">ডাউনলোড করে অ্যাপ থেকেই কিনুন</a>
+            <a class="btn btn-outline-light" href="activation-guide.html"
+              data-bn="কেনার নিয়ম →" data-en="How to Buy →">কেনার নিয়ম →</a>
+          </div>
+          <div class="pay-note"
+            data-bn="নিরাপদ পেমেন্ট: এই ওয়েবসাইটে কোনো লগইন বা কার্ড দিতে হয় না। Pikro Windows অ্যাপ ডাউনলোড করে Google দিয়ে সাইন-ইন করুন, তারপর ভেতরের 'Buy Pro' বাটনে চাপলেই Razorpay (UPI / Card / Netbanking) খুলে ৫ সেকেন্ডে অটো-অ্যাক্টিভেট হয়ে যাবে।"
+            data-en="How Payment Works: No website login or web checkout is required. Download the Pikro Windows app, sign in with Google inside the app, and click 'Buy Pro' to pay securely via a Razorpay Payment Link (UPI / Card / Netbanking) with instant 5-second auto-activation.">
+            নিরাপদ পেমেন্ট: এই ওয়েবসাইটে কোনো লগইন বা কার্ড দিতে হয় না। Pikro Windows অ্যাপ ডাউনলোড করে Google দিয়ে সাইন-ইন করুন, তারপর ভেতরের 'Buy Pro' বাটনে চাপলেই Razorpay (UPI / Card / Netbanking) খুলে ৫ সেকেন্ডে অটো-অ্যাক্টিভেট হয়ে যাবে।
           </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="smartscreen-box" style="margin-top: 26px;">
-        <div>
-          <h4 data-bn="কীভাবে Lifetime Key অ্যাক্টিভেট করবেন?" data-en="How to Activate Your Lifetime Key">
-            কীভাবে Lifetime Key অ্যাক্টিভেট করবেন?
-          </h4>
-          <p data-bn-html="১) আগে <strong>Free Trial</strong> ইনস্টল করে দেখুন → ২) Pikro খুলে <strong>4. Settings &amp; License</strong>-এ নিজের <strong>Email OTP</strong> দিয়ে লগইন করুন → ৩) <strong>Buy Pro</strong> বাটনে ক্লিক করে অনলাইনে (UPI / Card / Netbanking) পেমেন্ট করলেই কয়েক সেকেন্ডে অটো-অ্যাক্টিভেট হয়ে যাবে — কোনো ম্যানুয়াল কী বা অপেক্ষা নেই!" data-en-html="1) Install the <strong>Free Trial</strong> first → 2) Open Pikro &amp; sign in with <strong>Email OTP</strong> in <strong>4. Settings &amp; License</strong> → 3) Click <strong>Buy Pro</strong> and pay securely via UPI, Card, or Netbanking for instant auto-activation — no manual keys or waiting!">১) আগে <strong>Free Trial</strong> ইনস্টল করে দেখুন → ২) Pikro খুলে <strong>4. Settings &amp; License</strong>-এ নিজের <strong>Email OTP</strong> দিয়ে লগইন করুন → ৩) <strong>Buy Pro</strong> বাটনে ক্লিক করে অনলাইনে (UPI / Card / Netbanking) পেমেন্ট করলেই কয়েক সেকেন্ডে অটো-অ্যাক্টিভেট হয়ে যাবে — কোনো ম্যানুয়াল কী বা অপেক্ষা নেই!</p>
-        </div>
-        <a id="pricing-act-btn" class="btn btn-maroon btn-sm" href="activation-guide.html" data-bn="সম্পূর্ণ Activation Guide →" data-en="Full Activation Guide →">সম্পূর্ণ Activation Guide →</a>
+  <div class="alpona-rule"></div>
+
+  <section id="faq">
+    <div class="container" style="max-width:860px;">
+      <div class="sec-head">
+        <div class="eyebrow">FAQ</div>
+        <h2 data-bn="সাধারণ কিছু প্রশ্ন ও উত্তর" data-en="Frequently Asked Questions">সাধারণ কিছু প্রশ্ন ও উত্তর</h2>
+      </div>
+      <div class="faq-item">
+        <h3 data-bn="আমার Google Drive-এর ব্যক্তিগত ফাইল কি Pikro দেখতে পারবে?" data-en="Can Pikro see my personal files in Google Drive?">আমার Google Drive-এর ব্যক্তিগত ফাইল কি Pikro দেখতে পারবে?</h3>
+        <p data-bn="একদমই না। Pikro শুধু Google-এর নিরাপদ 'drive.file' পারমিশন ব্যবহার করে — তাই Pikro কেবল নিজের তৈরি করা প্রিভিউ ফোল্ডারগুলোতেই অ্যাক্সেস পায়, আপনার ড্রাইভের অন্য কোনো ফাইলে নয়।" data-en="No. Pikro only uses Google's restricted 'drive.file' permission, so it can only access preview folders created by Pikro itself — never your personal Drive files."></p>
+      </div>
+      <div class="faq-item">
+        <h3 data-bn="উইন্ডোজ ফরম্যাট করলে বা নতুন পিসি নিলে কি আবার টাকা দিতে হবে?" data-en="Do I have to pay again if I format Windows or change my PC?">উইন্ডোজ ফরম্যাট করলে বা নতুন পিসি নিলে কি আবার টাকা দিতে হবে?</h3>
+        <p data-bn="না। একটি লাইসেন্স একসাথে ১টি পিসিতে চলে। নতুন পিসিতে যাওয়ার আগে পুরনো পিসি থেকে Sign Out করে নতুন পিসিতে একই Gmail দিয়ে লগইন করলেই Pro লাইসেন্স ও স্টুডিও ব্র্যান্ডিং ফ্রিতে ফিরে আসবে। পিসি ক্র্যাশ হলে WhatsApp সাপোর্টে জানালে আমরা রিসেট করে দেব।" data-en="No. One license runs on 1 active PC at a time. Simply Sign Out from the old PC and sign in with the same Gmail on your new PC to restore your Pro license and studio branding free. If your PC crashes, contact support for a quick reset."></p>
+      </div>
+      <div class="faq-item">
+        <h3 data-bn="কাজ শেষ হয়ে গেলে Google Drive-এর জায়গা কীভাবে খালি করব?" data-en="How do I free up Google Drive space after delivery?">কাজ শেষ হয়ে গেলে Google Drive-এর জায়গা কীভাবে খালি করব?</h3>
+        <p data-bn="ক্লায়েন্টের ছবি এক্সপোর্ট হয়ে গেলে Pikro অ্যাপের 'Client Galleries' ট্যাব থেকেই ১ ক্লিকে গ্যালারি ও তার Drive প্রিভিউ ফোল্ডার ডিলিট করে ড্রাইভের জায়গা খালি করতে পারবেন।" data-en="Once you have exported the client's original photos, delete the gallery directly from Pikro's Home tab in 1 click to remove its Drive preview folder and reclaim space."></p>
+      </div>
+      <div class="faq-item">
+        <h3 data-bn="রিফান্ড ও সাপোর্টের নিয়ম কী?" data-en="What is the Refund &amp; Support policy?">রিফান্ড ও সাপোর্টের নিয়ম কী?</h3>
+        <p data-bn-html="কেনার আগে ১৫ ছবির ফ্রি ট্রায়ালে পুরো সফটওয়্যার যাচাই করার সুযোগ রয়েছে। বিস্তারিত জানতে আমাদের <a href='refund.html'>Refund &amp; Cancellation Policy</a> এবং <a href='contact.html'>Contact Page</a> দেখুন।" data-en-html="You can test the full workflow with our 15-photo Free Trial before buying. See our <a href='refund.html'>Refund &amp; Cancellation Policy</a> or reach out via our <a href='contact.html'>Contact Page</a>."></p>
       </div>
     </div>
   </section>
 
   <footer>
-    <div class="container foot-inner">
-      <div>© 2026 <strong>Magic Powers</strong> — Pikro 100% Offline Wedding Photo Selection Software.</div>
-      <div class="foot-links">
-        <a href="thank-you.html?start=1">Download</a>
-        <a href="install-guide.html">Installation Guide</a>
-        <a href="activation-guide.html">Activation Guide</a>
-        <a href="feedback.html">Feedback / Report Issue</a>
-        <a target="_blank" rel="noopener" href="https://wa.me/918597804480?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%20Magic%20Powers%2C%20Pikro%20%E0%A6%B8%E0%A6%AB%E0%A6%9F%E0%A6%93%E0%A7%9F%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B0%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BF%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%B6%E0%A7%8D%E0%A6%A8%20%E0%A6%86%E0%A6%9B%E0%A7%87%E0%A5%A4" data-bn-href="https://wa.me/918597804480?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%20Magic%20Powers%2C%20Pikro%20%E0%A6%B8%E0%A6%AB%E0%A6%9F%E0%A6%93%E0%A7%9F%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B0%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BF%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%B6%E0%A7%8D%E0%A6%A8%20%E0%A6%86%E0%A6%9B%E0%A7%87%E0%A5%A4" data-en-href="https://wa.me/918597804480?text=Hi%20Magic%20Powers%2C%20I%20have%20a%20question%20about%20Pikro%20software.">WhatsApp (+91 8597804480)</a>
-        <a href="mailto:magicpowers.dev@gmail.com">magicpowers.dev@gmail.com</a>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <div class="foot-title">Pikro v2 — by Magic Powers</div>
+          <p class="foot-meta">Smart Cloud Photo Selection Software for Photographers &amp; Studios. Your original JPG + RAW files stay 100% on your PC; only compressed WebP previews sync to your own Google Drive.</p>
+          <p class="foot-meta">Support: <a href="mailto:magicpowers.dev@gmail.com" style="color:#F5D99B;">magicpowers.dev@gmail.com</a> &bull; Phone/WhatsApp: <a href="https://wa.me/918597804480?text=Hello%20Magic%20Powers%2C%20I%20have%20a%20question%20about%20Pikro%20v2." target="_blank" rel="noopener" style="color:#F5D99B;">+91 8597804480</a></p>
+          <p class="foot-meta">Purba Bardhaman, West Bengal – 713405, India</p>
+        </div>
+        <div class="foot-col">
+          <h4>Product &amp; Guides</h4>
+          <a href="thank-you.html?start=1">Download Free Trial</a>
+          <a href="install-guide.html">Installation Guide (10 Steps)</a>
+          <a href="activation-guide.html">Activation &amp; Usage Guide</a>
+          <a href="feedback.html">Feedback / Report Issue</a>
+          <a href="contact.html">Contact &amp; Support</a>
+        </div>
+        <div class="foot-col">
+          <h4>Policies &amp; Legal</h4>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="refund.html">Refund &amp; Cancellation Policy</a>
+          <a href="https://wa.me/918597804480?text=Hello%20Magic%20Powers%2C%20I%20have%20a%20question%20about%20Pikro%20v2." target="_blank" rel="noopener">WhatsApp Help Desk</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div>&copy; 2026 <strong>Magic Powers</strong> (Ritwik Ghatak). All rights reserved.</div>
+        <div>Windows 10 &amp; 11 Desktop Software &bull; Secure In-App Payments via Razorpay</div>
       </div>
     </div>
   </footer>
 
-  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <img id="lightbox-img" src="" alt="Pikro Screenshot Full View" />
+  <div class="lb" id="lb" onclick="this.classList.remove('open')">
+    <img id="lb-img" src="" alt="Preview" />
   </div>
-
+  <script>
+    function openLb(src) {
+      document.getElementById("lb-img").src = src;
+      document.getElementById("lb").classList.add("open");
+    }
+  </script>
   <script>
     function setLang(lang) {
-      document.documentElement.lang = lang;
-      document.getElementById("btn-bn").classList.toggle("active", lang === "bn");
-      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      var l = (lang === "en") ? "en" : "bn";
+      try { localStorage.setItem("pikro_lang", l); } catch (e) {}
+      document.documentElement.lang = l;
+      var bnBtn = document.getElementById("btn-bn");
+      var enBtn = document.getElementById("btn-en");
+      if (bnBtn) bnBtn.classList.toggle("active", l === "bn");
+      if (enBtn) enBtn.classList.toggle("active", l === "en");
+
       document.querySelectorAll("[data-bn][data-en]").forEach(function (el) {
-        el.textContent = el.getAttribute("data-" + lang);
+        el.textContent = el.getAttribute("data-" + l);
       });
-            document.querySelectorAll("[data-bn-html][data-en-html]").forEach(function (el) {
-        el.innerHTML = el.getAttribute("data-" + lang + "-html");
+      document.querySelectorAll("[data-bn-html][data-en-html]").forEach(function (el) {
+        el.innerHTML = el.getAttribute("data-" + l + "-html");
       });
-            document.querySelectorAll("[data-bn-href][data-en-href]").forEach(function (el) {
-        el.setAttribute("href", el.getAttribute("data-" + lang + "-href"));
+      document.querySelectorAll("[data-bn-href][data-en-href]").forEach(function (el) {
+        el.setAttribute("href", el.getAttribute("data-" + l + "-href"));
       });
-      try { localStorage.setItem("pikro_lang", lang); } catch (e) {}
     }
-
-    function openLightbox(src) {
-      var lb = document.getElementById("lightbox");
-      document.getElementById("lightbox-img").src = src;
-      lb.classList.add("open");
-    }
-
-    function closeLightbox() {
-      document.getElementById("lightbox").classList.remove("open");
-    }
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeLightbox();
-    });
-
     (function () {
-      try {
-        var saved = localStorage.getItem("pikro_lang");
-        if (saved === "en") setLang("en");
-      } catch (e) {}
+      var saved = "bn";
+      try { saved = localStorage.getItem("pikro_lang") || "bn"; } catch (e) {}
+      setLang(saved);
     })();
   </script>
+  <script>
+    (function () {
+      fetch("https://pikro-api.magic-powers.workers.dev/api/price")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.ok || !d.price_inr) return;
+          var price = Math.round(Number(d.price_inr));
+          var mrp = Math.round(Number(d.original_price_inr || 0));
+          var label = String(d.offer_label || "FOUNDING v2 LIFETIME").trim().toUpperCase();
+          var fmt = function (n) { return "₹" + n.toLocaleString("en-IN"); };
 
-<script>
-/* PIKRO_LIVE_PRICE_SYNC */
-(function () {
-  fetch("https://pikro-api.magic-powers.workers.dev/api/price")
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) {
-      if (!d || !d.ok || !d.price_inr) return;
-      var price = Math.round(Number(d.price_inr));
-      var mrp = Math.round(Number(d.original_price_inr || 0));
-      var label = String(d.offer_label || "LIFETIME OFFER").trim().toUpperCase();
-      var fmt = function (n) { return "₹" + n.toLocaleString("en-IN"); };
+          var bigEl = document.getElementById("dyn-price-big");
+          if (bigEl) bigEl.textContent = fmt(price);
 
-      var bigEl = document.getElementById("dyn-price-big");
-      if (bigEl) bigEl.textContent = fmt(price);
+          var cutEl = document.getElementById("dyn-price-cut");
+          if (cutEl) {
+            if (mrp > price) {
+              cutEl.textContent = fmt(mrp);
+              cutEl.style.display = "";
+            } else {
+              cutEl.style.display = "none";
+            }
+          }
 
-      var cutEl = document.getElementById("dyn-price-cut");
-      if (cutEl) {
-        if (mrp > price) {
-          cutEl.textContent = fmt(mrp);
-          cutEl.style.display = "";
-        } else {
-          cutEl.style.display = "none";
-        }
-      }
-
-      var ribEl = document.getElementById("dyn-offer-ribbon");
-      if (ribEl) {
-        if (mrp > price) {
-          var pct = Math.round(((mrp - price) / mrp) * 100);
-          ribEl.textContent = label + " • " + pct + "% OFF";
-        } else {
-          ribEl.textContent = label;
-        }
-      }
-
-      var cmpEl = document.getElementById("dyn-compare-price");
-      if (cmpEl) {
-        var bnTxt = "মাত্র " + fmt(price) + " এককালীন (Lifetime)";
-        var enTxt = fmt(price) + " One-Time Lifetime";
-        cmpEl.setAttribute("data-bn", bnTxt);
-        cmpEl.setAttribute("data-en", enTxt);
-        var cur = localStorage.getItem("pikro_lang") || "bn";
-        cmpEl.textContent = cur === "en" ? enTxt : bnTxt;
-      }
-    })
-    .catch(function () {});
-})();
-</script>
-
+          var ribEl = document.getElementById("dyn-offer-ribbon");
+          if (ribEl) {
+            if (mrp > price) {
+              var pct = Math.round(((mrp - price) / mrp) * 100);
+              ribEl.textContent = label + " • " + pct + "% OFF";
+            } else {
+              ribEl.textContent = label;
+            }
+          }
+          document.querySelectorAll(".dyn-price-inline").forEach(function (el) {
+            el.textContent = fmt(price);
+          });
+        })
+        .catch(function () {});
+    })();
+  </script>
 </body>
 </html>
