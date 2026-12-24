@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Activation &amp; Usage Guide — Pikro v2 | Magic Powers</title>
-  <meta name="description" content="Pikro v2 Google Sign-In, Google Drive কানেক্ট, Razorpay অটো-অ্যাক্টিভেশন এবং ৪ ধাপে প্রতিদিনের ফটো সিলেকশন গাইড।" />
+  <title>Activation &amp; Setup Guide — Pikro | Magic Powers</title>
+  <meta name="description" content="Pikro সেটআপ, Google Drive কানেক্ট, Pro অ্যাক্টিভেশন এবং প্রতিদিনের কাজের সহজ গাইড।" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
@@ -40,29 +40,43 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
-    h1, h2, h3, .serif { font-family: "Noto Serif Bengali", "Playfair Display", Georgia, serif; line-height: 1.25; }
+    h1, h2, h3, .serif { font-family: "Noto Serif Bengali", "Playfair Display", Georgia, serif; line-height: 1.28; }
     a { color: var(--maroon); text-decoration: none; }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-    /* Navbar */
+    /* Compact Single-Row Navbar (Desktop + Mobile Hamburger) */
     nav {
       position: sticky; top: 0; z-index: 60;
-      background: rgba(249, 244, 232, 0.94);
+      background: rgba(249, 244, 232, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--gold-line);
     }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 11px 0; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); }
-    .brand img { width: 38px; height: 38px; border-radius: 10px; object-fit: contain; border: 1px solid var(--gold-line); background: #141218; padding: 3px; }
-    .brand-title { display: block; font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 1.25rem; color: var(--maroon-deep); line-height: 1.1; }
-    .brand-sub { display: block; font-size: 0.74rem; color: var(--muted); font-weight: 600; letter-spacing: 0.3px; }
-    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 0.92rem; font-weight: 600; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; }
+    .brand { display: flex; align-items: center; gap: 9px; color: var(--ink); flex-shrink: 0; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; object-fit: contain; border: 1px solid var(--gold-line); background: #141218; padding: 2px; }
+    .brand-title { display: block; font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 1.18rem; color: var(--maroon-deep); line-height: 1.05; }
+    .brand-sub { display: block; font-size: 0.7rem; color: var(--muted); font-weight: 600; }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 0.91rem; font-weight: 600; }
     .nav-links a { color: var(--ink); opacity: 0.86; transition: 0.18s; }
     .nav-links a:hover, .nav-links a.active { color: var(--maroon); opacity: 1; }
-    .nav-right { display: flex; align-items: center; gap: 10px; }
-    .lang-pill { display: inline-flex; background: var(--card); border: 1px solid var(--gold-line); border-radius: 999px; padding: 3px; }
-    .lang-btn { border: 0; background: transparent; color: var(--muted); font-family: inherit; font-size: 0.8rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; cursor: pointer; transition: 0.18s ease; }
+    .nav-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .lang-pill { display: inline-flex; background: var(--card); border: 1px solid var(--gold-line); border-radius: 999px; padding: 2px; }
+    .lang-btn { border: 0; background: transparent; color: var(--muted); font-family: inherit; font-size: 0.76rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; cursor: pointer; transition: 0.18s; }
     .lang-btn.active { background: var(--maroon); color: #FFF8EC; }
+    .menu-btn {
+      display: none; align-items: center; justify-content: center;
+      width: 36px; height: 34px; border-radius: 9px;
+      border: 1px solid var(--gold-line); background: var(--card); color: var(--maroon-deep);
+      font-size: 1.15rem; font-weight: 700; cursor: pointer;
+    }
+    .mobile-drawer {
+      display: none; flex-direction: column; gap: 2px;
+      padding: 8px 20px 14px; border-top: 1px dashed var(--gold-line);
+      background: rgba(249, 244, 232, 0.98);
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a { padding: 8px 4px; color: var(--ink); font-weight: 600; font-size: 0.95rem; border-bottom: 1px solid rgba(196, 150, 62, 0.16); }
+    .mobile-drawer a:last-child { border-bottom: 0; }
 
     /* Buttons */
     .btn {
@@ -70,7 +84,7 @@
       padding: 12px 22px; border-radius: 11px; font-family: inherit; font-weight: 700; font-size: 0.96rem;
       cursor: pointer; border: 1px solid transparent; transition: 0.2s ease; text-align: center;
     }
-    .btn-sm { padding: 8px 15px; font-size: 0.86rem; border-radius: 9px; }
+    .btn-sm { padding: 7px 13px; font-size: 0.84rem; border-radius: 9px; }
     .btn-maroon { background: linear-gradient(135deg, var(--maroon), var(--maroon-deep)); color: #FFF8EC; box-shadow: 0 8px 20px rgba(126, 19, 24, 0.22); }
     .btn-maroon:hover { transform: translateY(-1px); background: linear-gradient(135deg, var(--maroon-soft), var(--maroon)); }
     .btn-gold { background: linear-gradient(135deg, #D5A448, #B8832B); color: #26140D; box-shadow: 0 8px 20px rgba(200, 150, 62, 0.25); }
@@ -83,32 +97,25 @@
     .btn-outline-light:hover { background: rgba(255,255,255,0.18); }
 
     /* Sections & Cards */
-    section { padding: 64px 0; }
-    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 38px; }
+    section { padding: 58px 0; }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 34px; }
     .eyebrow {
       display: inline-block; padding: 5px 14px; border-radius: 999px;
       background: rgba(200, 150, 62, 0.14); border: 1px solid var(--gold-line);
-      color: var(--maroon-deep); font-size: 0.82rem; font-weight: 700; margin-bottom: 12px;
+      color: var(--maroon-deep); font-size: 0.82rem; font-weight: 700; margin-bottom: 11px;
     }
-    .sec-head h2 { margin: 0 0 10px; font-size: clamp(1.65rem, 3vw, 2.25rem); color: var(--maroon-deep); }
-    .sec-head p { margin: 0; color: var(--muted); font-size: 1.02rem; }
+    .sec-head h2 { margin: 0 0 10px; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--maroon-deep); }
+    .sec-head p { margin: 0; color: var(--muted); font-size: 1rem; }
     .card {
       background: var(--card); border: 1px solid var(--gold-line); border-radius: 18px;
       padding: 24px; box-shadow: var(--shadow-soft);
     }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-    .alpona-rule {
-      height: 1px; max-width: 960px; margin: 0 auto;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      opacity: 0.55;
-    }
+    .alpona-rule { height: 1px; max-width: 960px; margin: 0 auto; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0.55; }
 
     /* Unified Footer */
-    footer {
-      background: #231412; color: #EADFCB; border-top: 2px solid var(--gold);
-      padding: 36px 0 28px; margin-top: 32px;
-    }
+    footer { background: #231412; color: #EADFCB; border-top: 2px solid var(--gold); padding: 36px 0 28px; margin-top: 32px; }
     .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; margin-bottom: 22px; }
     .foot-title { font-family: "Playfair Display", Georgia, serif; font-size: 1.15rem; font-weight: 700; color: var(--gold-light); margin: 0 0 8px; }
     .foot-col h4 { margin: 0 0 10px; font-size: 0.92rem; color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.6px; }
@@ -118,24 +125,33 @@
     .foot-bottom { border-top: 1px solid rgba(226, 190, 116, 0.25); padding-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 0.84rem; color: #CBB89B; }
 
     @media (max-width: 960px) {
-      .nav-links { order: 3; width: 100%; justify-content: center; gap: 14px; padding-top: 8px; border-top: 1px dashed var(--gold-line); font-size: 0.86rem; flex-wrap: wrap; }
+      .nav-links { display: none; }
+      .menu-btn { display: inline-flex; }
       .grid-3, .grid-2, .foot-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
-      section { padding: 44px 0; }
+      .container { padding: 0 15px; }
+      .nav-inner { padding: 8px 0; gap: 6px; }
+      .brand img { width: 30px; height: 30px; }
+      .brand-title { font-size: 1.06rem; }
+      .brand-sub { font-size: 0.64rem; }
+      .lang-btn { padding: 3px 7px; font-size: 0.72rem; }
+      .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+      .menu-btn { width: 32px; height: 31px; font-size: 1.05rem; }
+      section { padding: 40px 0; }
       .hide-xs { display: none; }
       .btn { padding: 11px 16px; font-size: 0.92rem; }
     }
-    .page-hero { padding: 42px 0 24px; text-align: center; }
-    .page-hero h1 { margin: 0 0 10px; font-size: clamp(1.8rem, 3.6vw, 2.45rem); color: var(--maroon-deep); }
+    .page-hero { padding: 38px 0 22px; text-align: center; }
+    .page-hero h1 { margin: 0 0 10px; font-size: clamp(1.75rem, 3.5vw, 2.35rem); color: var(--maroon-deep); }
     .page-hero p { margin: 0 auto; max-width: 700px; color: var(--muted); }
     .step-card { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 16px; }
     .num-badge {
-      flex: 0 0 38px; height: 38px; border-radius: 50%; background: var(--maroon); color: #FFF8EC;
-      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1rem;
+      flex: 0 0 36px; height: 36px; border-radius: 50%; background: var(--maroon); color: #FFF8EC;
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.98rem;
     }
-    .step-card h3 { margin: 0 0 6px; font-size: 1.15rem; color: var(--maroon-deep); }
-    .step-card p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+    .step-card h3 { margin: 0 0 6px; font-size: 1.12rem; color: var(--maroon-deep); }
+    .step-card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
     .callout {
       background: linear-gradient(135deg, var(--maroon), var(--maroon-deep)); color: #FFF8EC;
       border: 2px dashed var(--gold-light); border-radius: 18px; padding: 24px; margin-top: 24px; text-align: center;
@@ -166,86 +182,95 @@
           <button class="lang-btn" id="btn-en" type="button" onclick="setLang('en')">EN</button>
         </div>
         <a class="btn btn-maroon btn-sm" href="thank-you.html?start=1">Download<span class="hide-xs"> Free</span></a>
+        <button class="menu-btn" type="button" aria-label="Menu" onclick="toggleMobileNav()">&#9776;</button>
       </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="index.html#features" onclick="toggleMobileNav(false)">Features</a>
+      <a href="index.html#how" onclick="toggleMobileNav(false)">How It Works</a>
+      <a href="install-guide.html">Install Guide</a>
+      <a href="activation-guide.html">Activation Guide</a>
+      <a href="index.html#pricing" onclick="toggleMobileNav(false)">Pricing</a>
+      <a href="contact.html">Contact &amp; Support</a>
     </div>
   </nav>
 
   <section class="page-hero">
     <div class="container">
-      <div class="eyebrow" data-bn="Pikro v2.0 • সহজ গাইড" data-en="PIKRO v2.0 • STEP-BY-STEP GUIDE">Pikro v2.0 • সহজ গাইড</div>
-      <h1 data-bn="অ্যাক্টিভেশন, Google Drive সেটআপ ও কাজের নিয়ম" data-en="Activation, Google Drive Setup &amp; Daily Workflow">অ্যাক্টিভেশন, Google Drive সেটআপ ও কাজের নিয়ম</h1>
-      <p data-bn="ইনস্টল করার পর মাত্র ২ মিনিটে আপনার স্টুডিওর জন্য Pikro v2 রেডি করে নিন।" data-en="Get Pikro v2 signed in, connected to your Google Drive, and ready for real clients in under 2 minutes."></p>
+      <div class="eyebrow" data-bn="সহজ সেটআপ গাইড" data-en="STEP-BY-STEP SETUP GUIDE">সহজ সেটআপ গাইড</div>
+      <h1 data-bn="অ্যাক্টিভেশন, সেটআপ ও কাজের নিয়ম" data-en="Activation, Setup & Daily Workflow">অ্যাক্টিভেশন, সেটআপ ও কাজের নিয়ম</h1>
+      <p data-bn="ইনস্টল করার পর মাত্র 2 মিনিটে আপনার স্টুডিওর জন্য Pikro রেডি করে নিন।" data-en="Get Pikro signed in, connected, and ready for your clients in under 2 minutes."></p>
     </div>
   </section>
 
-  <section style="padding-top:16px;">
+  <section style="padding-top:14px;">
     <div class="container" style="max-width:880px;">
-      <div class="sec-head" style="margin-bottom:24px;">
-        <h2 data-bn="অংশ ১: ১ মিনিটে সাইন-ইন ও Pro অ্যাক্টিভেশন" data-en="Part 1: 1-Minute Sign-In &amp; Pro Auto-Activation">অংশ ১: ১ মিনিটে সাইন-ইন ও Pro অ্যাক্টিভেশন</h2>
+      <div class="sec-head" style="margin-bottom:22px;">
+        <h2 data-bn="অংশ 1: সাইন-ইন ও Pro অ্যাক্টিভেশন" data-en="Part 1: Sign-In & Pro Activation">অংশ 1: সাইন-ইন ও Pro অ্যাক্টিভেশন</h2>
       </div>
 
       <div class="card step-card">
         <div class="num-badge">1</div>
         <div>
-          <h3 data-bn="Continue with Google (Gmail দিয়ে সাইন-ইন)" data-en="Sign In with Google (1 Click)">Continue with Google (Gmail দিয়ে সাইন-ইন)</h3>
-          <p data-bn="Pikro ওপেন করে 'Settings' ট্যাবে যান এবং 'Continue with Google' বাটনে ক্লিক করুন। ব্রাউজারে আপনার আসল Gmail সিলেক্ট করলেই কোনো OTP ছাড়াই লগইন হয়ে যাবে।" data-en="Open Pikro, go to 'Settings', and click 'Continue with Google'. Pick your studio Gmail in the browser — instant sign-in with zero OTP delays."></p>
+          <h3 data-bn="Gmail দিয়ে সাইন-ইন করুন" data-en="Sign In with Google">Gmail দিয়ে সাইন-ইন করুন</h3>
+          <p data-bn="Pikro ওপেন করে 'Settings' ট্যাবে যান এবং 'Continue with Google' বাটনে ক্লিক করুন। ব্রাউজারে আপনার Gmail সিলেক্ট করলেই সহজে লগইন হয়ে যাবে।" data-en="Open Pikro, go to 'Settings', and click 'Continue with Google'. Pick your Gmail in the browser for instant sign-in."></p>
         </div>
       </div>
 
       <div class="card step-card">
         <div class="num-badge">2</div>
         <div>
-          <h3 data-bn="১০ সেকেন্ডের Quick Studio Setup" data-en="10-Second Quick Studio Setup">১০ সেকেন্ডের Quick Studio Setup</h3>
-          <p data-bn="প্রথমবার সাইন-ইন করলে একটি ছোট কার্ড আসবে — সেখানে আপনার Studio Name ও ১০-সংখ্যার WhatsApp নম্বর দিয়ে Save করুন। এটি অটোমেটিক আপনার সব ক্লায়েন্ট গ্যালারি ও সাপোর্ট প্রোফাইলে সেট হয়ে যাবে।" data-en="On your first login, enter your Studio Name and 10-digit WhatsApp number in the quick setup popup. It automatically configures your studio branding and customer support profile."></p>
+          <h3 data-bn="আপনার স্টুডিওর নাম ও নম্বর দিন" data-en="Quick Studio Setup">আপনার স্টুডিওর নাম ও নম্বর দিন</h3>
+          <p data-bn="প্রথমবার লগইন করলে একটি ছোট বক্স আসবে — সেখানে আপনার স্টুডিওর নাম ও হোয়াটসঅ্যাপ নম্বর দিয়ে Save করুন। এই নামই আপনার ক্লায়েন্ট গ্যালারিতে দেখাবে।" data-en="Enter your Studio Name and WhatsApp number in the quick setup popup so your branding appears on every client gallery."></p>
         </div>
       </div>
 
       <div class="card step-card">
         <div class="num-badge">3</div>
         <div>
-          <h3 data-bn="Connect Google Drive (মাত্র ১ বার)" data-en="Connect Google Drive (One-Time Setup)">Connect Google Drive (মাত্র ১ বার)</h3>
-          <p data-bn="একই Settings ট্যাবে 'Connect Google Drive' চাপুন এবং আপনার Gmail সিলেক্ট করে Allow দিন। ব্যাস — Pikro এখন আপনার ফ্রি 15GB Drive-এ কম্প্রেসড WebP প্রিভিউ আপলোড করতে প্রস্তুত (আপনার অন্য কোনো ব্যক্তিগত ফাইল Pikro কখনোই দেখতে পারবে না)।" data-en="Click 'Connect Google Drive' in Settings and grant permission. Pikro can now upload compressed WebP previews into its own folder inside your Drive without touching any personal files."></p>
+          <h3 data-bn="Google Drive কানেক্ট করুন (মাত্র একবার)" data-en="Connect Google Drive (One-Time)">Google Drive কানেক্ট করুন (মাত্র একবার)</h3>
+          <p data-bn="একই Settings ট্যাবে 'Connect Google Drive' চেপে Allow দিন। ব্যাস — Pikro এখন আপনার গ্যালারির হালকা প্রিভিউ ফটো সেভ করতে প্রস্তুত (আপনার ড্রাইভের অন্য কোনো ব্যক্তিগত ফাইলে Pikro-র কোনো অ্যাক্সেস থাকবে না)।" data-en="Click 'Connect Google Drive' in Settings and allow access once. Pikro only accesses preview folders it creates itself, never your personal Drive files."></p>
         </div>
       </div>
 
       <div class="card step-card">
         <div class="num-badge">4</div>
         <div>
-          <h3 data-bn="Buy Pro — ৫ সেকেন্ডে অটো-অ্যাক্টিভেশন" data-en="Buy Pro — Instant 5-Second Auto-Activation">Buy Pro — ৫ সেকেন্ডে অটো-অ্যাক্টিভেশন</h3>
-          <p data-bn-html="১৫ ছবির ফ্রি ট্রায়াল দেখে সন্তুষ্ট হলে 'Buy Pro' বাটনে ক্লিক করুন। ব্রাউজারে নিরাপদ Razorpay পেমেন্ট পেজ খুলবে (বর্তমান অফার <strong class='dyn-price-inline'>₹999</strong> — UPI / Card / Netbanking)। পেমেন্ট শেষ হওয়ার ৫ সেকেন্ডের মধ্যেই Pikro নিজে থেকে <strong>PRO ACTIVE</strong> হয়ে যাবে।" data-en-html="Once satisfied with the 15-photo Free Trial, click 'Buy Pro' inside Pikro. Complete your one-time payment (current offer <strong class='dyn-price-inline'>₹999</strong> via Razorpay UPI / Card / Netbanking) and Pikro unlocks <strong>PRO ACTIVE</strong> automatically within 5 seconds."></p>
+          <h3 data-bn="Buy Pro — 5 সেকেন্ডেই Pro চালু" data-en="Buy Pro — Instant 5-Second Activation">Buy Pro — 5 সেকেন্ডেই Pro চালু</h3>
+          <p data-bn-html="15টি ছবির ফ্রি ট্রায়াল চালিয়ে ভালো লাগলে 'Buy Pro' বাটনে ক্লিক করুন। নিরাপদ Razorpay পেজ খুলবে (বর্তমান অফার <strong class='dyn-price-inline'>₹999</strong> — UPI / Card / Netbanking)। পেমেন্ট শেষ হওয়ার 5 সেকেন্ডের মধ্যেই Pikro নিজে থেকে <strong>PRO ACTIVE</strong> হয়ে যাবে।" data-en-html="Once satisfied with the 15-photo Free Trial, click 'Buy Pro' inside Pikro. Complete your one-time payment (current offer <strong class='dyn-price-inline'>₹999</strong> via Razorpay UPI / Card / Netbanking) and Pikro unlocks <strong>PRO ACTIVE</strong> automatically within 5 seconds."></p>
         </div>
       </div>
 
-      <div class="sec-head" style="margin:48px 0 24px;">
-        <h2 data-bn="অংশ ২: ৪ ধাপে প্রতিদিনের ওয়েডিং কাজ" data-en="Part 2: 4-Step Daily Wedding Workflow">অংশ ২: ৪ ধাপে প্রতিদিনের ওয়েডিং কাজ</h2>
+      <div class="sec-head" style="margin:44px 0 22px;">
+        <h2 data-bn="অংশ 2: 4 ধাপে প্রতিদিনের কাজ" data-en="Part 2: 4-Step Daily Workflow">অংশ 2: 4 ধাপে প্রতিদিনের কাজ</h2>
       </div>
 
       <div class="grid-2">
         <div class="card">
-          <h3 data-bn="১. ফোল্ডার ড্রপ ও আপলোড" data-en="1. Drop Folders &amp; Upload">১. ফোল্ডার ড্রপ ও আপলোড</h3>
-          <p data-bn="'Upload' ট্যাবে ক্লায়েন্টের নাম, অপশনাল ৪-ডিজিট PIN এবং ইভেন্ট ফোল্ডারগুলো ড্রপ করে আপলোড শুরু করুন।" data-en="In 'Upload', enter Client Name, optional 4-digit PIN, drop your event folders, and start uploading lightweight WebP previews."></p>
+          <h3 data-bn="1. ফোল্ডার দিন ও লিংক বানান" data-en="1. Add Folders & Upload">1. ফোল্ডার দিন ও লিংক বানান</h3>
+          <p data-bn="'Upload' ট্যাবে ক্লায়েন্টের নাম, চাইলে 4 সংখ্যার পিন এবং ছবির ফোল্ডারগুলো দিয়ে আপলোড শুরু করুন।" data-en="In 'Upload', enter Client Name, optional 4-digit PIN, add your event folders, and start creating the gallery."></p>
         </div>
         <div class="card">
-          <h3 data-bn="২. WhatsApp লিংক শেয়ার" data-en="2. Share Clickable WhatsApp Link">২. WhatsApp লিংক শেয়ার</h3>
-          <p data-bn="আপলোড শেষে ১ ক্লিকে কভার প্রিভিউ ও PIN-সহ নীল ক্লিকেবল গ্যালারি লিংক ক্লায়েন্টকে WhatsApp-এ পাঠান।" data-en="Click 'WhatsApp' to send a ready-formatted message with your clickable gallery link and privacy PIN."></p>
+          <h3 data-bn="2. হোয়াটসঅ্যাপে লিংক পাঠান" data-en="2. Share Link on WhatsApp">2. হোয়াটসঅ্যাপে লিংক পাঠান</h3>
+          <p data-bn="কাজ শেষে 'WhatsApp' বাটনে চাপলেই পিন ও গ্যালারি লিংকসহ মেসেজ ক্লায়েন্টের হোয়াটসঅ্যাপে চলে যাবে।" data-en="Click 'WhatsApp' to send a ready-formatted message with your gallery link and privacy PIN."></p>
         </div>
         <div class="card">
-          <h3 data-bn="৩. ক্লায়েন্টের ফোনে বাছাই ও Submit" data-en="3. Client Selects &amp; Submits">৩. ক্লায়েন্টের ফোনে বাছাই ও Submit</h3>
-          <p data-bn="ক্লায়েন্ট ফোনে Select ✓, Important ★ ও Note ✎ দিয়ে শেষে 'Submit Selection' বাটনে ট্যাপ করবে।" data-en="Your client browses in any phone browser, marks Select ✓, Important ★, and Notes ✎, then taps Submit Selection."></p>
+          <h3 data-bn="3. ক্লায়েন্ট ফোনে ছবি বেছে পাঠাবে" data-en="3. Client Selects & Submits">3. ক্লায়েন্ট ফোনে ছবি বেছে পাঠাবে</h3>
+          <p data-bn="ক্লায়েন্ট ফোনে পছন্দের ছবি (✓), স্পেশাল ছবি (★) ও নোট (✎) দিয়ে শেষে 'Submit Selection' বাটনে ট্যাপ করবে।" data-en="Your client browses on their phone, marks favourites and notes, then taps Submit Selection."></p>
         </div>
         <div class="card">
-          <h3 data-bn="৪. ১-ক্লিক RAW + JPG এক্সপোর্ট" data-en="4. 1-Click RAW + JPG Export">৪. ১-ক্লিক RAW + JPG এক্সপোর্ট</h3>
-          <p data-bn="'Home'-এ Refresh চেপে 'Export' করলেই হার্ডড্রাইভ থেকে অরিজিনাল JPG + RAW, নোটস ও Excel CSV আলাদা হয়ে যাবে।" data-en="Refresh status in 'Home' and export original JPG + RAW files, folder-wise, with smart external-drive Relink if needed."></p>
+          <h3 data-bn="4. এক ক্লিকে অরিজিনাল ছবি আলাদা" data-en="4. Export Original Photos">4. এক ক্লিকে অরিজিনাল ছবি আলাদা</h3>
+          <p data-bn="'Home' ট্যাবে 'Sync Cloud' চেপে 'Export' করলেই কম্পিউটার বা হার্ডড্রাইভ থেকে বাছাই করা অরিজিনাল ছবিগুলো আলাদা ফোল্ডারে সাজানো হয়ে যাবে।" data-en="Click 'Sync Cloud' on 'Home' and click 'Export' to automatically copy selected original photos into clean folders."></p>
         </div>
       </div>
 
       <div class="callout">
-        <h3 style="margin:0 0 8px; color:#FFFFFF;" data-bn="পিসি ফরম্যাট করলে বা সাহায্য লাগলে?" data-en="Formatting Your PC or Need Personal Help?">পিসি ফরম্যাট করলে বা সাহায্য লাগলে?</h3>
-        <p style="margin:0 0 16px; opacity:0.92;" data-bn="নতুন পিসিতে যাওয়ার আগে পুরনো পিসি থেকে Sign Out করুন। কোনো ধাপে আটকে গেলে সরাসরি WhatsApp (+91 8597804480)-এ মেসেজ করুন।" data-en="Sign out before moving to a new PC — or message us anytime on WhatsApp (+91 8597804480) for personal setup help."></p>
+        <h3 style="margin:0 0 8px; color:#FFFFFF;" data-bn="কোনো ধাপে সাহায্য লাগলে?" data-en="Need Personal Setup Help?">কোনো ধাপে সাহায্য লাগলে?</h3>
+        <p style="margin:0 0 16px; opacity:0.92;" data-bn="যেকোনো সমস্যায় সরাসরি আমাদের হোয়াটসঅ্যাপ (+91 8597804480)-এ মেসেজ করুন।" data-en="Message us anytime on WhatsApp (+91 8597804480) and we will help you set it up personally."></p>
         <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-          <a class="btn btn-gold" href="thank-you.html?start=1" data-bn="Pikro v2 ডাউনলোড করুন" data-en="Download Pikro v2">Pikro v2 ডাউনলোড করুন</a>
+          <a class="btn btn-gold" href="thank-you.html?start=1" data-bn="Pikro ডাউনলোড করুন" data-en="Download Pikro">Pikro ডাউনলোড করুন</a>
           <a class="btn btn-outline-light" href="install-guide.html" data-bn="← Installation Guide" data-en="← Installation Guide">← Installation Guide</a>
-          <a class="btn btn-outline-light" target="_blank" rel="noopener" href="https://wa.me/918597804480?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%20Magic%20Powers%2C%20Pikro%20v2%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BF%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%B6%E0%A7%8D%E0%A6%A8%20%E0%A6%86%E0%A6%9B%E0%A7%87%E0%A5%A4" data-bn-href="https://wa.me/918597804480?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%20Magic%20Powers%2C%20Pikro%20v2%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BF%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%B6%E0%A7%8D%E0%A6%A8%20%E0%A6%86%E0%A6%9B%E0%A7%87%E0%A5%A4" data-en-href="https://wa.me/918597804480?text=Hello%20Magic%20Powers%2C%20I%20have%20a%20question%20about%20Pikro%20v2." data-bn="WhatsApp সাপোর্ট" data-en="WhatsApp Support">WhatsApp সাপোর্ট</a>
+          <a class="btn btn-outline-light" target="_blank" rel="noopener" href="https://wa.me/918597804480?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%20Magic%20Powers%2C%20Pikro%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" data-bn-href="https://wa.me/918597804480?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%20Magic%20Powers%2C%20Pikro%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" data-en-href="https://wa.me/918597804480?text=Hello%20Magic%20Powers%2C%20I%20have%20a%20question%20about%20Pikro." data-bn="WhatsApp সাপোর্ট" data-en="WhatsApp Support">WhatsApp সাপোর্ট</a>
         </div>
       </div>
     </div>
@@ -255,16 +280,16 @@
     <div class="container">
       <div class="foot-grid">
         <div>
-          <div class="foot-title">Pikro v2 — by Magic Powers</div>
-          <p class="foot-meta">Smart Cloud Photo Selection Software for Photographers &amp; Studios. Your original JPG + RAW files stay 100% on your PC; only compressed WebP previews sync to your own Google Drive.</p>
-          <p class="foot-meta">Support: <a href="mailto:magicpowers.dev@gmail.com" style="color:#F5D99B;">magicpowers.dev@gmail.com</a> &bull; Phone/WhatsApp: <a href="https://wa.me/918597804480?text=Hello%20Magic%20Powers%2C%20I%20have%20a%20question%20about%20Pikro%20v2." target="_blank" rel="noopener" style="color:#F5D99B;">+91 8597804480</a></p>
+          <div class="foot-title">Pikro — by Magic Powers</div>
+          <p class="foot-meta">ফটোগ্রাফার ও স্টুডিওর জন্য সহজ ও দ্রুত ছবি বাছাইয়ের সফটওয়্যার। আপনার সব অরিজিনাল ছবি আপনার কম্পিউটারেই সুরক্ষিত থাকে।</p>
+          <p class="foot-meta">Support: <a href="mailto:magicpowers.dev@gmail.com" style="color:#F5D99B;">magicpowers.dev@gmail.com</a> &bull; Phone/WhatsApp: <a href="https://wa.me/918597804480?text=Hello%20Magic%20Powers%2C%20I%20have%20a%20question%20about%20Pikro." target="_blank" rel="noopener" style="color:#F5D99B;">+91 8597804480</a></p>
           <p class="foot-meta">Purba Bardhaman, West Bengal – 713405, India</p>
         </div>
         <div class="foot-col">
           <h4>Product &amp; Guides</h4>
           <a href="thank-you.html?start=1">Download Free Trial</a>
-          <a href="install-guide.html">Installation Guide (10 Steps)</a>
-          <a href="activation-guide.html">Activation &amp; Usage Guide</a>
+          <a href="install-guide.html">Installation Guide</a>
+          <a href="activation-guide.html">Activation &amp; Setup Guide</a>
           <a href="feedback.html">Feedback / Report Issue</a>
           <a href="contact.html">Contact &amp; Support</a>
         </div>
@@ -273,7 +298,7 @@
           <a href="privacy.html">Privacy Policy</a>
           <a href="terms.html">Terms of Service</a>
           <a href="refund.html">Refund &amp; Cancellation Policy</a>
-          <a href="https://wa.me/918597804480?text=Hello%20Magic%20Powers%2C%20I%20have%20a%20question%20about%20Pikro%20v2." target="_blank" rel="noopener">WhatsApp Help Desk</a>
+          <a href="https://wa.me/918597804480?text=Hello%20Magic%20Powers%2C%20I%20have%20a%20question%20about%20Pikro." target="_blank" rel="noopener">WhatsApp Help Desk</a>
         </div>
       </div>
       <div class="foot-bottom">
@@ -283,6 +308,12 @@
     </div>
   </footer>
   <script>
+    function toggleMobileNav(forceState) {
+      var d = document.getElementById("mobileDrawer");
+      if (!d) return;
+      if (typeof forceState === "boolean") d.classList.toggle("open", forceState);
+      else d.classList.toggle("open");
+    }
     function setLang(lang) {
       var l = (lang === "en") ? "en" : "bn";
       try { localStorage.setItem("pikro_lang", l); } catch (e) {}
@@ -316,7 +347,6 @@
           if (!d || !d.ok || !d.price_inr) return;
           var price = Math.round(Number(d.price_inr));
           var mrp = Math.round(Number(d.original_price_inr || 0));
-          var label = String(d.offer_label || "FOUNDING v2 LIFETIME").trim().toUpperCase();
           var fmt = function (n) { return "₹" + n.toLocaleString("en-IN"); };
 
           var bigEl = document.getElementById("dyn-price-big");
@@ -336,9 +366,9 @@
           if (ribEl) {
             if (mrp > price) {
               var pct = Math.round(((mrp - price) / mrp) * 100);
-              ribEl.textContent = label + " • " + pct + "% OFF";
+              ribEl.textContent = "SPECIAL LAUNCH OFFER • " + pct + "% OFF";
             } else {
-              ribEl.textContent = label;
+              ribEl.textContent = "LIFETIME OFFER";
             }
           }
           document.querySelectorAll(".dyn-price-inline").forEach(function (el) {

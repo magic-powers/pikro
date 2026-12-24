@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pikro Feedback &amp; Support — Magic Powers</title>
-  <meta name="description" content="Pikro v2 সম্পর্কে আপনার মতামত, বাগ রিপোর্ট বা নতুন ফিচার রিকোয়েস্ট পাঠান।" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
@@ -40,29 +39,43 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
-    h1, h2, h3, .serif { font-family: "Noto Serif Bengali", "Playfair Display", Georgia, serif; line-height: 1.25; }
+    h1, h2, h3, .serif { font-family: "Noto Serif Bengali", "Playfair Display", Georgia, serif; line-height: 1.28; }
     a { color: var(--maroon); text-decoration: none; }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-    /* Navbar */
+    /* Compact Single-Row Navbar (Desktop + Mobile Hamburger) */
     nav {
       position: sticky; top: 0; z-index: 60;
-      background: rgba(249, 244, 232, 0.94);
+      background: rgba(249, 244, 232, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--gold-line);
     }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 11px 0; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); }
-    .brand img { width: 38px; height: 38px; border-radius: 10px; object-fit: contain; border: 1px solid var(--gold-line); background: #141218; padding: 3px; }
-    .brand-title { display: block; font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 1.25rem; color: var(--maroon-deep); line-height: 1.1; }
-    .brand-sub { display: block; font-size: 0.74rem; color: var(--muted); font-weight: 600; letter-spacing: 0.3px; }
-    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 0.92rem; font-weight: 600; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; }
+    .brand { display: flex; align-items: center; gap: 9px; color: var(--ink); flex-shrink: 0; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; object-fit: contain; border: 1px solid var(--gold-line); background: #141218; padding: 2px; }
+    .brand-title { display: block; font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 1.18rem; color: var(--maroon-deep); line-height: 1.05; }
+    .brand-sub { display: block; font-size: 0.7rem; color: var(--muted); font-weight: 600; }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 0.91rem; font-weight: 600; }
     .nav-links a { color: var(--ink); opacity: 0.86; transition: 0.18s; }
     .nav-links a:hover, .nav-links a.active { color: var(--maroon); opacity: 1; }
-    .nav-right { display: flex; align-items: center; gap: 10px; }
-    .lang-pill { display: inline-flex; background: var(--card); border: 1px solid var(--gold-line); border-radius: 999px; padding: 3px; }
-    .lang-btn { border: 0; background: transparent; color: var(--muted); font-family: inherit; font-size: 0.8rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; cursor: pointer; transition: 0.18s ease; }
+    .nav-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .lang-pill { display: inline-flex; background: var(--card); border: 1px solid var(--gold-line); border-radius: 999px; padding: 2px; }
+    .lang-btn { border: 0; background: transparent; color: var(--muted); font-family: inherit; font-size: 0.76rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; cursor: pointer; transition: 0.18s; }
     .lang-btn.active { background: var(--maroon); color: #FFF8EC; }
+    .menu-btn {
+      display: none; align-items: center; justify-content: center;
+      width: 36px; height: 34px; border-radius: 9px;
+      border: 1px solid var(--gold-line); background: var(--card); color: var(--maroon-deep);
+      font-size: 1.15rem; font-weight: 700; cursor: pointer;
+    }
+    .mobile-drawer {
+      display: none; flex-direction: column; gap: 2px;
+      padding: 8px 20px 14px; border-top: 1px dashed var(--gold-line);
+      background: rgba(249, 244, 232, 0.98);
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a { padding: 8px 4px; color: var(--ink); font-weight: 600; font-size: 0.95rem; border-bottom: 1px solid rgba(196, 150, 62, 0.16); }
+    .mobile-drawer a:last-child { border-bottom: 0; }
 
     /* Buttons */
     .btn {
@@ -70,7 +83,7 @@
       padding: 12px 22px; border-radius: 11px; font-family: inherit; font-weight: 700; font-size: 0.96rem;
       cursor: pointer; border: 1px solid transparent; transition: 0.2s ease; text-align: center;
     }
-    .btn-sm { padding: 8px 15px; font-size: 0.86rem; border-radius: 9px; }
+    .btn-sm { padding: 7px 13px; font-size: 0.84rem; border-radius: 9px; }
     .btn-maroon { background: linear-gradient(135deg, var(--maroon), var(--maroon-deep)); color: #FFF8EC; box-shadow: 0 8px 20px rgba(126, 19, 24, 0.22); }
     .btn-maroon:hover { transform: translateY(-1px); background: linear-gradient(135deg, var(--maroon-soft), var(--maroon)); }
     .btn-gold { background: linear-gradient(135deg, #D5A448, #B8832B); color: #26140D; box-shadow: 0 8px 20px rgba(200, 150, 62, 0.25); }
@@ -83,32 +96,25 @@
     .btn-outline-light:hover { background: rgba(255,255,255,0.18); }
 
     /* Sections & Cards */
-    section { padding: 64px 0; }
-    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 38px; }
+    section { padding: 58px 0; }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 34px; }
     .eyebrow {
       display: inline-block; padding: 5px 14px; border-radius: 999px;
       background: rgba(200, 150, 62, 0.14); border: 1px solid var(--gold-line);
-      color: var(--maroon-deep); font-size: 0.82rem; font-weight: 700; margin-bottom: 12px;
+      color: var(--maroon-deep); font-size: 0.82rem; font-weight: 700; margin-bottom: 11px;
     }
-    .sec-head h2 { margin: 0 0 10px; font-size: clamp(1.65rem, 3vw, 2.25rem); color: var(--maroon-deep); }
-    .sec-head p { margin: 0; color: var(--muted); font-size: 1.02rem; }
+    .sec-head h2 { margin: 0 0 10px; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--maroon-deep); }
+    .sec-head p { margin: 0; color: var(--muted); font-size: 1rem; }
     .card {
       background: var(--card); border: 1px solid var(--gold-line); border-radius: 18px;
       padding: 24px; box-shadow: var(--shadow-soft);
     }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-    .alpona-rule {
-      height: 1px; max-width: 960px; margin: 0 auto;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      opacity: 0.55;
-    }
+    .alpona-rule { height: 1px; max-width: 960px; margin: 0 auto; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0.55; }
 
     /* Unified Footer */
-    footer {
-      background: #231412; color: #EADFCB; border-top: 2px solid var(--gold);
-      padding: 36px 0 28px; margin-top: 32px;
-    }
+    footer { background: #231412; color: #EADFCB; border-top: 2px solid var(--gold); padding: 36px 0 28px; margin-top: 32px; }
     .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; margin-bottom: 22px; }
     .foot-title { font-family: "Playfair Display", Georgia, serif; font-size: 1.15rem; font-weight: 700; color: var(--gold-light); margin: 0 0 8px; }
     .foot-col h4 { margin: 0 0 10px; font-size: 0.92rem; color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.6px; }
@@ -118,15 +124,24 @@
     .foot-bottom { border-top: 1px solid rgba(226, 190, 116, 0.25); padding-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 0.84rem; color: #CBB89B; }
 
     @media (max-width: 960px) {
-      .nav-links { order: 3; width: 100%; justify-content: center; gap: 14px; padding-top: 8px; border-top: 1px dashed var(--gold-line); font-size: 0.86rem; flex-wrap: wrap; }
+      .nav-links { display: none; }
+      .menu-btn { display: inline-flex; }
       .grid-3, .grid-2, .foot-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
-      section { padding: 44px 0; }
+      .container { padding: 0 15px; }
+      .nav-inner { padding: 8px 0; gap: 6px; }
+      .brand img { width: 30px; height: 30px; }
+      .brand-title { font-size: 1.06rem; }
+      .brand-sub { font-size: 0.64rem; }
+      .lang-btn { padding: 3px 7px; font-size: 0.72rem; }
+      .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+      .menu-btn { width: 32px; height: 31px; font-size: 1.05rem; }
+      section { padding: 40px 0; }
       .hide-xs { display: none; }
       .btn { padding: 11px 16px; font-size: 0.92rem; }
     }
-    .fb-wrap { padding: 42px 0 54px; }
+    .fb-wrap { padding: 40px 0 52px; }
     .fb-card { max-width: 720px; margin: 0 auto; }
     .field { margin-bottom: 14px; }
     .field label { display: block; font-size: 0.9rem; font-weight: 700; color: var(--maroon-deep); margin-bottom: 5px; }
@@ -163,16 +178,25 @@
           <button class="lang-btn" id="btn-en" type="button" onclick="setLang('en')">EN</button>
         </div>
         <a class="btn btn-maroon btn-sm" href="thank-you.html?start=1">Download<span class="hide-xs"> Free</span></a>
+        <button class="menu-btn" type="button" aria-label="Menu" onclick="toggleMobileNav()">&#9776;</button>
       </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="index.html#features" onclick="toggleMobileNav(false)">Features</a>
+      <a href="index.html#how" onclick="toggleMobileNav(false)">How It Works</a>
+      <a href="install-guide.html">Install Guide</a>
+      <a href="activation-guide.html">Activation Guide</a>
+      <a href="index.html#pricing" onclick="toggleMobileNav(false)">Pricing</a>
+      <a href="contact.html">Contact &amp; Support</a>
     </div>
   </nav>
 
   <section class="fb-wrap">
     <div class="container">
       <div class="card fb-card">
-        <div class="eyebrow" data-bn="ফিডব্যাক ও সাপোর্ট" data-en="FEEDBACK &amp; ISSUE REPORT">ফিডব্যাক ও সাপোর্ট</div>
+        <div class="eyebrow" data-bn="ফিডব্যাক ও সাপোর্ট" data-en="FEEDBACK & SUPPORT">ফিডব্যাক ও সাপোর্ট</div>
         <h1 style="margin:0 0 8px; font-size:1.85rem; color:var(--maroon-deep);" data-bn="মতামত বা সমস্যা জানান" data-en="Send Feedback or Report an Issue">মতামত বা সমস্যা জানান</h1>
-        <p style="margin:0 0 20px; color:var(--muted);" data-bn="আপনার ফিডব্যাক বা কোনো সমস্যার বিবরণ নিচে লিখে WhatsApp বা Email-এ পাঠান।" data-en="Share a feature request, review, or bug report directly via WhatsApp or Email."></p>
+        <p style="margin:0 0 20px; color:var(--muted);" data-bn="আপনার মতামত বা কোনো সমস্যার কথা নিচে লিখে হোয়াটসঅ্যাপ বা ইমেইলে পাঠান।" data-en="Share a feature request, review, or issue report directly via WhatsApp or Email."></p>
 
         <div class="grid-2">
           <div class="field">
@@ -180,30 +204,26 @@
             <input id="name" type="text" placeholder="e.g., Royal Frames Studio" />
           </div>
           <div class="field">
-            <label data-bn="Pikro ভার্সন" data-en="Pikro Version">Pikro ভার্সন</label>
-            <input id="version" type="text" value="2.0.0" />
+            <label data-bn="বিষয়" data-en="Category">বিষয়</label>
+            <select id="category">
+              <option value="Support / Help">Support / Setup Help</option>
+              <option value="Bug Report">Bug Report</option>
+              <option value="Feature Request">Feature Request</option>
+              <option value="Review / Feedback">Review / Feedback</option>
+            </select>
           </div>
         </div>
+        <input id="version" type="hidden" value="2.0.0" />
 
         <div class="field">
-          <label data-bn="বিষয় (Category)" data-en="Category">বিষয় (Category)</label>
-          <select id="category">
-            <option value="Support / Help">Support / Setup Help</option>
-            <option value="Bug Report">Bug Report</option>
-            <option value="Feature Request">Feature Request</option>
-            <option value="Review / Feedback">Review / Feedback</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label data-bn="বিস্তারিত বিবরণ (প্রয়োজনে Error Log পেস্ট করুন)" data-en="Details (Paste Error Log if applicable)">বিস্তারিত বিবরণ (প্রয়োজনে Error Log পেস্ট করুন)</label>
+          <label data-bn="বিস্তারিত লিখুন" data-en="Details">বিস্তারিত লিখুন</label>
           <textarea id="details" placeholder="Write your message here..."></textarea>
         </div>
 
         <div class="btn-row">
           <button class="btn btn-leaf" type="button" onclick="sendWhatsApp()" data-bn="WhatsApp-এ পাঠান" data-en="Send on WhatsApp">WhatsApp-এ পাঠান</button>
           <button class="btn btn-maroon" type="button" onclick="sendEmail()" data-bn="Email-এ পাঠান" data-en="Send via Email">Email-এ পাঠান</button>
-          <button class="btn btn-outline" type="button" onclick="copyReport()" data-bn="রিপোর্ট কপি করুন" data-en="Copy Report">রিপোর্ট কপি করুন</button>
+          <button class="btn btn-outline" type="button" onclick="copyReport()" data-bn="কপি করুন" data-en="Copy Message">কপি করুন</button>
         </div>
         <div id="status" class="status-msg"></div>
       </div>
@@ -214,16 +234,16 @@
     <div class="container">
       <div class="foot-grid">
         <div>
-          <div class="foot-title">Pikro v2 — by Magic Powers</div>
-          <p class="foot-meta">Smart Cloud Photo Selection Software for Photographers &amp; Studios. Your original JPG + RAW files stay 100% on your PC; only compressed WebP previews sync to your own Google Drive.</p>
-          <p class="foot-meta">Support: <a href="mailto:magicpowers.dev@gmail.com" style="color:#F5D99B;">magicpowers.dev@gmail.com</a> &bull; Phone/WhatsApp: <a href="https://wa.me/918597804480?text=Hello%20Magic%20Powers%2C%20I%20have%20a%20question%20about%20Pikro%20v2." target="_blank" rel="noopener" style="color:#F5D99B;">+91 8597804480</a></p>
+          <div class="foot-title">Pikro — by Magic Powers</div>
+          <p class="foot-meta">ফটোগ্রাফার ও স্টুডিওর জন্য সহজ ও দ্রুত ছবি বাছাইয়ের সফটওয়্যার। আপনার সব অরিজিনাল ছবি আপনার কম্পিউটারেই সুরক্ষিত থাকে।</p>
+          <p class="foot-meta">Support: <a href="mailto:magicpowers.dev@gmail.com" style="color:#F5D99B;">magicpowers.dev@gmail.com</a> &bull; Phone/WhatsApp: <a href="https://wa.me/918597804480?text=Hello%20Magic%20Powers%2C%20I%20have%20a%20question%20about%20Pikro." target="_blank" rel="noopener" style="color:#F5D99B;">+91 8597804480</a></p>
           <p class="foot-meta">Purba Bardhaman, West Bengal – 713405, India</p>
         </div>
         <div class="foot-col">
           <h4>Product &amp; Guides</h4>
           <a href="thank-you.html?start=1">Download Free Trial</a>
-          <a href="install-guide.html">Installation Guide (10 Steps)</a>
-          <a href="activation-guide.html">Activation &amp; Usage Guide</a>
+          <a href="install-guide.html">Installation Guide</a>
+          <a href="activation-guide.html">Activation &amp; Setup Guide</a>
           <a href="feedback.html">Feedback / Report Issue</a>
           <a href="contact.html">Contact &amp; Support</a>
         </div>
@@ -232,7 +252,7 @@
           <a href="privacy.html">Privacy Policy</a>
           <a href="terms.html">Terms of Service</a>
           <a href="refund.html">Refund &amp; Cancellation Policy</a>
-          <a href="https://wa.me/918597804480?text=Hello%20Magic%20Powers%2C%20I%20have%20a%20question%20about%20Pikro%20v2." target="_blank" rel="noopener">WhatsApp Help Desk</a>
+          <a href="https://wa.me/918597804480?text=Hello%20Magic%20Powers%2C%20I%20have%20a%20question%20about%20Pikro." target="_blank" rel="noopener">WhatsApp Help Desk</a>
         </div>
       </div>
       <div class="foot-bottom">
@@ -248,39 +268,40 @@
       var v = (q.get("v") || "").trim().replace(/^v/i, "");
       if (v) document.getElementById("version").value = v;
     })();
-
     function buildReport() {
       var name = (document.getElementById("name").value || "Photographer").trim();
       var ver = (document.getElementById("version").value || "2.0.0").trim().replace(/^v/i, "");
       var cat = document.getElementById("category").value;
       var msg = (document.getElementById("details").value || "").trim();
-      return "Pikro v" + ver + " — " + cat + "\nFrom: " + name + "\n\n" + (msg || "(No message entered)");
+      return "Pikro (" + ver + ") — " + cat + "\nFrom: " + name + "\n\n" + (msg || "(No message entered)");
     }
-
     function sendWhatsApp() {
       var report = buildReport();
       document.getElementById("status").textContent = "Opening WhatsApp...";
       window.open("https://wa.me/918597804480?text=" + encodeURIComponent(report), "_blank", "noopener");
     }
-
     function sendEmail() {
       var report = buildReport();
       var cat = document.getElementById("category").value;
-      var ver = (document.getElementById("version").value || "2.0.0").trim().replace(/^v/i, "");
       document.getElementById("status").textContent = "Opening Email client...";
-      window.location.href = "mailto:magicpowers.dev@gmail.com?subject=" + encodeURIComponent("Pikro v" + ver + " — " + cat) + "&body=" + encodeURIComponent(report);
+      window.location.href = "mailto:magicpowers.dev@gmail.com?subject=" + encodeURIComponent("Pikro — " + cat) + "&body=" + encodeURIComponent(report);
     }
-
     function copyReport() {
       var report = buildReport();
       if (navigator.clipboard) {
         navigator.clipboard.writeText(report).then(function () {
-          document.getElementById("status").textContent = "Report copied! Paste it into WhatsApp or Email.";
+          document.getElementById("status").textContent = "Copied! Paste it into WhatsApp or Email.";
         });
       }
     }
   </script>
   <script>
+    function toggleMobileNav(forceState) {
+      var d = document.getElementById("mobileDrawer");
+      if (!d) return;
+      if (typeof forceState === "boolean") d.classList.toggle("open", forceState);
+      else d.classList.toggle("open");
+    }
     function setLang(lang) {
       var l = (lang === "en") ? "en" : "bn";
       try { localStorage.setItem("pikro_lang", l); } catch (e) {}
