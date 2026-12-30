@@ -152,6 +152,24 @@
     .doc-card code { background: rgba(126,19,24,0.08); padding: 2px 6px; border-radius: 6px; font-size: 0.88rem; color: var(--maroon-deep); }
     .info-box { background: var(--paper-deep); border: 1px solid var(--gold-line); border-radius: 14px; padding: 18px 20px; margin: 18px 0; }
     @media (max-width: 600px) { .doc-card { padding: 22px 16px; } }
+  
+    /* Floating WhatsApp Icon (Message Only - No visible phone number) */
+    .wa-fab {
+      position: fixed; right: 20px; bottom: 20px; z-index: 75;
+      width: 54px; height: 54px; border-radius: 50%;
+      background: #25D366; color: #FFFFFF !important;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 26px rgba(37, 211, 102, 0.38), 0 4px 12px rgba(0,0,0,0.22);
+      border: 2px solid #FFFFFF; transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .wa-fab:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 14px 30px rgba(37, 211, 102, 0.48); }
+    .wa-inline-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      color: #F5D99B; font-weight: 600;
+    }
+    .wa-inline-link:hover { color: #FFFFFF; text-decoration: underline; }
+    @media (max-width: 560px) { .wa-fab { width: 48px; height: 48px; right: 14px; bottom: 14px; } }
+
   </style>
 </head>
 <body>
@@ -195,9 +213,9 @@
         <div class="doc-meta">We personally assist photographers with installation, Google Drive setup, PC transfers, and billing queries.</div>
         <div class="info-box">
           <p style="margin:0 0 8px;"><strong>Business / Brand Name:</strong> Magic Powers (Product: Pikro)</p>
-          <p style="margin:0 0 8px;"><strong>Proprietor / Developer:</strong> Ritwik Ghatak</p>
+          <p style="margin:0 0 8px;"><strong>Proprietor / Developer:</strong> Magic Powers</p>
           <p style="margin:0 0 8px;"><strong>Support Email:</strong> <a href="mailto:magicpowers.dev@gmail.com">magicpowers.dev@gmail.com</a></p>
-          <p style="margin:0 0 8px;"><strong>Phone &amp; WhatsApp:</strong> <a href="tel:+918597804480">+91 8597804480</a></p>
+          <p style="margin:0 0 8px;"><strong>Phone &amp; WhatsApp:</strong> <a href="https://wa.me/918597804480?text=Hello%20Magic%20Powers%2C%20I%20have%20a%20question%20about%20Pikro." target="_blank" rel="noopener" style="display:inline-flex;align-items:center;font-weight:700;color:#1E7E34;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-3px;margin-right:6px;"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.87 11.87 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.45-4.44 9.87-9.89 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>WhatsApp Chat (Message Only)</a></p>
           <p style="margin:0 0 8px;"><strong>Location:</strong> Purba Bardhaman, West Bengal – 713405, India</p>
           <p style="margin:0;"><strong>Support Hours:</strong> Monday – Saturday, 10:00 AM – 8:00 PM IST</p>
         </div>
@@ -223,7 +241,7 @@
         <div>
           <div class="foot-title">Pikro — by Magic Powers</div>
           <p class="foot-meta">ফটোগ্রাফার ও স্টুডিওর জন্য সহজ ও দ্রুত ছবি বাছাইয়ের সফটওয়্যার। আপনার সব অরিজিনাল ছবি আপনার কম্পিউটারেই সুরক্ষিত থাকে।</p>
-          <p class="foot-meta">Support: <a href="mailto:magicpowers.dev@gmail.com" style="color:#F5D99B;">magicpowers.dev@gmail.com</a> &bull; Phone/WhatsApp: <a href="https://wa.me/918597804480?text=Hello%20Magic%20Powers%2C%20I%20have%20a%20question%20about%20Pikro." target="_blank" rel="noopener" style="color:#F5D99B;">+91 8597804480</a></p>
+          <p class="foot-meta">Support: <a href="mailto:magicpowers.dev@gmail.com" style="color:#F5D99B;">magicpowers.dev@gmail.com</a> &bull; <a href="https://wa.me/918597804480?text=Hello%20Magic%20Powers%2C%20I%20have%20a%20question%20about%20Pikro." target="_blank" rel="noopener" style="color:#F5D99B;" class="wa-inline-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-3px;margin-right:6px;"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.87 11.87 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.45-4.44 9.87-9.89 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>WhatsApp Chat (Message Only)</a></p>
           <p class="foot-meta">Purba Bardhaman, West Bengal – 713405, India</p>
         </div>
         <div class="foot-col">
@@ -243,7 +261,7 @@
         </div>
       </div>
       <div class="foot-bottom">
-        <div>&copy; 2026 <strong>Magic Powers</strong> (Ritwik Ghatak). All rights reserved.</div>
+        <div>&copy; 2026 <strong>Magic Powers</strong>. All rights reserved.</div>
         <div>Windows 10 &amp; 11 Desktop Software &bull; Secure In-App Payments via Razorpay</div>
       </div>
     </div>
@@ -256,5 +274,8 @@
       else d.classList.toggle("open");
     }
   </script>
+  <a class="wa-fab" href="https://wa.me/918597804480?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%20Magic%20Powers%2C%20Pikro%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" data-bn-href="https://wa.me/918597804480?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%20Magic%20Powers%2C%20Pikro%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" data-en-href="https://wa.me/918597804480?text=Hello%20Magic%20Powers%2C%20I%20have%20a%20question%20about%20Pikro." target="_blank" rel="noopener" aria-label="WhatsApp Support (Message Only)" title="WhatsApp Support (Message Only)">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.87 11.87 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.45-4.44 9.87-9.89 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+  </a>
 </body>
 </html>
